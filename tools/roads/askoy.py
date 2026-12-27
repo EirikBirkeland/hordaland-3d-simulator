@@ -18,7 +18,7 @@ import sotra_dem
 import bergen_city_dem
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT.parents[1]/'work/askoy'
+WORK = ROOT/'work/askoy'
 DATA = ROOT/'public/data'
 BRIDGE = 745869364
 

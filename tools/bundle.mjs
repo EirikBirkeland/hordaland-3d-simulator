@@ -14,7 +14,8 @@ if(parts.length!==2)throw new Error('Cannot locate app entry point in index.html
 
 // The soundtrack alone can exceed V8's maximum string length. Write one
 // asset at a time and keep audio and texture bytes out of the JS parser.
-const dest='../Hordaland.html',tmp=dest+'.'+process.pid+'.tmp'
+fs.mkdirSync('dist',{recursive:true})
+const dest='dist/Hordaland.html',tmp=dest+'.'+process.pid+'.tmp'
 const fd=fs.openSync(tmp,'wx')
 const write=s=>fs.writeFileSync(fd,s)
 function binary(file,mime,id){

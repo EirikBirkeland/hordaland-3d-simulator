@@ -3,7 +3,7 @@ import {records} from '../src/sites.js'
 import {ids,family} from '../src/library.js'
 import {locations} from '../src/locations.js'
 import {sites} from '../src/sites.js'
-const directory=process.argv[2]??'../Hordaland-GLB'
+const directory=process.argv[2]??'dist/Hordaland-GLB'
 globalThis.fetch=async f=>({ok:true,json:async()=>JSON.parse(readFileSync(f))})
 const list=await records(), out=[], rows=[], totals={}
 for(const id of ids){

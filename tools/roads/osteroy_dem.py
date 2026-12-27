@@ -18,7 +18,7 @@ import south_dem
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT/'public/data'
-CACHE = Path('/tmp/osteroy-dem')
+CACHE = ROOT / 'work/osteroy-dem'
 X0, Z0, X1, Z1 = 9500, 10300, 31200, 77000
 COARSE = (-43200,6772800,32,660,800)
 FINE = (-28560,6764000,12,890,950)

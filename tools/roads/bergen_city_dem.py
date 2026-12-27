@@ -15,7 +15,7 @@ import south_dem
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1]/'public/data'
-CACHE = HERE.parents[3]/'work/bergen-city/dem'
+CACHE = HERE.parents[1]/'work/bergen-city/dem'
 WEST, NORTH, STEP, SIZE = -48000, 6772800, 12, 800
 COLS, ROWS = 3, 8
 EXTRA = (COLS,0)  # The rotated top east corner extends beyond the mosaic.

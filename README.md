@@ -1,6 +1,22 @@
 # Hordaland · Norwegian waters
 
-An interactive coastal and underwater viewer and a reusable 3D library for the Norwegian coast and offshore waters. Open **Hordaland.html** directly in a current WebGL 2 browser with DecompressionStream support. All models, chart data, images, music and code needed by the viewer are inside the file. Only the links to references need the internet.
+An interactive coastal and underwater viewer and a reusable 3D library for the Norwegian coast and offshore waters. Open **dist/Hordaland.html** directly in a current WebGL 2 browser with DecompressionStream support. All models, chart data, images, music and code needed by the viewer are inside the file. Only the links to references need the internet.
+
+## Project layout
+
+Run `npm start` here and open [Hordaland](http://127.0.0.1:4873/). The game runs straight from source with the included Three.js files. Keep the same browser, hostname and port to reuse local saves.
+
+| Folder | Contents | In Git |
+| --- | --- | --- |
+| `src/` | Game code, scenery and models | Yes |
+| `public/` | Runtime terrain, music, textures and other assets | Yes |
+| `research/` | Field notes, references and species data | Yes |
+| `vendor/`, `tools/`, `tests/` | Libraries, generators and checks | Yes |
+| `dist/` | Standalone viewer, exported models, films, screenshots and release archives | No |
+| `profiling/` | Performance reports, captures and benchmark sessions | No |
+| `work/` | Local terrain caches, mapping inputs and working references | No |
+
+Use `npm install` for the optional build dependency, then `npm run build` to write `dist/Hordaland.html`. A fresh Git checkout can run the game without the three untracked folders. Keep separate copies of these folders if you need the raw surveys or historical exports. The source zip in `dist/` is a snapshot from before the migration.
 
 ## Exploring the new sites
 
@@ -338,15 +354,15 @@ Run `npm test` for core checks. Use `DIVE_STRESS=1 node tests/dive.test.mjs` to 
 node tools/register.mjs
 node tools/profiles.mjs
 node tools/locations.mjs
-node tools/export.mjs ../Hordaland-GLB
-node tools/catalogue.mjs ../Hordaland-GLB
+node tools/export.mjs dist/Hordaland-GLB
+node tools/catalogue.mjs dist/Hordaland-GLB
 ```
 
 Both standalone viewers use esbuild. The vessel tool also exports the six GLB files.
 
 ```sh
-npm install --no-save --package-lock=false esbuild@0.28.2
-node tools/bundle.mjs
+npm install
+npm run build
 node tools/vessels.mjs
 ```
 

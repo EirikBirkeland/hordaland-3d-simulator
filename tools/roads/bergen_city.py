@@ -14,7 +14,7 @@ from island_grade import grade
 from osteroy_dem import sample as eastern
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK = ROOT.parents[1] / 'work/bergen-city'
+WORK = ROOT / 'work/bergen-city'
 OUT = ROOT / 'public/data/bergen-city.json'
 TERMINAL = {688058102,468940455,688058497,468940451,468940424,1463801858}
 ARNA = {(9084.16,43591.62):15.04, (9243.55,40721.92):26.957}

@@ -16,7 +16,7 @@ import south_dem
 
 WEST,NORTH,SIZE = -71000,6776000,8
 N,NX,NY = 1000,6,9
-CACHE = Path(os.environ.get('SOTRA_DEM',Path(__file__).resolve().parents[4]/'work/sotra/dem'))
+CACHE = Path(os.environ.get('SOTRA_DEM',Path(__file__).resolve().parents[2]/'work/sotra/dem'))
 
 def keys():
     return sorted(((i,j) for j in range(NY) for i in range(NX)),

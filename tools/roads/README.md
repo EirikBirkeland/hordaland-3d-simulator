@@ -1,6 +1,6 @@
 # Building the regional roads
 
-The application reads the compiled assets in `public/data`. Run these tools only when changing the road network. Work in this directory with Python 3, NumPy, SciPy, Shapely 2, pyproj, tifffile, Pillow and curl.
+The application reads the compiled assets in `public/data`. Run these tools only when changing the road network. For the regional caches below, set `WORKDIR` to the absolute path of the project’s `work/` folder. Work in this directory with Python 3, NumPy, SciPy, Shapely 2, pyproj, tifffile, Pillow and curl.
 
 1. Run `python3 height.py` to fetch or validate the Kartverket terrain tiles. The two local Duesund horizon rasters ship with the source.
 2. Run `python3 build.py`, then `python3 network.py`. The first pass generates the ferry approach, Fv570 and Matre corridor. The second pass joins the connected roads to the nearest corresponding vertices of those profiles.

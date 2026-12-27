@@ -39,7 +39,7 @@ def footprint(nodes):
     return domain, vertices, vertices[index], (removed*3).tolist()
 
 
-def bake(path=Path('/tmp/nordhordland-north.json')):
+def bake(path=(Path(__file__).resolve().parents[2] / 'work/nordhordland-north.json')):
     roads = [r for r in combined_roads() if any(p[1]<SOUTH+70 and p[0]<EAST+70 for p in r['points'])]
     nodes = np.asarray([p for r in roads for p in r['points'] if p[1]<SOUTH+70 and p[0]<EAST+70])
     domain, old, fixed, removed = footprint(nodes)

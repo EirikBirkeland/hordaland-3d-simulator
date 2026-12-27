@@ -106,7 +106,7 @@ def bake():
     y[cKDTree(edge).query(fixed[:,::2])[1]] = fixed[:,1]
     xyz = np.column_stack([x,y,z])
     bake_north()
-    north = json.loads(Path('/tmp/nordhordland-north.json').read_text())
+    north = json.loads((Path(__file__).resolve().parents[2] / 'work/nordhordland-north.json').read_text())
     faces = np.vstack([faces,unpack(north,'index')+len(xyz)])
     xyz = np.vstack([xyz,unpack(north)/100])
     tmp = DATA/'nordhordland-merged.tmp.json'

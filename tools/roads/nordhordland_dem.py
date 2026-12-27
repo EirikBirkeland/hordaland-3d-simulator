@@ -15,7 +15,7 @@ from scipy.ndimage import map_coordinates
 import height
 import south_dem
 
-CACHE=Path(__file__).resolve().parents[4]/'work/nordhordland/dem'
+CACHE=Path(__file__).resolve().parents[2]/'work/nordhordland/dem'
 WEST,NORTH=-75000,6811440
 # step, tile dimensions and number of columns and rows
 COARSE=(32,768,840,3,2)
