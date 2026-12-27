@@ -1,0 +1,156 @@
+[
+  {
+    "id": "rabbitfish",
+    "en": "Rabbit fish",
+    "no": "Havmus",
+    "latin": "Chimaera monstrosa",
+    "habitat": "Deep shelf basins and the continental slope, often at 300–500 m",
+    "note": "Watch the broad pectoral fins beat like wings as the long, whip-like tail trails behind.",
+    "source": "https://www.hi.no/hi/temasider/arter/havmus"
+  },
+  {
+    "id": "velvet-lanternshark",
+    "en": "Velvet belly lanternshark",
+    "no": "Svarthå",
+    "latin": "Etmopterus spinax",
+    "habitat": "Over soft seabeds in deep fjords and offshore, usually at 200–500 m",
+    "note": "Tiny organs on the belly produce light. Look for a spine just ahead of each of the two dorsal fins.",
+    "source": "https://www.hi.no/hi/temasider/arter/svartha"
+  },
+  {
+    "id": "grenadier",
+    "en": "Roundnose grenadier",
+    "no": "Skolest",
+    "latin": "Coryphaenoides rupestris",
+    "habitat": "Near the bottom in deep fjords and shelf basins, 300–1,200 m",
+    "note": "A blunt snout and large eyes give way to a grey body that tapers to a fine point at the tail.",
+    "source": "https://www.hi.no/hi/temasider/arter/skolest"
+  },
+  {
+    "id": "blue-ling",
+    "en": "Blue ling",
+    "no": "Blålange",
+    "latin": "Molva dypterygia",
+    "habitat": "Deep fjords, shelf basins and the upper slope, usually at 350–500 m",
+    "note": "The lower jaw sticks out. A short dorsal fin sits just behind the head, followed by a much longer one.",
+    "source": "https://www.hi.no/hi/temasider/arter/blalange"
+  },
+  {
+    "id": "silvery-lightfish",
+    "en": "Silvery lightfish",
+    "no": "Laksesild",
+    "latin": "Maurolicus muelleri",
+    "habitat": "Open water in Masfjorden, adults around 200 m in autumn and winter",
+    "note": "Young fish rise from about 100 m to feed near the surface at dusk, sink during the night and rise again at dawn.",
+    "source": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2019.00787/full"
+  },
+  {
+    "id": "blackmouth-catshark",
+    "en": "Blackmouth catshark",
+    "no": "Hågjel",
+    "latin": "Galeus melastomus",
+    "habitat": "Sand, gravel and mud off western Norway, usually at 200–500 m",
+    "note": "Large pale-edged blotches run along the brown back. The inside of the mouth is black.",
+    "source": "https://www.hi.no/hi/temasider/arter/hagjel"
+  },
+  {
+    "id": "glacier-lanternfish",
+    "en": "Glacier lanternfish",
+    "no": "Nordlig lysprikkfisk",
+    "latin": "Benthosema glaciale",
+    "habitat": "Open water in Masfjorden, mostly deeper than 200 m by day",
+    "note": "Some rise at night, others rise in daylight and a third group stays deep around the clock.",
+    "source": "https://link.springer.com/article/10.1007/s00227-011-1822-4"
+  },
+  {
+    "id": "greater-argentine",
+    "en": "Greater argentine",
+    "no": "Vassild",
+    "latin": "Argentina silus",
+    "habitat": "Deep fjords and shelf basins down to the shelf edge, typically 300–800 m",
+    "note": "Look for large eyes and broad silver scales. The biggest fish usually swim deeper than 400 m.",
+    "source": "https://www.hi.no/hi/temasider/arter/vassild"
+  },
+  {
+    "id": "arctic-skate",
+    "en": "Arctic skate",
+    "no": "Isskate",
+    "latin": "Amblyraja hyperborea",
+    "habitat": "Cold seabed on the Norwegian Sea continental slope, often at 800–1,400 m",
+    "note": "A row of stout thorns runs down the middle of the back and along the short tail.",
+    "source": "https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/arcticskate-raieboreale-eng.html"
+  },
+  {
+    "id": "glacial-eelpout",
+    "en": "Glacial eelpout",
+    "no": "Arktisk ålebrosme",
+    "latin": "Lycodes frigidus",
+    "habitat": "Cold Norwegian Sea floor, often at 1,000–1,800 m",
+    "note": "At 1,600 m on Mohns Ridge, researchers filmed one guarding a clutch of white eggs in a small seabed cave.",
+    "source": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1666456/full"
+  },
+  {
+    "id": "spurdog",
+    "en": "Spurdog",
+    "no": "Pigghå",
+    "latin": "Squalus acanthias",
+    "habitat": "Outer fjords and coastal shelf waters, usually at 10–200 m",
+    "note": "Males and females often travel in separate schools. The sharks in a school tend to be similar in size.",
+    "source": "https://www.hi.no/en/hi/temasider/species/spiny-dogfish"
+  },
+  {
+    "id": "hake",
+    "en": "European hake",
+    "no": "Lysing",
+    "latin": "Merluccius merluccius",
+    "habitat": "Near the bottom in fjords and offshore waters, 30–600 m",
+    "note": "The lower jaw juts out past a black mouth. Look for matching notches in the two long fins just ahead of the tail.",
+    "source": "https://www.hi.no/hi/temasider/arter/lysing",
+    "photo": "https://www.hi.no/hi/temasider/arter/lysing",
+    "edition": 2
+  },
+  {
+    "id": "blue-whiting",
+    "en": "Blue whiting",
+    "no": "Kolmule",
+    "latin": "Micromesistius poutassou",
+    "habitat": "Midwater in deep Norwegian fjords and offshore, usually at 100–600 m",
+    "note": "The gap between the second and third dorsal fins is wider than the base of the first. The inside of the mouth is black.",
+    "source": "https://www.hi.no/hi/temasider/arter/kolmule",
+    "photo": "https://www.hi.no/resources/publikasjoner/rapport-fra-havforskningen/2016/rapport_nr_29-2016_sb.pdf#page=56",
+    "edition": 2
+  },
+  {
+    "id": "norway-pout",
+    "en": "Norway pout",
+    "no": "Øyepål",
+    "latin": "Trisopterus esmarkii",
+    "habitat": "In large schools over mud in fjords and on the shelf, usually at 50–250 m",
+    "note": "The eye is wider than the snout is long. Look for a black spot just above the base of each pectoral fin.",
+    "source": "https://www.hi.no/hi/temasider/arter/oyepal",
+    "photo": "https://www.hi.no/hi/radgivning/kvoterad/2026/oyepal",
+    "edition": 2
+  },
+  {
+    "id": "basking-shark",
+    "en": "Basking shark",
+    "no": "Brugde",
+    "latin": "Cetorhinus maximus",
+    "habitat": "Open coastal waters, often near the surface where plankton gathers",
+    "note": "Five enormous gill slits almost encircle the head. As the shark swims with its mouth open, fine gill rakers strain plankton from the water.",
+    "source": "https://www.hi.no/hi/temasider/arter/brugde",
+    "photo": "https://exploreyourshore.ie/marine-surveys/irish-basking-shark-project/",
+    "edition": 2
+  },
+  {
+    "id": "porbeagle",
+    "en": "Porbeagle",
+    "no": "Håbrann",
+    "latin": "Lamna nasus",
+    "habitat": "Open water off western Norway, from the surface to deeper winter grounds",
+    "note": "Look for a white patch on the loose rear corner of the first dorsal fin. Two low ridges run along each side of the tail base.",
+    "source": "https://www.hi.no/hi/temasider/arter/habrann",
+    "photo": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/porbeagle/",
+    "edition": 2
+  }
+]

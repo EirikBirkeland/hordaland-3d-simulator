@@ -1,0 +1,92 @@
+[
+  {
+    "id": "forest-kelp",
+    "en": "Tangle",
+    "no": "Stortare",
+    "latin": "Laminaria hyperborea",
+    "habitat": "Rocky reefs on the exposed outer coast",
+    "note": "A rough, stiff stalk holds the divided blade upright. Look for smaller red seaweeds growing on the stalk.",
+    "source": "https://snl.no/stortare"
+  },
+  {
+    "id": "oarweed",
+    "en": "Oarweed",
+    "no": "Fingertare",
+    "latin": "Laminaria digitata",
+    "habitat": "Exposed rocks around and just below low water",
+    "note": "The smooth, flexible stalk flattens where it meets a broad blade split into long fingers.",
+    "source": "https://snl.no/fingertare"
+  },
+  {
+    "id": "sugar-kelp",
+    "en": "Sugar kelp",
+    "no": "Sukkertare",
+    "latin": "Saccharina latissima",
+    "habitat": "Stones and shells in sheltered bays and fjords",
+    "note": "One long, undivided blade hangs like a ribbon, often with ruffled edges and a puckered centre.",
+    "source": "https://snl.no/sukkertare"
+  },
+  {
+    "id": "eelgrass",
+    "en": "Eelgrass",
+    "no": "Ålegras",
+    "latin": "Zostera marina",
+    "habitat": "Shallow sand and mud in sheltered bays",
+    "note": "This flowering plant forms dense underwater meadows. Its narrow green leaves can reach a metre in length.",
+    "source": "https://www.hi.no/hi/temasider/arter/alegras"
+  },
+  {
+    "id": "bladderwrack",
+    "en": "Bladderwrack",
+    "no": "Blæretang",
+    "latin": "Fucus vesiculosus",
+    "habitat": "Intertidal rocks, even far inside brackish fjords",
+    "note": "Air bladders usually sit in pairs on either side of a pale midrib. Exposed shores can produce forms without bladders.",
+    "source": "https://snl.no/bl%C3%A6retang"
+  },
+  {
+    "id": "dulse",
+    "en": "Dulse",
+    "no": "Søl",
+    "latin": "Palmaria palmata",
+    "habitat": "Rocks and kelp stalks on wave-washed coasts",
+    "note": "Thin, red to purple blades often split into two or three rounded lobes at the tips.",
+    "source": "https://snl.no/s%C3%B8l"
+  },
+  {
+    "id": "knotted-wrack",
+    "en": "Knotted wrack",
+    "no": "Grisetang",
+    "latin": "Ascophyllum nodosum",
+    "habitat": "Sheltered intertidal shores deep inside fjords",
+    "note": "Large egg-shaped floats punctuate the long olive-brown fronds. Older shoots add a new float each year.",
+    "source": "https://snl.no/grisetang"
+  },
+  {
+    "id": "toothed-wrack",
+    "en": "Toothed wrack",
+    "no": "Sagtang",
+    "latin": "Fucus serratus",
+    "habitat": "Rock ledges from the lower shore into the shallows",
+    "note": "A row of saw-like teeth runs along each edge of the flat, forked frond.",
+    "source": "https://snl.no/sagtang"
+  },
+  {
+    "id": "winged-kelp",
+    "en": "Winged kelp",
+    "no": "Butare",
+    "latin": "Alaria esculenta",
+    "habitat": "Surf-beaten outer reefs from low water to about 8 m",
+    "note": "The stalk continues into a yellow-brown rib down the blade. Soft, dark wings flutter on either side.",
+    "source": "https://snl.no/butare"
+  },
+  {
+    "id": "irish-moss",
+    "en": "Irish moss",
+    "no": "Krusflik",
+    "latin": "Chondrus crispus",
+    "habitat": "Rocky shores and reefs down to about 15 m",
+    "note": "This small red seaweed forks repeatedly into flat, narrow lobes that spread into a fan.",
+    "source": "https://snl.no/krusflik"
+  }
+]

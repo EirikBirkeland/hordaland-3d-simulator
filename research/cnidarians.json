@@ -1,0 +1,148 @@
+[
+  {
+    "id": "moon-jelly",
+    "en": "Moon jelly",
+    "no": "Glassmanet",
+    "latin": "Aurelia aurita",
+    "habitat": "Coastal water, including brackish fjord shallows",
+    "note": "Look through the clear, flat bell for four pink or violet horseshoes. These are the jelly’s reproductive organs.",
+    "source": "https://www.hi.no/hi/temasider/arter/maneter/glassmanet"
+  },
+  {
+    "id": "lions-mane",
+    "en": "Lion’s mane jellyfish",
+    "no": "Rød brennmanet",
+    "latin": "Cyanea capillata",
+    "habitat": "Cool coastal water, often below the warm surface layer",
+    "note": "Eight bunches of fine, trailing tentacles surround four broad, frilly arms beneath the bell.",
+    "source": "https://www.hi.no/hi/temasider/arter/maneter/rod-brennmanet"
+  },
+  {
+    "id": "plumose",
+    "en": "Plumose anemone",
+    "no": "Sjønellik",
+    "latin": "Metridium senile",
+    "habitat": "Pier pilings and rock overhangs near the low tide line",
+    "note": "A smooth column supports a dense crown of fine tentacles. Small clones often cluster around the parent.",
+    "source": "https://snl.no/sj%C3%B8nellik"
+  },
+  {
+    "id": "dead-mans-fingers",
+    "en": "Dead man’s fingers",
+    "no": "Dødmannshånd",
+    "latin": "Alcyonium digitatum",
+    "habitat": "Shallow rocky seabed with a steady current",
+    "note": "The colony’s thick fingers look furry when tiny translucent polyps reach out to catch plankton.",
+    "source": "https://snl.no/d%C3%B8dmannsh%C3%A5nd"
+  },
+  {
+    "id": "beadlet",
+    "en": "Beadlet anemone",
+    "no": "Hesteaktinie",
+    "latin": "Actinia equina",
+    "habitat": "Intertidal rocks exposed at low tide",
+    "note": "This red or green anemone can draw every tentacle inside its body. A bright blue ring often marks the base.",
+    "source": "https://snl.no/hesteaktinie"
+  },
+  {
+    "id": "blue-jelly",
+    "en": "Blue jellyfish",
+    "no": "Blå brennmanet",
+    "latin": "Cyanea lamarckii",
+    "habitat": "Warmer coastal waters in summer",
+    "note": "Young bells can be white and turn blue or violet as they grow. The bell reaches about 20 cm across.",
+    "source": "https://www.hi.no/hi/temasider/arter/maneter/bla-brennmanet"
+  },
+  {
+    "id": "dahlia-anemone",
+    "en": "Dahlia anemone",
+    "no": "Sjøfjærerose",
+    "latin": "Urticina felina",
+    "habitat": "Rock crevices on wave-exposed lower shores",
+    "note": "Gravel and shell fragments stick to bumps on its body, almost hiding it when the tentacles retract.",
+    "source": "https://www.marlin.ac.uk/species/detail/1392"
+  },
+  {
+    "id": "cup-coral",
+    "en": "Devonshire cup coral",
+    "no": "Begerkorall",
+    "latin": "Caryophyllia smithii",
+    "habitat": "Submerged rock faces and stones, even in shallow water",
+    "note": "A single polyp fills a cup about 2.5 cm across. Each tentacle ends in a tiny bright knob.",
+    "source": "https://www.hi.no/hi/temasider/arter/steinkoraller"
+  },
+  {
+    "id": "reef-coral",
+    "en": "Cold-water reef coral",
+    "no": "Øyekorall",
+    "latin": "Desmophyllum pertusum",
+    "habitat": "Rocky ridges in deep fjords and on the continental shelf",
+    "note": "Stout branches grow into rounded bushes. Their stony skeletons accumulate over generations to form reefs.",
+    "source": "https://www.hi.no/hi/temasider/arter/steinkoraller"
+  },
+  {
+    "id": "helmet-jelly",
+    "en": "Helmet jellyfish",
+    "no": "Kronemanet",
+    "latin": "Periphylla periphylla",
+    "habitat": "Dark, deep fjord basins such as Lurefjorden",
+    "note": "Look for twelve thick tentacles around a tall, reddish-brown bell. This jelly can rise to the surface at night.",
+    "source": "https://www.hi.no/hi/temasider/arter/maneter/kronemanet"
+  },
+  {
+    "id": "sea-pen",
+    "en": "Phosphorescent sea pen",
+    "no": "Vanlig sjøfjær",
+    "latin": "Pennatula phosphorea",
+    "habitat": "Soft fjord bottoms, usually at 20–100 m",
+    "note": "Tiny white polyps line the red branches. When disturbed, the colony can send a wave of light up the plume.",
+    "source": "https://www.hi.no/hi/temasider/arter/sjofjer",
+    "photo": "https://www.marlin.ac.uk/species/detail/1817",
+    "edition": 2
+  },
+  {
+    "id": "sea-fan",
+    "en": "Sea fan",
+    "no": "Sjøbusk",
+    "latin": "Paramuricea placomus",
+    "habitat": "Rock and old coral skeletons along the Norwegian coast, usually 50–600 m down",
+    "note": "The orange fan spreads across the current. Tiny polyps along its branches catch drifting food.",
+    "source": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2020-43",
+    "photo": "https://www.seawater.no/fauna/cnidaria/placomus.html",
+    "edition": 2
+  },
+  {
+    "id": "dahlia-deep",
+    "en": "Deeplet sea anemone",
+    "no": "Mudderbunnsjørose",
+    "latin": "Bolocera tuediae",
+    "habitat": "Shells and stones in muddy fjord beds, usually below 40 m",
+    "note": "Each thick tentacle has a narrow groove at its base where the anemone can pinch it off.",
+    "source": "https://www.atlanterhavsparken.no/arter/mudderbunnsjorose",
+    "photo": "https://artsdatabanken.no/arter/takson/5068",
+    "edition": 2
+  },
+  {
+    "id": "fireworks-anemone",
+    "en": "Fireworks anemone",
+    "no": "Fyrverkeri-anemone",
+    "latin": "Pachycerianthus multiplicatus",
+    "habitat": "Sheltered fjord heads on mud or muddy sand, 10–130 m",
+    "note": "Up to 200 long tentacles spread around a short inner tuft. The tube hidden in the mud can be over a metre long.",
+    "source": "https://www.marlin.ac.uk/species/detail/1272",
+    "photo": "https://www.hi.no/templates/reporteditor/report-pdf?id=103656&nc=52309578922#page=19",
+    "edition": 2
+  },
+  {
+    "id": "burrowing-anemone",
+    "en": "North Sea tube anemone",
+    "no": "Sylinderanemone",
+    "latin": "Synarachnactis lloydii",
+    "synonym": "Cerianthus lloydii",
+    "habitat": "Soft sand, gravel and mud in sheltered coastal waters",
+    "note": "Look for a short inner fringe inside the wide, often banded crown. If startled, the whole animal can slip down its tube.",
+    "source": "https://www.atlanterhavsparken.no/arter/sylinderanemone",
+    "photo": "https://www.seawater.no/fauna/cnidaria/lloydii.html",
+    "edition": 2
+  }
+]

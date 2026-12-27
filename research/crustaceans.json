@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lobster",
+    "en": "European lobster",
+    "no": "Europeisk hummer",
+    "latin": "Homarus gammarus",
+    "habitat": "Rock crevices and boulder piles, usually 5–40 m deep",
+    "note": "By day it shelters under large stones. After dark it comes out to hunt.",
+    "source": "https://www.hi.no/hi/temasider/arter/hummer-europeisk"
+  },
+  {
+    "id": "langoustine",
+    "en": "Norway lobster",
+    "no": "Sjøkreps",
+    "latin": "Nephrops norvegicus",
+    "habitat": "Burrows in soft mud on the fjord floor and continental shelf",
+    "note": "Look for a pale orange head with kidney-shaped eyes peering out of a burrow.",
+    "source": "https://www.hi.no/en/hi/temasider/species/norway-lobster"
+  },
+  {
+    "id": "northern-shrimp",
+    "en": "Northern shrimp",
+    "no": "Dypvannsreke",
+    "latin": "Pandalus borealis",
+    "habitat": "Cold fjord waters over mud or clay, usually below 70 m",
+    "note": "It feeds on the bottom by day and swims up at night to feed on swarms of zooplankton.",
+    "source": "https://www.hi.no/hi/temasider/arter/kyst-og-fjordreke"
+  },
+  {
+    "id": "spiny-squat-lobster",
+    "en": "Spiny squat lobster",
+    "no": "Krinakrabbe",
+    "latin": "Galathea strigosa",
+    "habitat": "Rocky seabeds along the coast",
+    "note": "Bright blue stripes cross its reddish-brown shell. The claws are studded with spines.",
+    "source": "https://snl.no/krinakrabbe"
+  },
+  {
+    "id": "common-rock-barnacle",
+    "en": "Common rock barnacle",
+    "no": "Fjærerur",
+    "latin": "Semibalanus balanoides",
+    "habitat": "Intertidal rock faces along the coast and inside fjords",
+    "note": "The pale bands on the shore are crowds of tiny shells. Each has six wall plates and four smaller plates that form a lid.",
+    "source": "https://snl.no/rur"
+  },
+  {
+    "id": "brown-shrimp",
+    "en": "Brown shrimp",
+    "no": "Sandreke",
+    "latin": "Crangon crangon",
+    "habitat": "Shallow sandy seabeds",
+    "note": "During the day it often buries itself in sand with only its eyes showing.",
+    "source": "https://snl.no/sandreker"
+  },
+  {
+    "id": "striped-shrimp",
+    "en": "Striped shrimp",
+    "no": "Blomsterreke",
+    "latin": "Pandalus montagui",
+    "habitat": "Among seaweeds in shallow coastal water",
+    "note": "Fine red stripes stand out against a transparent shell.",
+    "source": "https://snl.no/blomsterreke"
+  },
+  {
+    "id": "rockpool-prawn",
+    "en": "Rockpool prawn",
+    "no": "Stripet strandreke",
+    "latin": "Palaemon elegans",
+    "habitat": "Rock pools around the middle of the tidal zone",
+    "note": "Reddish-brown lines run along the translucent shell, then turn into vertical bands across the abdomen.",
+    "source": "https://www.marlin.ac.uk/species/detail/2035"
+  },
+  {
+    "id": "rugose-squat-lobster",
+    "en": "Rugose squat lobster",
+    "no": "Langfingerkreps",
+    "latin": "Munida rugosa",
+    "habitat": "Rock ledges and hollows in sand beneath boulders",
+    "note": "Look for white tips and white spines on exceptionally long, slender claws.",
+    "source": "https://www.marlin.ac.uk/species/detail/1280"
+  },
+  {
+    "id": "rough-barnacle",
+    "en": "Rough barnacle",
+    "no": "Steinrur",
+    "latin": "Balanus balanus",
+    "habitat": "Rocks and mussel shells below the low-water mark",
+    "note": "Deep ridges run up the steep sides of its grey-white cone. One of the lid plates curves like a beak.",
+    "source": "https://www.marlin.ac.uk/species/detail/2222"
+  }
+]

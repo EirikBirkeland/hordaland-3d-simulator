@@ -1,0 +1,11 @@
+/dist/
+/profiling/
+/work/
+node_modules/
+__pycache__/
+*.py[cod]
+*.tmp
+.env
+.env.*
+!.env.example
+.DS_Store

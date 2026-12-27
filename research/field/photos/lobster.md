@@ -1,0 +1,7 @@
+# European lobster · `lobster` · *Homarus gammarus*
+
+Three [Institute of Marine Research photographs](https://www.hi.no/hi/temasider/arter/hummer-europeisk) show the animal head-on, from above and in close profile. HI-001087 shows the pale tips on the curved claws, orange joints at the moving fingers, ringed red antennae and paired brushes hanging below the mouth. HI-027899 shows a nearly black back with just a few white marks. HI-012136 shows ivory cups beneath the eyes and orange bases on the small pale teeth along the rostrum.
+
+Four [Seawater.no dive photographs](https://www.seawater.no/fauna/arthropoda/gammarus.html) show how the markings vary. CRW_6861 and IMG2009_7126 show conspicuous white cheek patches, warm claw margins and rows of small white points near the wrists. IMG2016-2333 shows a blue flank with broken amber flecks along its lower edge. The shell in dsc06285 carries much more surface growth.
+
+The model retains a blue adult's colour, with a darker back, scattered pale flecks and warm dusting. The eye supports, shorter rostral spines, pale wrist teeth and orange claw joints have their own geometry. The outer mouthparts turn down, with combs of golden bristles facing inward. The pointed claw ends grade from brown to ivory. The exact marks and degree of wear vary by individual. Heavy shell growth was omitted. See the [specimen notes](../lobster.md) for measurements and identification.

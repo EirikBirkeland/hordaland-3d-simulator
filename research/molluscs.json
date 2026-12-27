@@ -1,0 +1,125 @@
+[
+  {
+    "id": "mussel",
+    "en": "Blue mussel",
+    "no": "Blåskjell",
+    "latin": "Mytilus edulis",
+    "habitat": "Intertidal rocks on sheltered fjord shores",
+    "note": "Look between the shells in a cluster for the tough, elastic threads that anchor each mussel to the rock.",
+    "source": "https://www.hi.no/hi/temasider/arter/blaskjell"
+  },
+  {
+    "id": "scallop",
+    "en": "King scallop",
+    "no": "Stort kamskjell",
+    "latin": "Pecten maximus",
+    "habitat": "Gravel beds swept by strong currents",
+    "note": "The flat upper shell often lies flush with the seabed under a dusting of sediment.",
+    "source": "https://www.hi.no/hi/temasider/arter/kamskjell"
+  },
+  {
+    "id": "limpet",
+    "en": "Common limpet",
+    "no": "Albusnegl",
+    "latin": "Patella vulgata",
+    "habitat": "Wave-washed intertidal rocks and tide pools",
+    "note": "After grazing, an adult usually returns to the same shallow hollow its shell has worn into the rock.",
+    "source": "https://www.marlin.ac.uk/species/detail/1371"
+  },
+  {
+    "id": "curled-octopus",
+    "en": "Curled octopus",
+    "no": "Eledoneblekksprut",
+    "latin": "Eledone cirrhosa",
+    "habitat": "Rocky seabed below the low-tide line",
+    "note": "Each arm bears a single row of suckers. The slender tips curl up when the octopus rests.",
+    "source": "https://www.marlin.ac.uk/species/detail/1116"
+  },
+  {
+    "id": "common-whelk",
+    "en": "Common whelk",
+    "no": "Kongsnegl",
+    "latin": "Buccinum undatum",
+    "habitat": "Soft seabed with scattered stones",
+    "note": "Look for wavy ridges on a pale spiral shell. Several females may lay a shared clump of egg capsules on kelp.",
+    "source": "https://www.hi.no/hi/temasider/arter/kongsnegl"
+  },
+  {
+    "id": "common-periwinkle",
+    "en": "Common periwinkle",
+    "no": "Storstrandsnegl",
+    "latin": "Littorina littorea",
+    "habitat": "Rocks and pilings midway up the tidal zone",
+    "note": "The short, pointed shell is usually less than 2 cm tall. Many sit above the water at low tide.",
+    "source": "https://snl.no/strandsnegler"
+  },
+  {
+    "id": "sea-lemon",
+    "en": "Sea lemon",
+    "no": "Smørsnegl",
+    "latin": "Archidoris pseudoargus",
+    "habitat": "Breadcrumb sponges in kelp forests and tide pools",
+    "note": "A ring of feathery gills near the tail can vanish in an instant as the slug pulls it into its back.",
+    "source": "https://www.marlin.ac.uk/species/detail/1856"
+  },
+  {
+    "id": "dog-whelk",
+    "en": "Dog whelk",
+    "no": "Purpursnegl",
+    "latin": "Nucella lapillus",
+    "habitat": "Intertidal mussel and barnacle patches on the open coast",
+    "note": "This snail drills through the shells of barnacles and blue mussels to feed.",
+    "source": "https://snl.no/purpursnegler"
+  },
+  {
+    "id": "horse-mussel",
+    "en": "Horse mussel",
+    "no": "O-skjell",
+    "latin": "Modiolus modiolus",
+    "habitat": "Dense beds on stony seabeds",
+    "note": "The shell often measures 12–15 cm. Look for what appears to be a double point at the narrow end.",
+    "source": "https://snl.no/o-skjell"
+  },
+  {
+    "id": "flat-oyster",
+    "en": "European flat oyster",
+    "no": "Flatøsters",
+    "latin": "Ostrea edulis",
+    "habitat": "Sheltered shallows that warm up in summer",
+    "note": "Look just below the low-tide line for oysters cemented to stones or the shells of other bivalves.",
+    "source": "https://www.hi.no/hi/temasider/arter/flatosters"
+  },
+  {
+    "id": "violet-slug",
+    "en": "Violet sea slug",
+    "no": "Lilla frynsesnegl",
+    "latin": "Edmundsella pedata",
+    "habitat": "Rocky bottoms in exposed kelp forests, usually from 10 m down",
+    "note": "Look for white tips on the tufts along its violet back. It coils strings of eggs around the same hydroids it eats.",
+    "source": "https://artsdatabanken.no/arter/takson/162312/beskrivelse",
+    "photo": "https://www.seawater.no/fauna/mollusca/pedata.html",
+    "edition": 2
+  },
+  {
+    "id": "sea-hare",
+    "en": "Dotted sea hare",
+    "no": "Sjøhare",
+    "latin": "Aplysia punctata",
+    "habitat": "Among seaweeds on shallow rocky shores and in kelp forests down to about 30 m",
+    "note": "Look for tiny black eyes just ahead of the two rolled tentacles that give the sea hare its name. A shorter pair flanks the mouth.",
+    "source": "https://artsdatabanken.no/arter/takson/68669/beskrivelse",
+    "photo": "https://www.seawater.no/fauna/mollusca/punctata.html",
+    "edition": 2
+  },
+  {
+    "id": "queen-scallop",
+    "en": "Queen scallop",
+    "no": "Harpeskjell",
+    "latin": "Aequipecten opercularis",
+    "habitat": "Sandy and gravelly seabeds from the low-tide line to 100 m",
+    "note": "Both halves of the shell bulge outwards. Count about twenty ribs fanning out from the hinge on each half.",
+    "source": "https://www.marlin.ac.uk/species/detail/1997",
+    "photo": "https://www.britishmarinelifepictures.co.uk/photo27219491.html",
+    "edition": 2
+  }
+]

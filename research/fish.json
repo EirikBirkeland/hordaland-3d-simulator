@@ -1,0 +1,402 @@
+[
+  {
+    "id": "cod",
+    "en": "Atlantic cod",
+    "no": "Torsk",
+    "latin": "Gadus morhua",
+    "habitat": "Fjords and coastal waters, with young fish in the first 20 m",
+    "note": "Look for the single whisker under the chin and three separate fins along the mottled back.",
+    "source": "https://snl.no/torsk"
+  },
+  {
+    "id": "saithe",
+    "en": "Saithe",
+    "no": "Sei",
+    "latin": "Pollachius virens",
+    "habitat": "Coastal shallows as juveniles, deeper shelf waters as adults",
+    "note": "A pale, almost straight line runs down each side. Young saithe school near the surface.",
+    "source": "https://snl.no/sei"
+  },
+  {
+    "id": "pollack",
+    "en": "Pollack",
+    "no": "Lyr",
+    "latin": "Pollachius pollachius",
+    "habitat": "Above rocky coastal seabeds, often at 40–100 m",
+    "note": "The lower jaw juts out. Follow the dark line along the flank and watch it curve down behind the head.",
+    "source": "https://www.hi.no/hi/temasider/arter/lyr"
+  },
+  {
+    "id": "haddock",
+    "en": "Haddock",
+    "no": "Hyse",
+    "latin": "Melanogrammus aeglefinus",
+    "habitat": "Near the northern North Sea shelf floor, mostly at 75–200 m as adults",
+    "note": "A black thumbprint marks each flank just below the first dorsal fin.",
+    "source": "https://www.hi.no/hi/temasider/arter/hyse"
+  },
+  {
+    "id": "tusk",
+    "en": "Tusk",
+    "no": "Brosme",
+    "latin": "Brosme brosme",
+    "habitat": "Rocky bottoms in deep fjords and on the shelf and slope, 100–1,000 m",
+    "note": "One long fin runs down the back. A white rim with a black band just inside it edges the dorsal, tail and anal fins.",
+    "source": "https://snl.no/brosme"
+  },
+  {
+    "id": "ling",
+    "en": "Common ling",
+    "no": "Lange",
+    "latin": "Molva molva",
+    "habitat": "Rock and boulder-strewn sand in fjords and on the shelf, often at 300–400 m",
+    "note": "Look for a very long, slender body and a trailing whisker on the chin. Young ling venture into shallower coastal water.",
+    "source": "https://www.hi.no/hi/temasider/arter/lange"
+  },
+  {
+    "id": "whiting",
+    "en": "Whiting",
+    "no": "Hvitting",
+    "latin": "Merlangius merlangus",
+    "habitat": "Close to the seabed along the coast and on the shelf, 10–200 m",
+    "note": "A dark dot sits at the base of each pectoral fin. Adults have a smooth chin without a whisker.",
+    "source": "https://www.hi.no/hi/temasider/arter/hvitting"
+  },
+  {
+    "id": "herring",
+    "en": "Atlantic herring",
+    "no": "Sild",
+    "latin": "Clupea harengus",
+    "habitat": "Open water in coastal inlets and over the North Sea shelf",
+    "note": "Even young herring just 3–4 cm long swim in schools. Watch for a flash of silver as the school turns.",
+    "source": "https://www.hi.no/hi/temasider/arter/nordsjosild"
+  },
+  {
+    "id": "mackerel",
+    "en": "Atlantic mackerel",
+    "no": "Makrell",
+    "latin": "Scomber scombrus",
+    "habitat": "Open water along the coast and offshore",
+    "note": "Wavy dark bars cross the blue-green back. These fast swimmers have no swim bladder and keep moving to stay afloat.",
+    "source": "https://www.hi.no/hi/temasider/arter/makrell"
+  },
+  {
+    "id": "salmon",
+    "en": "Atlantic salmon",
+    "no": "Laks",
+    "latin": "Salmo salar",
+    "habitat": "Fjords on passage between rivers and offshore feeding grounds",
+    "note": "Silvery young salmon head out through the fjords in spring and early summer. Adults return to their home river to spawn.",
+    "source": "https://www.hi.no/hi/temasider/arter/laks"
+  },
+  {
+    "id": "sea-trout",
+    "en": "Sea trout",
+    "no": "Sjøørret",
+    "latin": "Salmo trutta",
+    "habitat": "Inshore feeding grounds in fjords and near river mouths",
+    "note": "These sea-going brown trout often stay within 20 km of their river mouth and return to fresh water for winter.",
+    "source": "https://www.hi.no/en/hi/temasider/species/brown-trout"
+  },
+  {
+    "id": "ballan-wrasse",
+    "en": "Ballan wrasse",
+    "no": "Berggylt",
+    "latin": "Labrus bergylta",
+    "habitat": "Shallow coastal kelp beds in summer, deeper water in winter",
+    "note": "Check the gill cover for a marbled pattern. Two similar local wrasses have parallel stripes there.",
+    "source": "https://www.hi.no/hi/temasider/arter/leppefisk"
+  },
+  {
+    "id": "cuckoo-wrasse",
+    "en": "Cuckoo wrasse",
+    "no": "Blåstål / rødnebb",
+    "latin": "Labrus mixtus",
+    "habitat": "Shallow rocky shores among seaweed and kelp",
+    "note": "Orange-red females have three black spots along the rear of the back. Large males show vivid blue marbling.",
+    "source": "https://www.hi.no/hi/temasider/arter/leppefisk"
+  },
+  {
+    "id": "goldsinny",
+    "en": "Goldsinny wrasse",
+    "no": "Bergnebb",
+    "latin": "Ctenolabrus rupestris",
+    "habitat": "Shallow kelp beds in summer and sheltered rock crevices in winter",
+    "note": "Look for two dark spots, one high on the base of the tail and one near the front of the dorsal fin.",
+    "source": "https://www.hi.no/hi/temasider/arter/leppefisk"
+  },
+  {
+    "id": "lumpsucker",
+    "en": "Lumpsucker",
+    "no": "Rognkjeks / rognkall",
+    "latin": "Cyclopterus lumpus",
+    "habitat": "Kelp beds as juveniles, open sea until spawning along rocky shores",
+    "note": "Young fish use a suction disc on the belly to cling to kelp blades, where they look like little buds.",
+    "source": "https://www.hi.no/hi/temasider/arter/rognkjeks-rognkall"
+  },
+  {
+    "id": "plaice",
+    "en": "European plaice",
+    "no": "Rødspette",
+    "latin": "Pleuronectes platessa",
+    "habitat": "Shallow sandy flats for young fish, deeper shelf seabeds for adults",
+    "note": "Look for red spots across the upper side. Both eyes usually sit on the right side of the head.",
+    "source": "https://www.hi.no/hi/temasider/arter/rodspette"
+  },
+  {
+    "id": "halibut",
+    "en": "Atlantic halibut",
+    "no": "Kveite",
+    "latin": "Hippoglossus hippoglossus",
+    "habitat": "Coastal shallows for juveniles, fjords and offshore banks for adults",
+    "note": "The upper side ranges from dark grey-brown to olive. A swimming halibut can reveal its pale underside as it turns.",
+    "source": "https://www.hi.no/hi/temasider/arter/atlantisk-kveite"
+  },
+  {
+    "id": "anglerfish",
+    "en": "European anglerfish",
+    "no": "Breiflabb",
+    "latin": "Lophius piscatorius",
+    "habitat": "On the seabed from the shoreline into deep fjords and across the shelf",
+    "note": "A flap of skin on the first dorsal spine acts as a lure. The fish lies still and flicks it above its mouth.",
+    "source": "https://www.hi.no/hi/temasider/arter/breiflabb"
+  },
+  {
+    "id": "redfish",
+    "en": "Golden redfish",
+    "no": "Vanlig uer",
+    "latin": "Sebastes norvegicus",
+    "habitat": "Continental shelf, deep coastal waters and some fjords, 100–500 m",
+    "note": "The flanks are golden orange-red. In April and May females release live larvae just 4–6 mm long.",
+    "source": "https://www.hi.no/hi/temasider/arter/uer"
+  },
+  {
+    "id": "wolffish",
+    "en": "Atlantic wolffish",
+    "no": "Gråsteinbit",
+    "latin": "Anarhichas lupus",
+    "habitat": "Stony seabeds along the coast and in fjords",
+    "note": "Dark bands cross the blue-grey flanks. Powerful jaws crush sea urchins and mussels.",
+    "source": "https://snl.no/gr%C3%A5steinbit"
+  },
+  {
+    "id": "thornback-ray",
+    "en": "Thornback ray",
+    "no": "Piggskate",
+    "latin": "Raja clavata",
+    "habitat": "Soft seabeds along the coast and on the shelf, 20–300 m",
+    "note": "Look for a blunt snout and rows of stout thorns running along the tail.",
+    "source": "https://snl.no/piggskate"
+  },
+  {
+    "id": "dab",
+    "en": "Common dab",
+    "no": "Sandflyndre",
+    "latin": "Limanda limanda",
+    "habitat": "Shallow sandy flats and other soft coastal seabeds",
+    "note": "The lateral line makes a high arch over the pectoral fin. Both eyes sit on the right side.",
+    "source": "https://snl.no/sandflyndre"
+  },
+  {
+    "id": "flounder",
+    "en": "European flounder",
+    "no": "Skrubbe",
+    "latin": "Platichthys flesus",
+    "habitat": "Coastal shallows and river mouths, with juveniles often moving upriver",
+    "note": "Small bony bumps line the flank. Young flounder can spend several years in fresh water before returning to sea.",
+    "source": "https://snl.no/skrubbe"
+  },
+  {
+    "id": "eel",
+    "en": "European eel",
+    "no": "Ål",
+    "latin": "Anguilla anguilla",
+    "habitat": "Inshore waters and river mouths, with some eels growing up in rivers and lakes",
+    "note": "Before the long spawning journey to the Sargasso Sea, the belly turns silvery white and the back darkens to almost black.",
+    "source": "https://snl.no/%C3%A5l"
+  },
+  {
+    "id": "conger",
+    "en": "European conger",
+    "no": "Havål",
+    "latin": "Conger conger",
+    "habitat": "Rocky seabeds along the Norwegian coast",
+    "note": "The dorsal fin starts much closer to the head than on a European eel. The skin has no scales.",
+    "source": "https://snl.no/hav%C3%A5l"
+  },
+  {
+    "id": "gurnard",
+    "en": "Grey gurnard",
+    "no": "Knurr",
+    "latin": "Eutrigla gurnardus",
+    "habitat": "Mud and shell beds along the coast and on the shelf, 10–150 m",
+    "note": "Watch it walk across the bottom on finger-like rays of its pectoral fins, probing the sediment for prey.",
+    "source": "https://snl.no/knurr"
+  },
+  {
+    "id": "sprat",
+    "en": "European sprat",
+    "no": "Brisling",
+    "latin": "Sprattus sprattus",
+    "habitat": "Open water in coastal fjords, often near the surface in summer and after dusk",
+    "note": "Look for the little paired fins on the belly. They start just ahead of the fin on the back.",
+    "source": "https://www.hi.no/hi/temasider/arter/brisling/kyst-og-fjordbrisling",
+    "photo": "https://theskipper.ie/wp-content/uploads/2023/11/FFSU-FC-FIN-OC-11-23-Identification-of-Sprat-and-Herring-V1.pdf",
+    "edition": 2
+  },
+  {
+    "id": "garfish",
+    "en": "Garfish",
+    "no": "Horngjel",
+    "latin": "Belone belone",
+    "habitat": "Just below the surface along the coast in summer",
+    "note": "The lower jaw extends a little beyond the upper one. Both carry rows of sharp teeth for catching small fish.",
+    "source": "https://snl.no/horngjel",
+    "photo": "https://fjordbaelt.dk/hornfisk/",
+    "edition": 2
+  },
+  {
+    "id": "pipefish",
+    "en": "Snake pipefish",
+    "no": "Stor havnål",
+    "latin": "Entelurus aequoreus",
+    "habitat": "Among seaweeds along the coast and occasionally in open water",
+    "note": "Follow the pale blue rings to a tiny tail fin. A single fin on the back lets this fish swim backwards.",
+    "source": "https://www.hi.no/en/hi/temasider/species/snake-pipefish",
+    "photo": "https://www.asturnatura.com/especie/entelurus-aequoreus",
+    "edition": 2
+  },
+  {
+    "id": "greater-pipefish",
+    "en": "Greater pipefish",
+    "no": "Stor kantnål",
+    "latin": "Syngnathus acus",
+    "habitat": "Among eelgrass and seaweed along sheltered shores, usually within 20 m of the surface",
+    "note": "Look for the small hump behind the eyes and a tiny mouth at the end of the long, round snout.",
+    "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19672",
+    "photo": "https://www.atlanterhavsparken.no/arter/stor-kantnal",
+    "edition": 2
+  },
+  {
+    "id": "stickleback",
+    "en": "Three-spined stickleback",
+    "no": "Trepigget stingsild",
+    "latin": "Gasterosteus aculeatus",
+    "habitat": "Shallow coastal waters and brackish inlets, often among water plants",
+    "note": "Count the three spines along the back. The short third spine sits just ahead of the fin. Breeding males turn red under the chin.",
+    "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/300",
+    "photo": "https://doris.ffessm.fr/Especes/Gasterosteus-aculeatus-Epinoche-a-trois-epines-1449",
+    "edition": 2
+  },
+  {
+    "id": "two-spotted-goby",
+    "en": "Two-spotted goby",
+    "no": "Tangkutling",
+    "latin": "Pomatoschistus flavescens",
+    "synonym": "Gobiusculus flavescens",
+    "habitat": "Small shoals among kelp fronds and eelgrass in shallow coastal water",
+    "note": "Look for a black spot edged in yellow at the base of the tail. Males have a second spot below the first dorsal fin.",
+    "source": "https://artsdatabanken.no/arter/takson/161542",
+    "photo": "https://www.britishmarinelifepictures.co.uk/gobiusculus-flavescens",
+    "edition": 2
+  },
+  {
+    "id": "black-goby",
+    "en": "Black goby",
+    "no": "Svartkutling",
+    "latin": "Gobius niger",
+    "habitat": "Sand and gravel beside rocks in sheltered fjords and estuaries",
+    "note": "Look for a long fourth spine on the first dorsal fin. Older males can turn almost black.",
+    "source": "https://www.seawater.no/fauna/chordata/niger.html",
+    "photo": "https://www.britishmarinelifepictures.co.uk/gobius-niger-2",
+    "edition": 2
+  },
+  {
+    "id": "corkwing",
+    "en": "Corkwing wrasse",
+    "no": "Grønngylt",
+    "latin": "Symphodus melops",
+    "habitat": "Shallow rocky shores among seaweeds, with nests in the first 10 m",
+    "note": "Look for a dark comma behind the eye and a black spot halfway up the tail stalk. Nesting males gather seaweed and guard the eggs.",
+    "source": "https://www.hi.no/resources/klimastatus-pa-bestander/20211214_Wrasse_Corkwing_narrative.pdf",
+    "photo": "https://www.seawater.no/fauna/chordata/melops.html",
+    "edition": 2
+  },
+  {
+    "id": "rock-cook",
+    "en": "Rock cook",
+    "no": "Gressgylte",
+    "latin": "Centrolabrus exoletus",
+    "habitat": "Rocky shallows among seaweed and eelgrass, usually above 25 m",
+    "note": "Look for a tiny mouth and a dusky band across the tail. Males develop vivid blue streaks in the breeding season.",
+    "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5888",
+    "photo": "https://www.britishmarinelifepictures.co.uk/centrolabrus-exoletus-2",
+    "edition": 2
+  },
+  {
+    "id": "dragonet",
+    "en": "Common dragonet",
+    "no": "Vanlig fløyfisk",
+    "latin": "Callionymus lyra",
+    "habitat": "Sand and shell gravel on the seabed, often at 20–100 m",
+    "note": "The eyes sit close together on top of a broad, flat head. A male can raise his long first dorsal fin like a sail.",
+    "source": "https://www.marlin.ac.uk/species/detail/2078/1000",
+    "photo": "https://snl.no/vanlig_fl%C3%B8yfisk",
+    "edition": 2
+  },
+  {
+    "id": "sea-scorpion",
+    "en": "Short-spined sea scorpion",
+    "no": "Vanlig ulke",
+    "latin": "Myoxocephalus scorpius",
+    "habitat": "Sand and rocky seabeds along the Norwegian coast, often in the first 25 m",
+    "note": "Look for the pair of short spines on each gill cover and the broad, banded fins just behind them.",
+    "source": "https://www.seawater.no/fauna/chordata/scorpius.html",
+    "photo": "https://snl.no/vanlig_ulke",
+    "edition": 2
+  },
+  {
+    "id": "butterfish",
+    "en": "Butterfish",
+    "no": "Tangsprell",
+    "latin": "Pholis gunnellus",
+    "habitat": "Under stones and among kelp from the low tide line to about 30 m",
+    "note": "Follow the row of pale rings along the back. Each surrounds a black spot at the base of the long dorsal fin.",
+    "source": "https://snl.no/tangsprell",
+    "photo": "https://www.seawater.no/fauna/chordata/gunnellus.html",
+    "edition": 2
+  },
+  {
+    "id": "shanny",
+    "en": "Shanny",
+    "no": "Tangkvabbe",
+    "latin": "Lipophrys pholis",
+    "habitat": "Rock pools, crevices and the undersides of boulders on rocky shores",
+    "note": "Look for a blunt head with high eyes and pale lips. A deep notch divides the long dorsal fin, with a dark spot between its first two spines.",
+    "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11871",
+    "photo": "https://doris.ffessm.fr/Especes/Lipophrys-pholis-Mordocet-2695",
+    "edition": 2
+  },
+  {
+    "id": "greater-weever",
+    "en": "Greater weever",
+    "no": "Fjesing",
+    "latin": "Trachinus draco",
+    "habitat": "Sandy coastal bottoms, moving into deeper water in autumn",
+    "note": "It spends the day buried in sand. Look for eyes high on the head and a short black fin ahead of the long dorsal fin.",
+    "source": "https://snl.no/fjesing",
+    "photo": "https://artsdatabanken.no/arter/takson/26556",
+    "edition": 2
+  },
+  {
+    "id": "horse-mackerel",
+    "en": "Atlantic horse mackerel",
+    "no": "Hestmakrell",
+    "latin": "Trachurus trachurus",
+    "habitat": "Open water along the Norwegian coast and over the North Sea shelf",
+    "note": "A black spot marks the rear of each gill cover. Follow the row of bony plates as it dips halfway down the silver flank and runs straight to the tail.",
+    "source": "https://www.hi.no/hi/temasider/arter/hestmakrell",
+    "photo": "https://www.opalesurfcasting.net/connaissances/faune-et-flore/le-chinchard-commun-trachurus-trachurus.html",
+    "edition": 2
+  }
+]

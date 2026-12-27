@@ -1,0 +1,15 @@
+# Whale photo studies
+
+I viewed the underwater photographs linked below and compared the models from both sides, above, below and at the face. The geometry and vertex colours are procedural. No photograph is embedded in a model.
+
+## pilot-whale · Long-finned pilot whale · *Globicephala melas*
+
+The [Mediterranean group photograph](https://www.picture-worl.org/mammifere-mediterranee-globicephala-melas-traill-18099.html) ([underwater view](https://picture-worl.org/_media/img/large/globicephala-melas--traill-1809-10.jpg)) shows a high rounded melon, very short muzzle, dark eye crease, low nape and broad, rounded hook to the dorsal fin. I reshaped the forehead, nape, mouth corner and dorsal fin, narrowed the eyelid opening and gave the long pectorals a more marked bend. The ventral animal in the [Grindahvalur photograph](https://www.grindahvalur.org/english.html) ([belly view](https://www.grindahvalur.org/img/background/Header-phone.jpg)) shows two lobes, a central cleft, thin lateral branches and a fine stripe that widens again toward the rear. I rebuilt the pale marking around those landmarks. Saddle brightness and the small rake marks vary by animal.
+
+## fin-whale · Fin whale · *Balaenoptera physalus*
+
+In [Phillip Colla's broadside photograph](https://www.oceanlight.com/spotlight.php?img=27594) the slender snout lifts slightly at the tip. The pale right jaw drops sharply at the hinge and the skin gathers at the flipper base. The [Parc national de Port-Cros view from above](https://www.portcros-parcnational.fr/fr/des-connaissances/patrimoine-naturel/la-faune/cetaces/rorqual-commun) shows the narrow central ridge, dark lines above the lips and a much stronger pale sweep behind the right eye. I revised the head sections, lip profile, unequal cheek markings, shoulder folds, swept flippers and taper of the ventral grooves. The left jaw stays dark. The precise chevron edges and groove spacing are approximations.
+
+## humpback · Humpback whale · *Megaptera novaeangliae*
+
+The [Whales Bermuda underwater group](https://www.whalesbermuda.com/documentary-films-1) and [John Granata's Silver Bank photographs](https://petapixel.com/2020/02/01/a-whale-tail-overcoming-fear-to-swim-with-humpback-whales/) show long white flippers with dark roots, irregular front edges, a dark chin and broad throat folds. I revised the flipper reach and tilt, set unevenly spaced bumps along the leading edges, broke up the pigment around the elbows and tips, reshaped the jaw, blended the rostral tubercles into the skin and varied the depth and spread of the throat folds. [Rachel Moore's eye portrait](https://petapixel.com/2024/12/12/humpback-whale-swims-up-to-photographer-for-incredible-close-up-picture-rachel-moore/) and [a second eye view from Tonga](https://www.travel-tour-guide.com/Tonga_whales_pictures/4_swim_with_whales_in_tonga_whales_photos.htm) informed the layered brow, lower lid and long crease. The eye studies are from a different population. The fluke pattern, shell groups and exact skin markings are individual design choices.

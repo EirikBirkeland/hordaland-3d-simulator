@@ -1,0 +1,136 @@
+[
+  {
+    "id": "starfish",
+    "en": "Common starfish",
+    "no": "Vanlig korstroll",
+    "latin": "Asterias rubens",
+    "habitat": "Shallow rocks and gravel near mussel beds",
+    "note": "Look for a straight row of small spines down the centre of each arm.",
+    "source": "https://artsdatabanken.no/arter/takson/3378/beskrivelse"
+  },
+  {
+    "id": "edible-urchin",
+    "en": "Edible sea urchin",
+    "no": "Rød kråkebolle",
+    "latin": "Echinus esculentus",
+    "habitat": "Rocky seabed among kelp, often within 40 m of the surface",
+    "note": "Look closely at the reddish spines. Their tips are often violet.",
+    "source": "https://www.marlin.ac.uk/species/detail/1311"
+  },
+  {
+    "id": "sunstar",
+    "en": "Common sunstar",
+    "no": "Piggsolstjerne",
+    "latin": "Crossaster papposus",
+    "habitat": "Steep rock walls and soft seabeds",
+    "note": "Tufts of long spines cover the central disc and all 8 to 14 arms.",
+    "source": "https://artsdatabanken.no/arter/takson/3368/beskrivelse"
+  },
+  {
+    "id": "green-urchin",
+    "en": "Green sea urchin",
+    "no": "Grønn kråkebolle",
+    "latin": "Strongylocentrotus droebachiensis",
+    "habitat": "Shallow rocky seabed along the coast",
+    "note": "It scrapes algae off the rock with a set of jaws called Aristotle’s lantern.",
+    "source": "https://www.hi.no/hi/temasider/arter/krakebolle"
+  },
+  {
+    "id": "sea-cucumber",
+    "en": "Red sea cucumber",
+    "no": "Rødpølse",
+    "latin": "Parastichopus tremulus",
+    "habitat": "Soft sediment on deep fjord floors",
+    "note": "It feeds in patches of fine sand rich in organic debris, swallowing sediment to extract the food.",
+    "source": "https://www.hi.no/resources/23-2018-Framtidsrettet-mat_1408.pdf#page=28"
+  },
+  {
+    "id": "spiny-starfish",
+    "en": "Spiny starfish",
+    "no": "Piggkorstroll",
+    "latin": "Marthasterias glacialis",
+    "habitat": "Rock and gravel in the shallows, even inside harbours",
+    "note": "Rows of stout, blunt spines run along both edges of each arm as well as down the centre.",
+    "source": "https://artsdatabanken.no/arter/takson/3352/beskrivelse"
+  },
+  {
+    "id": "brittle-star",
+    "en": "Common brittle star",
+    "no": "Skjørslangestjerne",
+    "latin": "Ophiothrix fragilis",
+    "habitat": "Rock crevices and coarse gravel in tidal currents",
+    "note": "Each of the five spiny arms can be about five times as long as the central disc is wide.",
+    "source": "https://www.marlin.ac.uk/species/detail/1198"
+  },
+  {
+    "id": "red-cushion-star",
+    "en": "Red cushion star",
+    "no": "Glattsypute",
+    "latin": "Porania pulvillus",
+    "habitat": "Sloping rock and kelp blades",
+    "note": "Check the undersides of kelp blades for this short-armed star hanging upside down.",
+    "source": "https://artsdatabanken.no/arter/takson/3375/beskrivelse"
+  },
+  {
+    "id": "seven-armed-starfish",
+    "en": "Seven-armed starfish",
+    "no": "Sjuarmsjøstjerne",
+    "latin": "Luidia ciliaris",
+    "habitat": "Sand and gravel on the western Norwegian coast",
+    "note": "This pale brown star often buries its seven arms in the sediment.",
+    "source": "https://artsdatabanken.no/arter/takson/3344/beskrivelse"
+  },
+  {
+    "id": "feather-star",
+    "en": "Northern feather star",
+    "no": "Fjærsjølilje",
+    "latin": "Antedon petasus",
+    "habitat": "Sheltered rock and wrecks, often below 20 m",
+    "note": "Ten feathery arms spread above a cluster of short, banded appendages that grip the rock.",
+    "source": "https://www.marlin.ac.uk/species/detail/2116"
+  },
+  {
+    "id": "blood-star",
+    "en": "Northern blood star",
+    "no": "Blodsjøstjerne",
+    "latin": "Henricia sanguinolenta",
+    "habitat": "Cold rocky seabeds, often among sponges",
+    "note": "The pale tips of the five rounded arms often curl upwards. Several Norwegian Henricia species look alike, so the exact species can be hard to confirm.",
+    "source": "https://www.seawater.no/fauna/echinodermata/Henricia.html",
+    "photo": "https://doris.ffessm.fr/Especes/Henricia-sanguinolenta-Etoile-cuir-sanguine-368",
+    "edition": 2
+  },
+  {
+    "id": "sand-star",
+    "en": "Sand star",
+    "no": "Kamsjøstjerne",
+    "latin": "Astropecten irregularis",
+    "habitat": "Sand and sandy mud along the Norwegian coast, often just beneath the surface",
+    "note": "Look for a comb of flat spines along each arm. Sometimes only the five tips stick out of the sand.",
+    "source": "https://artsdatabanken.no/arter/takson/3358/beskrivelse",
+    "photo": "https://www.britishmarinelifepictures.co.uk/sand-star-astropecten-irregularis-1",
+    "edition": 2
+  },
+  {
+    "id": "heart-urchin",
+    "en": "Common heart urchin",
+    "no": "Sandsjømus",
+    "latin": "Echinocardium cordatum",
+    "habitat": "Buried in sand or muddy sand from the lower shore to about 200 m",
+    "note": "Look for the groove between the two rounded front lobes. Long tube feet reach up through a shaft in the sand to collect food.",
+    "source": "https://snl.no/sandsj%C3%B8mus",
+    "photo": "https://www.marlin.ac.uk/species/detail/1417",
+    "edition": 2
+  },
+  {
+    "id": "hatpin-urchin",
+    "en": "Pencil urchin",
+    "no": "Sjøpiggsvinkonge",
+    "latin": "Cidaris cidaris",
+    "habitat": "Rock, sand and muddy seabeds, usually below 50 m",
+    "note": "A ring of tiny pale spines guards the muscles at the base of each long spine.",
+    "source": "https://doris.ffessm.fr/Especes/Cidaris-cidaris-Oursin-lance-gris-466",
+    "photo": "https://jncc.gov.uk/our-work/hatton-bank-mpa/",
+    "edition": 2
+  }
+]

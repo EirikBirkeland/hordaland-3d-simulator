@@ -1,0 +1,92 @@
+[
+  {
+    "id": "porpoise",
+    "en": "Harbour porpoise",
+    "no": "Nise",
+    "latin": "Phocoena phocoena",
+    "habitat": "Western Norwegian fjords and coastal waters",
+    "note": "A dark stripe runs from the corner of the mouth to the flipper.",
+    "source": "https://www.hi.no/hi/temasider/arter/nise"
+  },
+  {
+    "id": "harbour-seal",
+    "en": "Harbour seal",
+    "no": "Steinkobbe",
+    "latin": "Phoca vitulina",
+    "habitat": "Sheltered skerries and fjords year-round",
+    "note": "At low tide, groups haul out on rocks and sandbanks that were underwater just hours earlier.",
+    "source": "https://www.hi.no/hi/temasider/arter/steinkobbe"
+  },
+  {
+    "id": "minke",
+    "en": "Common minke whale",
+    "no": "Vågehval",
+    "latin": "Balaenoptera acutorostrata",
+    "habitat": "Outer coast and North Sea shelf in summer",
+    "note": "Look for a bright white band across each dark flipper.",
+    "source": "https://www.hi.no/hi/temasider/arter/vagehval"
+  },
+  {
+    "id": "orca",
+    "en": "Orca",
+    "no": "Spekkhogger",
+    "latin": "Orcinus orca",
+    "habitat": "Open coast and occasional spring visits to western fjords",
+    "note": "A few pods return to the same western fjords each spring to hunt seals, porpoises and fish.",
+    "source": "https://www.hi.no/hi/nyheter/2025/mai/folg-reisen-pa-sporet-av-vestlandsspekkhoggerne"
+  },
+  {
+    "id": "grey-seal",
+    "en": "Grey seal",
+    "no": "Havert",
+    "latin": "Halichoerus grypus",
+    "habitat": "Wave-exposed islets and rocks on the outer coast",
+    "note": "The long muzzle gives the head a distinctive horse-like profile.",
+    "source": "https://www.hi.no/hi/temasider/arter/havert"
+  },
+  {
+    "id": "white-beaked-dolphin",
+    "en": "White-beaked dolphin",
+    "no": "Kvitnos",
+    "latin": "Lagenorhynchus albirostris",
+    "habitat": "Open water over the North Sea shelf",
+    "note": "The beak can be dark. Look for a pale patch across the back just behind the dorsal fin.",
+    "source": "https://www.hi.no/hi/temasider/arter/springer"
+  },
+  {
+    "id": "white-sided-dolphin",
+    "en": "Atlantic white-sided dolphin",
+    "no": "Kvitskjeving",
+    "latin": "Leucopleurus acutus",
+    "habitat": "Offshore where the shelf drops into deep water",
+    "note": "A yellowish streak runs along each flank from behind the dorsal fin towards the tail.",
+    "source": "https://www.hi.no/hi/temasider/arter/springer"
+  },
+  {
+    "id": "pilot-whale",
+    "en": "Long-finned pilot whale",
+    "no": "Grindhval",
+    "latin": "Globicephala melas",
+    "habitat": "Deep offshore waters along the continental slope",
+    "note": "The broad dorsal fin sits unusually far forward, about a third of the way back from the head.",
+    "source": "https://www.fisheries.noaa.gov/species/long-finned-pilot-whale"
+  },
+  {
+    "id": "fin-whale",
+    "en": "Fin whale",
+    "no": "Finnhval",
+    "latin": "Balaenoptera physalus",
+    "habitat": "Open sea along the edge of the continental shelf",
+    "note": "The lower jaw is pale on the whale’s right side and dark on its left.",
+    "source": "https://www.hi.no/hi/temasider/arter/finnhval"
+  },
+  {
+    "id": "humpback",
+    "en": "Humpback whale",
+    "no": "Knølhval",
+    "latin": "Megaptera novaeangliae",
+    "habitat": "Offshore migration routes, with occasional fjord visits",
+    "note": "Each flipper measures about a third of the whale’s body length.",
+    "source": "https://www.hi.no/hi/temasider/arter/knolhval"
+  }
+]

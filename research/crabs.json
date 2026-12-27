@@ -1,0 +1,92 @@
+[
+  {
+    "id": "edible-crab",
+    "en": "Edible crab",
+    "no": "Taskekrabbe",
+    "latin": "Cancer pagurus",
+    "habitat": "Rocky and sandy seabeds near kelp forests",
+    "note": "Look for black tips on both claws and a scalloped edge around the broad, reddish-brown shell.",
+    "source": "https://snl.no/taskekrabbe"
+  },
+  {
+    "id": "shore-crab",
+    "en": "European shore crab",
+    "no": "Strandkrabbe",
+    "latin": "Carcinus maenas",
+    "habitat": "Intertidal shores and shallow bays",
+    "note": "Count five teeth along the shell behind each eye and three smaller ones between the eyes.",
+    "source": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2022-15"
+  },
+  {
+    "id": "hermit-crab",
+    "en": "Common hermit crab",
+    "no": "Bernakeremittkreps",
+    "latin": "Pagurus bernhardus",
+    "habitat": "Lower shore and shallow seabeds with empty snail shells",
+    "note": "When it retreats into a borrowed snail shell, its claws block the opening. The right claw is usually larger.",
+    "source": "https://snl.no/eremittkreps"
+  },
+  {
+    "id": "great-spider-crab",
+    "en": "Great spider crab",
+    "no": "Mandolinpyntekrabbe",
+    "latin": "Hyas araneus",
+    "habitat": "Lower shore among rocks and seaweed",
+    "note": "It attaches bits of seaweed and sponge to its pear-shaped shell. Watch for long legs moving beneath the camouflage.",
+    "source": "https://snl.no/pyntekrabber"
+  },
+  {
+    "id": "harbour-crab",
+    "en": "Harbour crab",
+    "no": "Vanlig svømmekrabbe",
+    "latin": "Polybius depurator",
+    "habitat": "Sand, muddy sand and gravel below low tide",
+    "note": "The last pair of legs ends in flat swimming paddles. On larger crabs the paddles have a violet tint.",
+    "source": "https://www.marlin.ac.uk/species/detail/1175"
+  },
+  {
+    "id": "long-legged-spider-crab",
+    "en": "Long-legged spider crab",
+    "no": "Stankelbenkrabbe",
+    "latin": "Macropodia rostrata",
+    "habitat": "Seaweed beds in shallow water",
+    "note": "A tiny triangular shell tapers to a point between very long, thin legs that often carry strands of algae.",
+    "source": "https://snl.no/stankelbeinkrabber"
+  },
+  {
+    "id": "prideaux-hermit-crab",
+    "en": "Prideaux's hermit crab",
+    "no": "Anemoneeremittkreps",
+    "latin": "Pagurus prideaux",
+    "habitat": "Sand, mud or gravel just below the tide line",
+    "note": "A cloak anemone often wraps around the shell of this small, reddish hermit crab.",
+    "source": "https://www.marlin.ac.uk/species/detail/1167"
+  },
+  {
+    "id": "toad-crab",
+    "en": "Toad crab",
+    "no": "Gitarpyntekrabbe",
+    "latin": "Hyas coarctatus",
+    "habitat": "Rock and sand from the lower shore into deeper water",
+    "note": "The two horns pointing forward are longer and set farther apart than those of the great spider crab.",
+    "source": "https://www.marlin.ac.uk/species/detail/91"
+  },
+  {
+    "id": "northern-stone-crab",
+    "en": "Northern stone crab",
+    "no": "Trollkrabbe",
+    "latin": "Lithodes maja",
+    "habitat": "Hard and soft seabeds, typically 80–200 m deep",
+    "note": "The long spine between its eyes forks into a Y. A red king crab has a single point there.",
+    "source": "https://www.hi.no/hi/temasider/arter/trollkrabbe"
+  },
+  {
+    "id": "long-clawed-porcelain-crab",
+    "en": "Long-clawed porcelain crab",
+    "no": "Porselenskrabbe",
+    "latin": "Pisidia longicornis",
+    "habitat": "Under boulders and among kelp holdfasts",
+    "note": "Only three pairs of walking legs are easy to see behind its long claws. Pearly white patches often mark the shell.",
+    "source": "https://www.marlin.ac.uk/species/detail/1362"
+  }
+]

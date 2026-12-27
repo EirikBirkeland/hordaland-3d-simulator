@@ -1,0 +1,11 @@
+# Duesund water
+
+The renderer treats sea level as Y = 0 in the same metre coordinates as the dive chart. A small virtual camera dome splits air and water at the lens, with surface slopes taken from the simulation clock and the existing weather field. This is a visual model. The water level, visibility, wave trains, colour, foam and rain are illustrative and should not be read as measurements or a tide forecast.
+
+In air, the camera first records colour and depth, including nearby submerged terrain. The water pass reconstructs each viewing ray and compares the opaque hit with its crossing of the surface. A second, lower-resolution camera looks at the actual coast mirrored across sea level. Its oblique near plane excludes the flooded parts of the terrain. Surface normals disturb the reflection and the ray into the water. Fresnel weighting uses an approximate refractive index of 1.333. The reflected view, weather and nearby bed supply the colours. The light source, air haze and short wave motion are shared with the scene or the original dive lighting.
+
+From underwater, the original diving lens and lighting still operate. Inside Snell's window the sky and coast come from a wide-angle view just above the observer, with a weather-coloured sky at its edges. Outside the critical angle, the return from the seabed is an approximation using the existing diving light field. At depth or looking away from the surface, the extra camera is skipped.
+
+The surface is reconstructed around a moving mean plane. Swell displacement is limited at low angles. Very near a moving hull, refracted detail may differ from the exact underwater geometry. Screen-space refraction cannot reveal surfaces hidden behind an opaque foreground, so such samples revert to the straight view. Offscreen reflections and extreme wave directions are also approximate. The model does not simulate fluid dynamics.
+
+The implementation uses the bundled Three.js renderer and the project's existing wave, lens and lighting functions. No additional runtime data, imagery or online services are needed. The water pass shares the full-size colour and depth attachments with the diving camera. One capped secondary target serves reflection and refraction at different times.

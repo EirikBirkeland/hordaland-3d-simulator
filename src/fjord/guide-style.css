@@ -1,0 +1,186 @@
+/* The list, description and canvas each keep their own scrolling gestures. */
+#panel.guide #panelBody{overflow:hidden;grid-template-columns:minmax(225px,32%) minmax(0,1fr)}
+#panel.guide .library{min-width:0}
+.guide .libraryTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.guide #rare,.guide .visit{font-size:12px;color:var(--accent)}
+.guide #rare{gap:7px;padding:6px 9px;border:1px solid var(--line);border-radius:18px;white-space:nowrap}
+.guide #rare:hover,.guide #rare[aria-pressed=true]{border-color:var(--accent);background:#13414a}
+.guide #rare::before,.guide .gem{content:"";display:inline-block;width:6px;height:6px;border:1px solid var(--accent);transform:rotate(45deg)}
+.guide #rare[aria-pressed=true]::before,.guide .gem{background:var(--accent)}
+.guide .gem{margin:0 0 2px 9px}
+.guide #list,.guide #entry{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#34727b transparent}
+.guide #list button{overflow-wrap:anywhere}
+.guide #list svg{flex:none}
+.guide #list>p{padding:0 12px}
+.guide #plate{height:100%;overflow:hidden}
+.guide #stage{flex:1 0 clamp(182px,39vh,298px);min-height:0;isolation:isolate}
+.guide #specimen{inset:0}
+.guide #specimen:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.guide #viewerMeta{position:absolute;top:19px;left:24px;right:66px;pointer-events:none;text-shadow:0 1px 5px #00212c}
+.guide #stage #groupName{position:static;font-size:10px}
+.guide #tri{margin-top:2px;color:var(--dim);font-size:11px}
+.guide #specControls{gap:12px;bottom:14px;pointer-events:none}
+.guide #specControls>*{pointer-events:auto}
+.guide #detail{padding:6px 8px}
+.guide #resetView{min-height:34px;flex:none;text-shadow:0 1px 5px #00212c}
+.guide .magnification{display:flex;align-items:center;min-width:0;font-size:16px;color:#d0e8e8}
+.guide .magnification button{height:34px;width:30px}
+.guide .magnification #zoom{height:34px;width:clamp(64px,12vw,130px);margin:0;background:transparent;border:none}
+.guide #entry{flex:0 1 auto;min-height:0;overflow:auto;padding:19px 26px 10px}
+#panel.guide #entry .inline{flex-wrap:nowrap}
+#panel.guide #entry h2{overflow-wrap:anywhere}
+.guide #entry .modelnav{flex:none}
+.guide #entry .modelnav button:disabled{opacity:.5;cursor:default}
+#panel.guide #entry p{margin:8px 0;line-height:1.45}
+#panel.guide #entry .taxonomy{margin-top:4px;font-size:14px}
+#panel.guide #entry a{font-size:13px;text-decoration:none}
+#panel.guide #entry .taxonomy a{white-space:nowrap}
+#panel.guide #entry a:hover,#panel.guide #alternatives button:hover{text-decoration:underline;text-underline-offset:3px}
+#panel.guide #entry i{font-size:15px}
+#panel.guide #entry .observation{margin:13px 0 10px;padding-left:12px;border-left:2px solid var(--accent);color:#f4fffc}
+#panel.guide #entry .habitat{font-size:13px}
+#panel.guide #entry .visit{font-weight:550}
+.guide #destinations,.guide #alternatives{display:flex;align-items:center;flex-wrap:wrap}
+.guide #destinations{flex:none;padding:12px 26px 16px;gap:4px 20px;border-top:1px solid var(--line)}
+#panel.guide #find{white-space:nowrap;background:#9df5d9;color:#052c31;font-weight:600;border-color:transparent;gap:7px}
+#panel.guide #find:hover{background:#c5ffed}
+.guide #find svg{width:16px;height:16px;stroke-width:1.8}
+.guide #alternatives{gap:0 13px;font-size:13px;color:var(--dim)}
+.guide #alternatives:empty{display:none}
+.guide #alternatives button{min-height:34px;color:var(--accent);font-weight:500}
+@media(max-width:850px){
+ #panel.guide .library{padding-left:13px;padding-right:13px}
+ #panel.guide #entry{padding:15px 18px 9px}
+ #panel.guide #entry h2{font-size:27px}
+ .guide #destinations{padding:10px 18px;gap:0 16px}
+ .guide #alternatives{gap:0 10px;font-size:12px}
+}
+@media(max-width:680px),(max-height:480px) and (min-width:540px){
+ #panel.guide #panelBody{display:block}
+ #panel.guide .library{display:none;height:100%;padding:64px 18px 0}
+ #panel.guide.listing .library{display:flex}
+ #panel.guide.listing #plate{display:none}
+ #panel.guide #listToggle{display:inline-flex;position:absolute;left:13px;top:15px;width:36px;height:36px}
+ #panel.guide #close{right:13px;top:15px;width:36px;height:36px}
+ #panel.guide #viewerMeta{top:16px;left:60px;right:57px}
+ #panel.guide #stage #groupName{font-size:9px;letter-spacing:.14em}
+ #panel.guide #tri{font-size:10px}
+ #panel.guide #specControls{gap:8px;left:13px;right:13px;bottom:9px}
+ #panel.guide #entry h2{font-size:25px}
+ #panel.guide #search,#panel.guide #category{font-size:16px}
+ #panel.guide #find{height:38px;font-size:13px;padding:0 14px}
+}
+@media(max-height:580px){
+ #panel.guide .library{padding-top:15px}
+ #panel.guide .library h2{font-size:25px;margin:3px 0 12px}
+ #panel.guide #list{margin-top:6px}
+ #panel.guide #entry{padding:10px 16px 5px}
+ #panel.guide #destinations{padding:7px 16px}
+ #panel.guide #find{height:35px}
+ #panel.guide #entry p{margin:6px 0}
+ #panel.guide.listing .library{padding-top:10px}
+ #panel.guide.listing .libraryTop{display:none}
+ #panel.guide.listing .library h2{align-self:center;margin:8px 0 15px}
+ #panel.guide.listing #search,#panel.guide.listing #category{padding:6px 9px}
+}
+/* Landscape phones need room to rotate a model while reading and following. */
+@media(max-height:480px) and (min-width:540px){
+ #panel.guide #plate{display:grid;grid-template-columns:48% 52%;grid-template-rows:minmax(0,1fr) auto}
+ #panel.guide #stage{grid-row:1/3}
+ #panel.guide:not(.listing) #close{left:calc(48% - 49px);right:auto}
+ #panel.guide #viewerMeta{left:56px;right:56px}
+ #panel.guide #entry h2{font-size:22px}
+ #panel.guide #specControls{left:8px;right:8px;gap:5px}
+ #panel.guide #detail{padding:6px}
+ #panel.guide .magnification button{width:24px}
+ #panel.guide #zoom{width:58px}
+ #panel.guide #alternatives button{min-height:30px}
+}
+@media(max-width:355px),(max-height:480px) and (min-width:540px) and (max-width:650px){
+ #panel.guide .magnification button{display:none}
+ #panel.guide #entry,#panel.guide #destinations{padding-left:12px;padding-right:12px}
+ #panel.guide #alternatives{gap:0 8px}
+ #panel.guide #stage #groupName{letter-spacing:.08em}
+}
+@media(max-height:365px) and (max-width:539px){
+ #panel.guide #plate{overflow:auto}
+ #panel.guide #entry{flex-shrink:0}
+}
+
+/* The specimen keeps the same camera when its catalogue becomes the editor. */
+#panel.guide.painting{width:min(1380px,calc(100% - 28px));max-height:940px}
+#panel.guide.painting #panelBody{display:grid;grid-template-columns:clamp(350px,30%,400px) minmax(0,1fr)}
+#panel.guide.painting :is(.library,#listToggle,#entry){display:none}
+#panel.guide.painting #plate{display:flex;flex-direction:column}
+#panel.guide.painting #destinations{justify-content:center;flex-wrap:wrap}
+#panel.guide.painting #stage{flex:1;min-height:0}
+#panel.guide.painting #close{left:auto;right:16px;top:16px}
+#inkToggle[aria-pressed=true],#inkLive,#openInk{color:var(--accent)}
+#openInk{margin:16px 6px 0 0}
+#panel.tuning.inking #panelBody{padding:0}
+#panel.tuning.inking{overflow:hidden}
+#inkEditor,#inkDive{min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#386669 transparent;overscroll-behavior:contain;background:#061f28f5;font-size:13px}
+#inkDive{max-height:calc(100dvh - 32px)}
+.inkTop{position:sticky;top:0;background:#061f28;z-index:1;padding:21px 20px 6px;box-shadow:0 6px 8px #02131824}
+.inkTop .eyebrow{font-size:10px;margin-bottom:2px}
+.inkTitle{display:flex;align-items:center;font:29px/1.27 Georgia,serif;letter-spacing:-.8px;margin-bottom:12px}
+#inkDive .inkTitle{padding-right:34px}
+.inkTitle button{font:22px/1 system-ui;color:var(--accent);height:29px;width:32px}
+#inkUndo{margin-left:auto}
+.inkRow{display:flex;gap:6px;align-items:center}
+.inkRow button,#panel :is(#inkEditor,#inkDive) select{font-size:13px;background:#10353e;color:#e4f5f5;border:1px solid var(--line);border-radius:9px;padding:6px 11px;min-height:33px}
+.inkRow.inkSwitch button{flex:1;padding:6px 3px}
+.inkRow.inkSwitch [aria-pressed=true]{background:var(--accent);color:#052a33;font-weight:600}
+.inkScope{margin-top:8px}
+.inkScope select{flex:1}
+#panel :is(#inkEditor,#inkDive) button:disabled{opacity:.42;cursor:default}
+.inkStatus{margin:7px 0 0;color:var(--dim);font-size:12px;line-height:1.36}
+.inkContent{padding:5px 20px 21px}
+.inkTiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.inkTiles button{display:flex;flex-direction:column;gap:3px;padding:4px 5px 5px;align-items:stretch;color:#e1f5f3;background:#0b2b34;border-radius:8px;font-size:12px;line-height:1.5;border:1px solid var(--line)}
+.inkTiles button span{border-radius:4px;height:13px}
+.inkTiles button[aria-pressed=true],.inkTiles button:hover,.inkRow button:enabled:hover{border-color:var(--accent);color:var(--accent);background:#15404a}
+#panel .inkPalette label{margin:11px 0;flex:1;gap:6px;font-size:12px;justify-content:flex-start;cursor:pointer}
+#panel .inkPalette input{width:34px;height:30px;border-radius:8px;padding:2px;background:#1e444e}
+.inkPalette input::-webkit-color-swatch-wrapper{padding:0}
+.inkPalette input::-webkit-color-swatch{border:0;border-radius:5px}
+#inkFields{margin:11px 0}
+#inkShape{width:100%;margin-bottom:5px}
+#panel label.inkRange{margin:0;display:grid;grid-template-columns:94px minmax(0,1fr) 57px;gap:6px;min-height:32px;font-size:13px}
+.inkRange input{width:100%;margin:0}
+.inkRange output{font:12px ui-monospace,monospace;text-align:right;color:var(--accent)}
+.inkSlots{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:14px 0}
+.inkSlots .eyebrow{font-size:10px;margin-bottom:8px}
+.inkSlots .inkRow>div{flex:1;display:grid;gap:3px}
+.inkSlots i{display:block;width:27px;height:14px;border:1px solid var(--line);border-radius:3px}
+.inkSlots button{gap:5px;padding:4px 6px}
+.inkContent small{display:block;font-size:12px;color:var(--dim)}
+.inkSlots small,#inkFields small{margin-top:7px}
+@media(max-width:860px){
+ #inkLive kbd{display:none}
+ #inkLive{font-size:12px;padding:0 9px}
+ #panel.guide.painting #panelBody{grid-template-columns:310px minmax(0,1fr)}
+ .inkContent{padding:3px 12px 14px}
+ .inkTop{padding:13px 12px 6px}
+ .inkTiles button{font-size:11px;padding:4px 1px}
+}
+@media(max-width:700px) and (min-height:481px),(max-width:539px){
+ #panel.guide.painting #panelBody{display:flex;flex-direction:column}
+ #panel.guide.painting #plate{order:-1;flex:0 0 42%;min-height:0}
+ #panel.guide.painting #destinations{padding:6px 5px;border-bottom:1px solid var(--line)}
+ #panel.guide.painting #destinations .pill{font-size:11px;height:31px;padding:0 8px}
+ #panel.guide.painting #destinations svg,#inkToggle kbd{display:none}
+ #panel.guide.painting #viewerMeta{left:15px}
+ .inkTitle{font-size:22px;margin-bottom:5px}
+ #inkEditor .inkTop .eyebrow{display:none}
+ .inkTop{position:relative}
+ #panel.tuning.inking{top:auto;bottom:9px;max-height:48dvh}
+ #inkDive{max-height:calc(48dvh - 2px)}
+ #inkLive{position:absolute;right:0;top:54px}
+ #panel.guide #destinations{flex-wrap:wrap}
+}
+@media(max-height:580px){
+ .inkTop{position:relative}
+ #inkDive .inkTitle{padding-right:56px}
+ #panel.guide.painting #stage #viewerMeta{left:10px}
+}

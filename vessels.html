@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Hordaland · Vessels</title>
+<style>
+:root{font:15px/1.4 system-ui,sans-serif;color:#f7f6e9;background:#092832;--accent:#b2eddc;--edge:clamp(18px,4vw,68px)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 46% 41%,#537d81 0%,#244b55 46%,#09202b 94%);height:100dvh}
+body.ship{background:radial-gradient(ellipse at 49% 38%,#aac0bc 0%,#5c8086 43%,#123340 92%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+header,footer,nav,section{position:absolute;left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;gap:14px;align-items:center;pointer-events:none}
+header{top:4vh}header,footer{font:12px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+header strong{display:flex;align-items:center;gap:12px;font:26px/1 Georgia,serif;text-transform:none;letter-spacing:-.04em}
+header svg{width:38px;stroke:var(--accent);fill:none;stroke-width:2.1}
+section{bottom:16.5vh;align-items:flex-end}
+h1{font:clamp(41px,5.3vw,96px)/1 Georgia,serif;letter-spacing:-.05em;margin:6px 0 0}
+small{color:var(--accent);font:12px/1.2 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase}
+#fact{font-size:13px;text-align:right;line-height:1.8;color:#dbede9}
+b{font-weight:500;color:#fff}
+nav{bottom:5.2vh;border-top:1px solid #ffffff42;padding-top:2.2vh}
+button{pointer-events:auto;cursor:pointer;padding:9px 15px;border-radius:24px;border:1px solid transparent;color:#e8f7f2;background:transparent;font:500 14px system-ui}
+button:hover{border-color:#dbfef698}
+button[aria-pressed=true]{color:#082b32;background:var(--accent)}
+#tools{display:flex;gap:5px}#tools button{border-color:#d3ffff44;font-size:13px}
+#hint{position:absolute;top:5.3vh;left:50%;transform:translateX(-50%);color:#ecf4ee;font-size:13px;pointer-events:none}
+body.plain #ui{display:none}
+@media(max-width:890px){#hint{display:none}nav{bottom:2vh;flex-direction:column;gap:8px;padding-top:1vh}#choose{display:flex;justify-content:center;flex-wrap:wrap}
+button{padding:7px 11px;font-size:13px}section{bottom:20vh}header{top:3vh}}
+@media(max-width:610px){section{align-items:start;flex-direction:column;gap:9px;bottom:25vh}#fact{text-align:left;font-size:12px}header strong{font-size:22px}header{font-size:10px}small{font-size:10px}#tools button{font-size:12px}}
+@media(max-height:550px){#fact,#hint{display:none}section{bottom:18vh}h1{font-size:30px}header{top:3vh}nav{flex-direction:row;bottom:2vh;gap:1px}button,#tools button{font-size:11px;padding:6px}}
+</style></head>
+<body><canvas id="view" aria-label="Rotate the vessel by dragging. Wheel or pinch to zoom."></canvas>
+<div id="ui"><header><strong><svg viewBox="0 0 44 44"><path d="M3 18Q10 12 20 17T41 15M3 24Q10 18 20 23T41 21M3 30Q10 24 20 29T41 27M9 35Q15 33 21 35T34 34M10 11a14 14 0 0 1 24-1"/></svg>Hordaland</strong><span>Vessels &nbsp; / &nbsp; <span id="number"></span></span></header>
+<div id="hint">Drag to rotate · Scroll to zoom · Shift + drag to pan</div>
+<section><div><small id="role"></small><h1 id="title"></h1></div><div id="fact"></div></section>
+<nav><div id="choose"></div><div id="tools"><button id="side">Profile</button><button id="top">Plan</button><button id="spin">Rotate</button><button id="reset">Reset</button></div></nav></div>
+<script type="module" src="src/sub/studio.js"></script></body></html>

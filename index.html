@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05252e">
+<title>Hordaland — Norwegian Waters</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="src/fjord/guide-style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs>
+<symbol id="forkIcon" viewBox="0 0 24 24"><g transform="rotate(34 12 12)"><path d="M9 2v6q0 1.8 3 2v11M12 2v6m3-6v6q0 1.8-3 2" stroke-width="1.7"/></g></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1.7 12Q6 4.8 12 4.8T22.3 12Q18 19.2 12 19.2T1.7 12Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="scuba" viewBox="0 0 24 24"><path d="M2.1 8.4Q2.3 5 6 5h12q3.7 0 3.9 3.4l-.5 4.1q-.5 3.6-4.4 3.6h-.6q-2 0-2.9-2.3Q12 10 10.5 13.8q-.9 2.3-2.9 2.3H7q-3.9 0-4.4-3.6zM6 8h3m6 0h1.5"/><circle cx="12" cy="19.2" r="1.9"/><path d="M14 19.2q5.3 1.3 7.9-1.6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C10 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-8-1-10 1v14"/></symbol>
+<symbol id="cameraIcon" viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 18V8A1.5 1.5 0 0 1 3 6.5Z"/><path d="M12 13c-1.7-2-2.7-3-4-3a3 3 0 0 0 0 6c1.3 0 2.3-1 4-3s2.7-3 4-3a3 3 0 0 1 0 6c-1.3 0-2.3-1-4-3Z"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 5h3m4 0h11M3 12h11m4 0h3M3 19h5m4 0h9"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="19" r="2"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="nextSong" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M18.5 5v14" stroke-width="2"/></symbol>
+<symbol id="notes" viewBox="0 0 24 24"><path d="M8 17V5l12-2v12M8 9l12-2"/><ellipse cx="5" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="3D coast and underwater view, drag to look around"></canvas>
+<!-- Silicone skirt, glass bevel and nose pocket. The mask stays with the
+     diver when the map and instruments are hidden. -->
+<svg id="mask" hidden aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="seal" x2="0" y2="1">
+   <stop stop-color="#00080c"/><stop offset=".26" stop-color="#0b2025"/>
+   <stop offset=".68" stop-color="#051318"/><stop offset="1" stop-color="#00060a"/>
+  </linearGradient>
+  <linearGradient id="bevel" x2="0" y2="1">
+   <stop stop-color="#73989c" stop-opacity=".32"/><stop offset=".23" stop-color="#0b2127"/>
+   <stop offset=".72" stop-color="#0a2529"/><stop offset=".96" stop-color="#6ab1ae" stop-opacity=".48"/>
+   <stop offset="1" stop-color="#375c63"/>
+  </linearGradient>
+  <linearGradient id="bridge" x2="0" y2="1">
+   <stop stop-color="#35555c"/><stop offset=".12" stop-color="#0c2229"/>
+   <stop offset=".5" stop-color="#051217"/><stop offset="1" stop-color="#000609"/>
+  </linearGradient>
+  <path id="lens" d="M600 21 C464 21 334 3 173 13 Q66 18 36 86 C3 164 4 424 39 569 Q73 728 211 757 C305 776 427 777 492 764 C549 753 550 706 600 706 C650 706 651 753 708 764 C773 777 895 776 989 757 Q1127 728 1161 569 C1196 424 1197 164 1164 86 Q1134 18 1027 13 C866 3 736 21 600 21Z"/>
+  <mask id="skirt"><rect width="1200" height="800" fill="white"/><use href="#lens" fill="black"/></mask>
+ </defs>
+ <use href="#lens" stroke="#001115" stroke-width="49" opacity=".14" fill="none"/>
+ <use href="#lens" stroke="#001015" stroke-width="24" opacity=".34" fill="none"/>
+ <rect width="1200" height="800" mask="url(#skirt)" fill="url(#seal)"/>
+ <use href="#lens" stroke="#00060b" stroke-width="10" fill="none" opacity=".88"/>
+ <use href="#lens" stroke="url(#bevel)" stroke-width="3" fill="none"/>
+ <path fill="url(#bridge)" d="M510 800C561 763 559 716 600 716S639 763 690 800Z"/>
+ <path fill="none" stroke="#cefffa" stroke-opacity=".15" stroke-width="2" d="M48 114Q68 34 186 29M1152 114Q1132 34 1014 29M113 683Q158 747 289 750M1087 683Q1042 747 911 750"/>
+</svg>
+<div id="ui">
+ <div class="veil"></div>
+ <header>
+  <div class="identity">
+  <div class="logo">
+   <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18Q10 12 20 17T41 15M3 24Q10 18 20 23T41 21M5 30Q12 25 20 29T39 27M9 35Q15 33 21 35T34 34M10 11a14 14 0 0 1 24-1"/></g></svg>
+   <span>Hordaland</span>
+  </div>
+  <div id="modes" role="group" aria-label="View mode">
+   <button id="observer" aria-pressed="true" title="Invisible to wildlife (V)"><svg aria-hidden="true"><use href="#eye"/></svg>Observer</button>
+   <button id="fleet" aria-label="Submersibles" aria-pressed="false" title="Submersibles (U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="8" width="18" height="11" rx="5.5"/><path d="M2 10v7m0-3.5h2M11 8V4h4"/><circle cx="16" cy="13.5" r="2.25"/></svg><span>Sub</span></button>
+   <button id="diving" aria-pressed="false" title="Animals can sense your approach (V)"><svg aria-hidden="true"><use href="#scuba"/></svg>Diving</button>
+   <button id="ride" aria-pressed="false" title="Ride the motorcycle at Duesund ferry landing (E)" hidden><svg aria-hidden="true" viewBox="0 0 26 24"><circle cx="5" cy="16" r="4"/><circle cx="21" cy="16" r="4"/><path d="m5 16 5-6h6l-4 6H5m5-6L4 8H2m19 8-5-11h-3M9 10l3 6m6-8h2"/></svg>Ride</button>
+   <button id="jet" aria-pressed="false" title="Fly a jet (Y)" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1q1.5 1 1.5 6l8 8v2l-8-3v4l2.5 3v1l-4-1-4 1v-1l2.5-3v-4l-8 3v-2l8-8Q10.5 2 12 1Z"/></svg>Jet</button>
+  </div>
+  <button id="release" hidden class="pill" title="Leave creature (Esc)"><span id="host"></span><svg><use href="#x"/></svg></button>
+  </div>
+  <div class="tools">
+  <button id="fork" class="pill" aria-pressed="false" hidden title="Equip fork (F)"><svg><use href="#forkIcon"/></svg><span>Fork</span></button>
+   <button id="inkLive" class="pill" hidden title="Octopus patterns (K)">Patterns <kbd>K</kbd></button>
+   <button id="guide" class="pill" aria-label="Field guide"><svg><use href="#book"/></svg><span>Field guide</span></button>
+   <button id="fpsGuard" class="circle" aria-pressed="false" aria-label="FPS preserver" title="FPS preserver · 165 FPS" hidden>
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+     <path fill="#ffba12" d="M5 15a13 12 0 0 1 26 0z"/>
+     <path fill="#ffe066" d="M6 14C7 8 10 6 13 5l1 8zM14 3q4-2 8 0l-1 11h-6z"/>
+     <path fill="#df8702" d="M24 5q6 3 7 10h-5z"/>
+     <rect x="2" y="14" width="32" height="4" rx="2" fill="#ffd439"/>
+     <text x="18" y="31.5" fill="#fff" text-anchor="middle">FPS</text>
+    </svg>
+   </button>
+   <button id="screenshotMode" class="circle" title="Screenshot mode · Unlimited draw distance and photo AA (F8) · Adjust with T" aria-label="Screenshot mode" aria-keyshortcuts="F8" aria-pressed="false"><svg aria-hidden="true"><use href="#cameraIcon"/></svg></button>
+   <button id="settings" class="circle" title="Dive settings" aria-label="Dive settings"><svg><use href="#tune"/></svg></button>
+   <button id="full" class="circle" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+  </div>
+ </header>
+ <button id="minimap" aria-label="Open map"><canvas width="400" height="400" aria-hidden="true"></canvas><canvas id="rideMap" width="400" height="400" hidden aria-hidden="true"></canvas></button>
+ <aside id="performancePanel" aria-label="Performance" hidden></aside>
+ <div id="compass"><canvas id="dial" width="560" height="100"></canvas></div>
+ <div id="gauge"><div class="ruler"></div><div class="reading"><span id="depth">0.0</span> m</div></div>
+ <section id="jetHUD" hidden aria-label="Flight instruments">
+  <div class="bikeDash">
+   <div class="jetStrip"><button id="jetMap" title="Flight map (M)">Flight map ↗</button><span id="jetHeading"></span></div>
+   <div class="bikeRev"><div id="jetPower"></div></div>
+   <div class="bikeReadout"><output id="jetSpeed" aria-live="off"></output> km/h <span class="bikeGear">ALT <b id="jetAlt"></b> m</span></div>
+   <div class="jetStrip"><span id="jetAGL"></span><span id="jetStatus"></span></div>
+   <div class="bikeKeys"><kbd>W S</kbd> Speed <kbd>A D</kbd> Bank <kbd>↑ ↓</kbd> Pitch</div>
+  </div>
+  <div class="bikeTools">
+   <button id="jetCamera" title="Switch camera (B)"><kbd>B</kbd><span>Nose view</span></button>
+   <button id="jetReset" title="Return to launch point (R)"><kbd>R</kbd>Reset</button>
+   <button id="jetExit" title="Leave jet (Esc)"><kbd>Esc</kbd>Exit</button>
+  </div>
+ </section>
+ <section id="bikeHUD" hidden aria-label="Motorcycle">
+  <div class="bikeDash">
+   <button id="destination" title="Choose a route on the map (M)"><span id="rideTarget">Hosteland</span> ⇄ <span id="rideDistance"></span></button>
+   <div class="bikeRev"><div id="bikeRPM"></div></div>
+   <div class="bikeReadout"><output id="bikeSpeed" aria-live="off">0</output> km/h <span id="bikeBrake" hidden>Brake</span><span class="bikeGear">Gear <b id="bikeGear">1</b></span></div>
+   <div id="bikeRating">
+    <span id="bikeLimit" aria-label="Speed limit in km/h">–</span>
+    <span>Irresponsibility Rating</span>
+    <output id="bikeExcess" aria-label="Percentage over the speed limit" aria-live="off">–</output>
+   </div>
+   <div class="bikeKeys"><kbd>W</kbd> <span id="bikePower">Throttle</span> <kbd id="bikeDirection">RMB / A D</kbd> Steer <kbd>S</kbd> Brake</div>
+  </div>
+  <div class="bikeTools">
+   <button id="bikeGlide" title="Release the bike and open the paraglider (X)" aria-label="Deploy paraglider" aria-keyshortcuts="X"><kbd>X</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11C3 1 21 1 22 11Q12 5 2 11Zm1 1 8 6m10-6-8 6M8 10l3 8m5-8-3 8m-1 0v3"/></svg><span>Glide</span></button>
+   <button id="bikeCamera" title="Switch camera (B)"><kbd>B</kbd><span>Helmet</span></button>
+   <button id="bikeAssist" aria-pressed="false" title="Follow the highlighted route (Z)"><kbd>Z</kbd>Assist</button>
+   <button id="bikeTurn" title="Turn around when stopped (Q)"><kbd>Q</kbd>Turn</button>
+   <button id="bikeReset" title="Return to the ferry (R)"><kbd>R</kbd><span>Ferry</span></button>
+   <button id="bikePark" title="Park and dismount (Esc)"><kbd>Esc</kbd><span>Park</span></button>
+  </div>
+ </section>
+ <div class="site">
+  <button class="flat" id="location"><span class="eyebrow"><svg><use href="#pin"/></svg><span id="region">Bergen</span></span>
+  <span class="title" id="site">Vågen</span></button>
+  <div id="coord"></div>
+  <nav><button class="circle prev" aria-label="Previous dive site"><svg><use href="#right"/></svg></button><button class="flat" id="sites">01 &nbsp;/&nbsp; 04</button><button class="circle next" aria-label="Next dive site"><svg><use href="#right"/></svg></button><button class="pill" id="shore" title="Duesund shore or reef (J)" hidden>Shore</button></nav>
+ </div>
+ <div id="controls"><span><kbd>WASD</kbd> <span id="moveHint">Swim</span></span><span><kbd>Drag</kbd> Look</span><span><kbd>Space</kbd> Up</span><span><kbd>C</kbd> Down</span><span><kbd>Shift</kbd> Fast</span></div>
+ <div id="instruments" aria-hidden="true">
+  <div><small>HDG</small><b id="bearing"></b></div><div><small>ALT</small><b id="altitude"></b></div>
+ </div>
+ <div id="console" hidden>
+   <div class="subReadout"><span id="craftName"></span><output id="speed"></output></div>
+   <button class="pill" id="cabin" title="Switch camera (B)">Cockpit</button>
+   <button class="pill" id="orbit" title="Change outside angle (O)">Bow view</button>
+   <button class="circle" id="leaveCraft" title="Leave vessel (Esc)" aria-label="Leave vessel"><svg><use href="#x"/></svg></button>
+ </div>
+ <div id="helm" hidden>
+   <span id="pilotStatus" aria-live="polite"></span>
+   <div class="helmRow">
+    <button id="perspective" class="pill" aria-pressed="false"><kbd>B</kbd><span>Eye view</span></button>
+    <button id="special" data-key="KeyE" class="pill"><kbd>E</kbd><span>Action</span></button>
+    <button id="challenge" data-key="KeyX" class="pill"><kbd>X</kbd>Challenge</button>
+   </div>
+ </div>
+ <div id="musicDock" role="group" aria-label="Soundtrack">
+  <button id="musicPlay" aria-label="Play music" title="Play music"><svg><use href="#play"/></svg></button>
+  <button id="musicList" title="Soundtrack and volume" aria-label="Open soundtrack"><svg><use href="#notes"/></svg><span id="musicName" aria-live="polite">Music</span></button>
+  <button id="musicNext" aria-label="Next track" title="Next track (N)" aria-keyshortcuts="N"><svg><use href="#nextSong"/></svg><span>Next track</span></button>
+ </div>
+ <div class="bottom"><button class="circle" id="pauseButton" title="Pause motion (P)" aria-label="Pause motion"><svg><use href="#pause"/></svg></button><button class="circle" id="help" aria-label="Help">?</button></div>
+ <div id="touch"><button data-key="KeyA" class="circle" hidden>←</button><button data-key="KeyD" class="circle" hidden>→</button><button data-key="KeyW" class="circle">↑</button><button data-key="KeyS" class="circle">↓</button><button data-key="Space" class="circle">+</button><button data-key="KeyC" class="circle">−</button></div>
+ <button id="tracking" hidden class="pill" title="Stop following (Esc)"><b id="subject"></b><span id="action"></span><svg><use href="#x"/></svg></button>
+ <div id="hover"  hidden></div>
+ <div id="toast" role="status" hidden></div>
+</div>
+<div id="shade" hidden></div>
+<aside hidden id="panel">
+ <section id="panelBody"></section>
+ <button class="circle" id="close" aria-label="Close panel"><svg><use href="#x"/></svg></button>
+</aside>
+<div id="load">
+ <img id="loadImage" alt="">
+ <div class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18Q10 12 20 17T41 15M3 24Q10 18 20 23T41 21M5 30Q12 25 20 29T39 27M9 35Q15 33 21 35T34 34M10 11a14 14 0 0 1 24-1"/></g></svg>Hordaland</div>
+ <div class="loadInfo">
+  <div class="eyebrow"><svg><use href="#pin"/></svg><span id="loadRegion">Norwegian waters</span></div>
+  <div class="title" id="loadSite">Hordaland</div>
+  <div class="loadRow"><span id="status" role="status">Opening the atlas</span><span id="loadCount"></span></div>
+  <progress id="loadBar" aria-label="Scene preparation"></progress>
+  <div class="loadRow"><span id="loadDetail"></span><time id="loadTime"></time></div>
+ </div>
+</div>
+<script type="module" src="src/app.js"></script>
+</body></html>
