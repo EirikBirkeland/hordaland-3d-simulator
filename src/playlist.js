@@ -107,7 +107,6 @@ export const stations=[
   ["radio/116","Alltid for seint"]
  ]},
  {name:"Driv 106.8",songs:[
-  ["radio/07","Lys i tunnelen"],
   ["radio/17","Høgvatn"],
   ["radio/27","Forbikøyring"],
   ["radio/37","Regnbyger"],

@@ -2,6 +2,12 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;overflow:hidden}
+/* Contain fixed overlays as well as the WebGL canvas inside the recording frame. */
+:root.recordingFrame{background:#000}
+.recordingFrame body{
+ position:fixed;inset:0;margin:auto;contain:layout paint;
+ width:min(100vw,calc(100vh * 16 / 9));height:min(100vh,56.25vw)
+}
 #world,#ui,#shade,#load,.veil{position:fixed;inset:0;width:100%;height:100%}
 #world,#specimen{touch-action:none;cursor:grab;outline:none;display:block}
 #world:active,#specimen:active{cursor:grabbing}
@@ -457,7 +463,7 @@ input[type=checkbox]{width:19px;height:19px}
 }
 
 #screenshotMode svg{width:23px;height:23px;stroke-width:1.65}
-#screenshotMode[aria-pressed=true]{background:var(--accent);color:#062b2c;border-color:var(--accent)}
+#wireframe[aria-pressed=true],#screenshotMode[aria-pressed=true]{background:var(--accent);color:#062b2c;border-color:var(--accent)}
 @media(max-width:470px){
  #ui header .tools,#ui header .inline{gap:4px}
  #ui header .tools .circle,#ui header #guide{width:34px;height:34px}
@@ -476,6 +482,8 @@ input[type=checkbox]{width:19px;height:19px}
 #jetPower{height:100%;background:linear-gradient(to right,var(--accent) 70%,#ffda89);transform-origin:left}
 #jetSpeed{font:500 38px/1.16 system-ui;font-variant-numeric:tabular-nums;color:white;letter-spacing:-.04em}
 #jetStatus{color:#ffda89}
+#jetHUD.afterburner #jetPower{background:linear-gradient(to right,#48aeff,#d5f7ff 70%,#ffad58)}
+#jetHUD.afterburner #jetSpeed{color:#ffda89}
 #dispatch{position:absolute;top:clamp(85px,12vh,155px);left:50%;transform:translateX(-50%);border-radius:18px;border:1px solid var(--line);background:#051e25df;backdrop-filter:blur(15px);padding:12px 17px;color:#f6f6ed;max-width:92vw}
 #dispatch.briefing{top:47%;transform:translate(-50%,-50%);padding:24px;width:min(420px,92vw)}
 #dispatch small{font:12px ui-monospace,monospace;color:#ffda89;text-transform:uppercase;letter-spacing:.075em}
@@ -595,3 +603,99 @@ input[type=checkbox]{width:19px;height:19px}
 #fpsGuard:hover{border-color:#ffd439}
 #fpsGuard svg{width:81%;height:81%;stroke:none;font:800 14px system-ui;letter-spacing:-.45px}
 @media(max-width:520px){#fpsGuard{position:absolute;right:0;top:calc(100% + 8px)}}
+
+#bergenWarm{position:absolute;left:50%;transform:translateX(-50%);top:max(94px,12vh);width:min(244px,68vw);
+ padding:9px 14px 12px;border:1px solid var(--line);border-radius:12px;background:#06222ce8;
+ color:#f7faf3;box-shadow:0 4px 16px #01182022;pointer-events:none;font:500 13px/1.4 system-ui}
+#bergenWarm>div{display:flex;justify-content:space-between;align-items:baseline}
+#bergenWarm output{color:var(--accent);font:13px ui-monospace,monospace}
+#bergenWarm progress{display:block;width:100%;height:4px;appearance:none;accent-color:var(--accent);
+ margin-top:7px;background:#c8fff537;border:0;border-radius:6px;overflow:hidden}
+#bergenWarm progress::-webkit-progress-bar{background:transparent}
+#bergenWarm progress::-webkit-progress-value{background:var(--accent)}
+#bergenWarm progress::-moz-progress-bar{background:var(--accent)}
+
+/* Bergen residential completion map */
+#coverageMap{color:var(--accent);padding:0 14px;gap:7px}
+@media(max-width:1540px){#coverageMap{width:42px;padding:0}#coverageMap span{display:none}}
+#panel.atlas{
+ top:50%;right:50%;transform:translate(50%,-50%);width:min(1310px,calc(100% - 36px));
+ height:min(884px,calc(100% - 44px));overflow:hidden;background:#09252e;
+ box-shadow:0 18px 92px #001117b3;isolation:isolate;z-index:5
+}
+.atlas #panelBody{padding:0;height:100%;display:grid;grid-template-rows:68px minmax(0,1fr)}
+.atlas-loading{margin:24px;color:var(--dim)}
+.atlas #close{top:16px;right:18px}
+.atlas-bar,.atlas-crumbs,.atlas-title,.atlas-metric,.atlas-key{display:flex;align-items:center}
+.atlas-bar{padding:0 72px 0 25px;justify-content:space-between;border-bottom:1px solid var(--line);background:#0c2a32;gap:10px}
+.atlas-crumbs{gap:13px;min-width:0;white-space:nowrap;font-size:15px}
+.atlas-crumbs button{color:var(--accent)}
+.atlas-crumbs button:hover{text-decoration:underline}
+.atlas-crumbs span{color:#779b9e;font-size:20px}
+.atlas-crumbs strong{font-weight:500;text-overflow:ellipsis;overflow:hidden}
+.atlas-crumbs:before{content:'BERGEN';font-size:11px;letter-spacing:2px;font-weight:700;color:var(--accent);padding-right:16px;border-right:1px solid var(--line)}
+.atlas-metric{flex:none;background:#051d24;border:1px solid #c0eee52b;border-radius:22px;padding:3px}
+.atlas-metric button{font-size:13px;padding:6px 16px;border-radius:20px;font-weight:550;color:var(--dim)}
+.atlas-metric button[aria-pressed=true]{color:#072b2b;background:var(--accent)}
+.atlas-metric button:hover:not([aria-pressed=true]){background:#17404a}
+.atlas-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,31%,405px);min-height:0;font-variant-numeric:tabular-nums}
+.atlas-view{
+ position:relative;min-height:0;cursor:grab;overflow:hidden;
+ background:linear-gradient(#c2f4ec07 1px,transparent 1px) center/46px 46px,
+ linear-gradient(90deg,#c2f4ec07 1px,transparent 1px) center/46px 46px,
+ radial-gradient(ellipse at 50% 42%,#163742,#071d26 86%)
+}
+.atlas-view canvas{display:block;width:100%;height:100%;touch-action:none}
+.atlas-zoom{position:absolute;right:16px;bottom:16px;display:grid;background:#0b242df2;border:1px solid #71999977;border-radius:13px;overflow:hidden}
+.atlas-zoom button{font-size:21px;width:37px;height:37px;line-height:1}
+.atlas-zoom button+button{border-top:1px solid var(--line)}
+.atlas-zoom button:hover{color:var(--accent);background:#ffffff12}
+.atlas-zoom svg{width:16px;height:16px}
+.atlas-tip,.atlas-north,.atlas-caption{pointer-events:none;position:absolute}
+.atlas-tip{font-size:13px;background:#061920f7;border:1px solid #9aebd681;color:#eefaf6;box-shadow:0 4px 16px #0004;border-radius:10px;padding:9px 13px;white-space:pre-line;line-height:1.65}
+.atlas-north{top:18px;left:21px;display:grid;gap:3px;justify-items:center;color:#adf2e1;font:600 12px system-ui}
+.atlas-caption{bottom:14px;left:50%;transform:translateX(-50%);color:#b2cbcb;white-space:nowrap;font-size:12px;text-shadow:0 1px 2px #000}
+.atlas-side{min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--line);background:#0a2730}
+.atlas-summary{padding:24px 23px 17px;border-bottom:1px solid var(--line)}
+.atlas-overline,.atlas-heading{font-size:11px;font-weight:650;letter-spacing:1.65px;text-transform:uppercase;color:#a6c8cb}
+.atlas-heading{padding:15px 23px 8px}
+.atlas-title{justify-content:space-between;gap:6px;margin:7px 0 4px}
+#panel .atlas-title h2{font:clamp(25px,2.35vw,35px)/1.13 Georgia,serif;letter-spacing:-1px;margin:0;overflow-wrap:anywhere}
+.atlas-title strong{font-size:25px;font-weight:550;color:var(--accent)}
+.atlas-total{color:var(--dim);font-size:13px}
+.atlas-total b{font-weight:600;color:#f7faf3}
+.atlas-stack{display:flex;height:7px;overflow:hidden;border-radius:5px;margin:17px 0 12px}
+.atlas-key{gap:9px;line-height:1.95;color:#d5e5e4;font-size:13px}
+.atlas-key b{margin-left:auto;color:#f8fbfa;font-weight:550}
+.atlas-key i{width:9px;height:9px;border-radius:2px}
+.atlas-queue{margin-top:9px;color:#a8cece;font-size:12px}
+.atlas-list{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#38565d transparent;padding:0 12px 4px}
+.atlas-list button{width:100%;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 53px;align-items:baseline;text-align:left;gap:6px;font-size:14px;padding:10px 11px 13px;border-radius:7px}
+.atlas-list button:hover,.atlas-list .hover,.atlas-list button[aria-current=true]{background:#94f8de12}
+.atlas-list button[aria-current=true] span{color:var(--accent)}
+.atlas-list b{text-align:right;font-size:13px;font-weight:600;color:var(--accent)}
+.atlas-list small{color:#b2cbcb;font-size:12px}
+.atlas-list button:after,.atlas-list i{content:'';height:2px;background:#93ecda22;border-radius:1px;position:absolute;bottom:5px;left:11px;right:11px}
+.atlas-list i{background:#7cdabe;transform-origin:left}
+.atlas-credit{border-top:1px solid var(--line);padding:12px 21px;font-size:11px;line-height:1.65;color:#9cbabc}
+#panel .atlas-credit a{font-size:inherit;text-decoration:none;color:#b6d2cf}
+#panel .atlas-credit a:hover{text-decoration:underline}
+@media(max-height:740px){
+ .atlas-summary{padding:12px 20px}.atlas-stack{margin:10px 0 6px}.atlas-key{line-height:1.6}
+ .atlas-heading{padding:10px 20px 5px}.atlas-credit{padding:6px 20px}.atlas-list button{padding:7px 9px 11px}
+}
+@media(max-width:880px){.atlas-caption,.atlas-crumbs:before{display:none}.atlas-bar{padding-left:15px}.atlas-crumbs{gap:7px;font-size:14px}}
+@media(max-width:740px){
+ #panel.atlas{width:calc(100% - 14px);height:calc(100% - 14px);max-height:calc(100% - 14px);border-radius:16px}
+ .atlas #panelBody{grid-template-rows:88px minmax(0,1fr)}
+ .atlas-bar{display:grid;grid-template-columns:100%;gap:3px;padding:7px 50px 7px 14px}
+ .atlas #close{right:10px;top:9px}
+ .atlas-metric{justify-self:start}.atlas-metric button{padding:4px 12px;font-size:12px}
+ .atlas-layout{grid-template-columns:1fr;grid-template-rows:50% 50%}
+ .atlas-side{display:block;overflow:auto;border:0;border-top:1px solid var(--line)}
+ .atlas-list{overflow:visible}
+ .atlas-summary{padding:11px 17px}.atlas-overline{display:none}.atlas-title{margin:0}.atlas-stack{margin:8px 0}
+ .atlas-key{line-height:1.55}.atlas-queue{margin-top:4px}
+ .atlas-zoom{bottom:9px;right:8px}.atlas-zoom button{width:29px;height:29px}
+}
+@media(max-height:540px) and (min-width:741px){.atlas-side{display:block;overflow:auto}.atlas-list{overflow:visible}}

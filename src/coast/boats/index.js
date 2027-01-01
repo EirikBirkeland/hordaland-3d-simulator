@@ -270,6 +270,17 @@ export function boats(ctx){
  }
  function restoreService(service){
   offset=service
+  // Reconstruct the last few seconds of water motion on a mid-crossing
+  // start. Only sample route positions, never advance traffic or riders.
+  if(run(service).speed){
+   for(let i=96;i>0;i--){
+    const clock=-i/24,{distance,speed}=run(service+clock)
+    Object.assign(ferry,{x:x+sin*distance,z:z+cos*distance,speed})
+    for(const ship of routes)Object.assign(ship,ship.pose(clock))
+    surface.update({clock,camera:ctx.camera,air:false})
+   }
+   for(const ship of routes)Object.assign(ship,ship.pose(0))
+  }
   position(service,{camera:ctx.camera,clock:0,dt:0,ferrySkip:true})
   wire.update()
  }

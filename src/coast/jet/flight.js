@@ -3,7 +3,7 @@ import {jetModel} from './model.js'
 
 const {sin,cos,tan,atan2,min,max,PI}=Math
 const {clamp,damp}=T.MathUtils
-const rad=PI/180,topSpeed=1200/3.6,minSpeed=260/3.6
+const rad=PI/180,topSpeed=1200/3.6,minSpeed=260/3.6,boostSpeed=3600/3.6
 const wrap=a=>atan2(sin(a),cos(a))
 const limits=[-33400,-29300,29300,75600]
 
@@ -26,7 +26,7 @@ export function flight(scene,coast,origin,saved){
   climb=returning=0
   Object.assign(view,{yaw:0,pitch:0,zoom:1,nose:false})
   Object.assign(state,{x,z,y:max(1400,floor(x,z)+850),heading:course,
-   pitch:0,bank:0,speed:720/3.6,throttle:.57,turningBack:false})
+   pitch:0,bank:0,speed:720/3.6,throttle:.57,turningBack:false,afterburner:false})
   state.clearance=state.y-floor(x,z)
  }
  function snapshot(){
@@ -36,7 +36,7 @@ export function flight(scene,coast,origin,saved){
  reset()
  if(saved&&['x','y','z','heading','pitch','bank','speed','throttle'].every(k=>Number.isFinite(saved[k]))){
   for(const k of ['x','y','z','heading','pitch','bank','speed','throttle'])state[k]=saved[k]
-  state.speed=clamp(state.speed,minSpeed,topSpeed)
+  state.speed=clamp(state.speed,minSpeed,boostSpeed)
   course=state.heading;climb=state.pitch
   if(saved.view&&['yaw','pitch','zoom'].every(k=>Number.isFinite(saved.view[k])))Object.assign(view,saved.view)
  }
@@ -45,12 +45,18 @@ export function flight(scene,coast,origin,saved){
   const held=(a,b)=>+(keys.has(a)||keys.has(b))
   let turn=clamp((drag?.steer??0)+held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),-1,1)
   const lift=clamp((drag?.lift??0)+held('Space','ArrowUp')-held('KeyC','ArrowDown'),-1,1)
-  const gas=+keys.has('KeyW')-keys.has('KeyS')
-  const s=state
-  s.speed=clamp(s.speed+gas*dt*(gas<0?42:27),minSpeed,topSpeed)
-  s.throttle=damp(s.throttle,gas?+(gas>0):.12+.77*(s.speed-minSpeed)/(topSpeed-minSpeed),3,dt)
-  // Begin a smooth inward turn before flying out of the modelled area.
-  const margin=900+s.speed*s.speed/44
+  const s=state,brake=keys.has('KeyS')
+  s.afterburner=!brake && (keys.has('ShiftLeft') || keys.has('ShiftRight'))
+  const gas=brake?-1:s.afterburner||keys.has('KeyW')?1:0
+  if(s.afterburner)s.speed=min(boostSpeed,s.speed+160*dt)
+  else if(s.speed>topSpeed)s.speed=max(topSpeed,s.speed-(brake?240:140)*dt)
+  else s.speed=clamp(s.speed+gas*dt*(gas<0?42:27),minSpeed,topSpeed)
+  const cruise=(min(s.speed,topSpeed)-minSpeed)/(topSpeed-minSpeed)
+  s.throttle=damp(s.throttle,gas?+(gas>0):.12+.77*cruise,3,dt)
+  // Retain full-speed bank response on boost. Use the same turn radius
+  // for the boundary guard so it doesn't take control 23 km inland.
+  const turnSpeed=min(s.speed,topSpeed)
+  const margin=900+s.speed*turnSpeed/44
   const dx=sin(s.heading),dz=-cos(s.heading)
   if(!returning&&(s.x<west+margin&&dx<0||s.x>east-margin&&dx>0||
     s.z<north+margin&&dz<0||s.z>south-margin&&dz>0)){
@@ -63,13 +69,15 @@ export function flight(scene,coast,origin,saved){
   }
   s.turningBack=!!returning
   s.bank=damp(s.bank,turn*1.39,3.5,dt)
-  s.heading=wrap(s.heading+clamp(9.81*tan(s.bank)/s.speed,-.68,.68)*dt)
+  s.heading=wrap(s.heading+clamp(9.81*tan(s.bank)/turnSpeed,-.68,.68)*dt)
   const u=sin(s.heading),v=-cos(s.heading)
   // Look through the next two seconds of terrain. Raise the nose before
   // the crest, then release gently. The floor also catches very thin ridges.
   let pitch=lift*.81
-  for(let i=1;i<=8;i++){
-   const reach=s.speed*i*.26
+  // Keep the terrain samples at most 87 m apart even on afterburner.
+  const probes=Math.ceil(8*(s.speed/turnSpeed))
+  for(let i=1;i<=probes;i++){
+   const reach=s.speed*2.08*i/probes
    const rise=floor(s.x+u*reach,s.z+v*reach)+78-s.y
    pitch=max(pitch,atan2(rise,reach))
   }
@@ -93,7 +101,7 @@ export function flight(scene,coast,origin,saved){
   model.root.position.set(x,y,z)
   model.root.rotation.set(pitch,-heading,-bank,'YXZ')
   model.root.visible=!view.nose
-  model.update(throttle,bank,pitch,clock)
+  model.update(throttle,bank,pitch,clock,state.afterburner)
   const yaw=(view.nose?heading:course)+view.yaw
   let angle
   if(view.nose){
@@ -114,5 +122,5 @@ export function flight(scene,coast,origin,saved){
   view.nose=!view.nose
   view.yaw=view.pitch=0
  }
- return {state,view,snapshot,reset,step,changeView,dispose:model.dispose}
+ return {root:model.root,state,view,snapshot,reset,step,changeView,dispose:model.dispose}
 }

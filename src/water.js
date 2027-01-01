@@ -411,11 +411,14 @@ void main(){
  #include <colorspace_fragment>
 }`
 const uniform=value=>({value})
-export function waterSystem(){
+import {hullUniforms} from './coast/boats/hull-waves.js'
+import {interactions} from './coast/pond/interactive.js'
+export function waterSystem(enabled=true){
+ const wakes=interactions(enabled)
  const noise=noiseMap()
  const white=new T.DataTexture(Uint8Array.of(255,255,255,255),1,1)
  white.needsUpdate=true
- const uniforms={wreckSpill:uniform(0),fullRange:uniform(false),mirrorGain:uniform(1),rippleGain:uniform(1),rayGain:uniform(1),causticGain:uniform(1),solar:uniform(new T.Matrix4()),shadowTexel:uniform(0),penumbra:uniform(null),fullPass:uniform(0),fjord:uniform(0),clock:uniform(0),beam:uniform(.33),day:uniform(1),clarity:uniform(.78),
+ const uniforms={...hullUniforms(),...wakes.uniforms,wreckSpill:uniform(0),fullRange:uniform(false),mirrorGain:uniform(1),rippleGain:uniform(1),rayGain:uniform(1),causticGain:uniform(1),solar:uniform(new T.Matrix4()),shadowTexel:uniform(0),penumbra:uniform(null),fullPass:uniform(0),fjord:uniform(0),clock:uniform(0),beam:uniform(.33),day:uniform(1),clarity:uniform(.78),
   wreckGlow:uniform(null),wreckUV:uniform(new T.Matrix4()),
   ...weatherUniforms(),...brushUniforms(),
   field:uniform(noise),sandFlat:uniform(sandFlatMap()),tint:uniform(new T.Vector3(.018,.275,.345)),sun:uniform(new T.Vector3(.41,.69,-.60).normalize()),gaze:uniform(new T.Vector3()),
@@ -447,5 +450,5 @@ export function waterSystem(){
   m.defaultAttributeValues.presence=[1]
   return m
  }
- return {sky,material,uniforms}
+ return {sky,material,uniforms,wakes}
 }

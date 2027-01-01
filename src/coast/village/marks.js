@@ -1,3 +1,5 @@
+import {inMainlandBay} from './approach/stops.js'
+
 // OSM way direction on Fv570 runs inland from the landing. Positive
 // transverse offsets point to the driver's left, towards the ferry queue.
 const chalk = 0xd3d2c5, ochre = 0xe0b04c;
@@ -79,8 +81,8 @@ function paintRoad(v, road) {
   if (id === 7) {
     // The two queues merge into a single approach at the inland end.
     const blend = length - 21;
-    stripe(4.5, blend, -1.43, .127, ochre);
-    stripe(blend, length, -1.43, .127, ochre, 0);
+    for(const offset of [-1.54,-1.32])stripe(4.5, blend, offset, .105, ochre);
+    for(const offset of [-1.54,-1.32])stripe(blend, length, offset, .105, ochre, offset+1.43);
     stripe(0, blend, edge);
     // Interrupt the outbound edge where the service loop rejoins Fv570.
     stripe(4.5, 28.8, -edge);
@@ -96,11 +98,12 @@ function paintRoad(v, road) {
       arrow(s, 2.86, -1);
     }
   } else if (id === 115) {
+    // The marked queue gives way to broken edges before the first distance board.
     for (const side of [-1, 1]) {
-      stripe(0, length - 12, side * edge);
-      stripe(length - 12, length, side * edge, .105, chalk, side * 2.75);
+      stripe(0, 10, side * edge, .105, chalk, side * 2.75);
+      const pitch=(length-10)/Math.round((length-10)/6)
+      for(let s=10;s<length-.1;s+=pitch)stripe(s,s+3,side*2.75);
     }
-    for (let s = 0; s < length; s += 8) stripe(s, s + 6, 0, .12, ochre);
   } else {
     // Carry the broken white edges through each bridge joint. The decks
     // start a fresh 3 m dash at their first abutment. Share the residual
@@ -121,6 +124,7 @@ function paintRoad(v, road) {
       const i = dist.findIndex(d => d >= s);
       const yaw = Math.atan2(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
       for (const side of [-1, 1]) {
+        if (id === 25 && inMainlandBay(s,side)) continue;
         const [x, y, z] = at(i, s, side * (w * .5 + .44));
         if (id === 23 ? z < -267 : z > -515) continue;
         const terrain = v.height(x, z);

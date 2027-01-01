@@ -2,6 +2,7 @@ import {random} from '../../../sites.js'
 import {mail} from '../../highway/roadside/mail.js'
 import {banks} from './banks.js'
 import {maintenance,gravel} from './maintenance.js'
+import {mainlandStops} from './stops.js'
 
 // Use the transverse mitres and surveyed grade from roads.js, including
 // the narrowing end of the two-lane approach. Positive u is inland traffic's
@@ -46,4 +47,5 @@ export function approach(v){
   driveways(v)
   banks(v,paths)
   maintenance(v,paths)
+  mainlandStops(v,paths.find(path=>path.id===25))
 }

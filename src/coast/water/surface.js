@@ -1,3 +1,5 @@
+import {hullGLSL} from '../boats/hull-waves.js'
+import {interactionGLSL} from '../pond/interactive.js'
 import {shared} from '../../fjord/optics.js'
 import {waveGLSL} from '../../fjord/weather/waves.js'
 import {chopGLSL} from '../../fjord/weather/chop.js'
@@ -16,6 +18,8 @@ ${chopGLSL}
 ${rippleGLSL}
 ${foamGLSL}
 ${splashGLSL}
+${interactionGLSL}
+${hullGLSL}
 ${wavesGLSL}
 ${crossingGLSL}
 

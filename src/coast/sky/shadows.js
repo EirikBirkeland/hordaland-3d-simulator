@@ -38,11 +38,13 @@ export function shadows(ctx,light,state){
  const up=new T.Vector3().crossVectors(sun,right)
  const center=new T.Vector3(),target=light.target.position
  const bikePosition=new T.Vector3(),bikeRotation=new T.Quaternion()
+ const jetPosition=new T.Vector3(),jetRotation=new T.Quaternion()
+ let jetVisible=false
  let riding=false,lastLean,lastSteer,lastCockpit
  let lastQuality,lastTick,lastClock,texel
  light.position.copy(target).addScaledVector(sun,180)
 
- function update({camera,near,air,clock,shadowRange=192,motorcycle}){
+ function update({camera,near,air,clock,shadowRange=192,motorcycle,aircraft}){
   if(!maps)return
   // A dive can start before the first air frame. The refracted shore
   // still needs direct sunlight, but has no valid shadow map to sample.
@@ -88,13 +90,24 @@ export function shadows(ctx,light,state){
   const moved=riding!==!!bike||bike&&(
    !bikePosition.equals(bike.root.position)||!bikeRotation.equals(bike.root.quaternion)||
    lastLean!==motorcycle.lean||lastSteer!==motorcycle.steer||lastCockpit!==bike.view.cockpit)
+  // A chase view can move less than the 2 m map reuse threshold while
+  // the jet crosses dozens of texels. Never project the old silhouette
+  // onto the new pose. Also clear it when switching to the nose camera.
+  const visible=!!aircraft?.visible
+  const jetMoved=jetVisible!==visible||visible&&(
+   !jetPosition.equals(aircraft.position)||!jetRotation.equals(aircraft.quaternion))
   const tick=Math.floor(clock*q.hz)
   // A moving hull can travel several texels between budgeted updates.
   // Refresh with its pose at close range, but reuse paused frames.
-  if(!moved&&tick===lastTick&&center.distanceToSquared(target)<4){
+  if(!moved&&!jetMoved&&tick===lastTick&&center.distanceToSquared(target)<4){
    if(clock===lastClock||!ctx.boats?.vessels.some(ship=>
     ship.main.visible&&ship.main.position.distanceToSquared(camera.position)<(32+ship.length*.5)**2
    ))return
+  }
+  jetVisible=visible
+  if(visible){
+   jetPosition.copy(aircraft.position)
+   jetRotation.copy(aircraft.quaternion)
   }
   riding=!!bike
   if(bike){

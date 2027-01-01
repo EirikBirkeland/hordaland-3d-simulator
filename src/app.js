@@ -1,3 +1,6 @@
+import {completionMap} from './completion.js'
+import {lobsterGame,resident} from './lobster-game.js'
+import {wireframe} from './wireframe.js'
 import {autosave} from './autosave.js'
 import {northLandingGate,southLandingGate} from './coast/boats/crossing.js'
 import {onDeck} from './coast/boats/ride.js'
@@ -44,6 +47,8 @@ import {guide,guideSites} from './guide.js'
 const $=id=>document.getElementById(id)
 const {min,max,abs,PI,round}=Math,rad=PI/180,clamp=T.MathUtils.clamp
 const camera=new T.PerspectiveCamera(61,1,.026,220),scene=new T.Scene()
+const wires=wireframe(scene,camera,$('wireframe'),notify)
+function toggleWires(){wires.toggle();still=''}
 const inputs=new Set(),dir=new T.Vector3(),side=new T.Vector3(),ray=new T.Raycaster()
 let renderer,renderDive,entries,site,ground,life,marine,water,uni,clock=0,heading=0,tilt=0,paused=false,locked=false
 let still='',hoverTimeout,last=0,onClose,drag,stopNotice,stats
@@ -53,11 +58,28 @@ const recollections=new Map()
 let diving=false,air,utensil,player
 let detailMeters=readRockDistance()
 const params=new URLSearchParams(location.search)
+let gameMode=params.get('game')==='1',encounter
+function syncGame(){
+ encounter?.dispose()
+ encounter=null
+ if(!gameMode||site.index!==0)return
+ const animal=resident(life,ground)
+ if(animal)encounter=lobsterGame(scene,animal)
+}
 const session=autosave(params,sites,snapshot)
 const loading=loadingScreen(document)
 const siteSteps=s=>4+(s.id==='duesund'?coastSteps:0)
 const {initial,save:saveSettings}=preferences(params)
-let {light,near,photo,showStats,engines,preserveFPS}=initial
+let {light,near,photo,showStats,engines,preserveFPS,recordingFrame}=initial
+document.documentElement.classList.toggle('recordingFrame',recordingFrame)
+function setRecordingFrame(on){
+ recordingFrame=on
+ document.documentElement.classList.toggle('recordingFrame',on)
+ if($('recordingFrame'))$('recordingFrame').checked=on
+ $('hover').hidden=true
+ resize()
+ saveSettings({recordingFrame})
+}
 const guard=fpsGuard(),budget=rideBudget()
 function setGuard(on){
  preserveFPS=on
@@ -90,22 +112,30 @@ function reportResolution(){
  const {width,height}=renderer.domElement
  label.textContent=width+' × '+height+' px'+(lens.supersample+.01<view.supersample?' · Resolution capped':'')
 }
-let screenRatio=1,drawRatio=1
+// Measure the visible canvas once per layout change. The black borders
+// belong to the page and never enter the camera, pixel budget or hit tests.
+let viewport,screenRatio=1,drawRatio=1
+function pointerNDC(e){
+ return {x:2*(e.clientX-viewport.left)/viewport.width-1,y:1-2*(e.clientY-viewport.top)/viewport.height}
+}
 function applyRideBudget(pixels){
- const ratio=Math.min(screenRatio,Math.sqrt(pixels/(innerWidth*innerHeight)))
+ const {width,height}=viewport
+ const ratio=Math.min(screenRatio,Math.sqrt(pixels/(width*height)))
  if(ratio===drawRatio)return
  drawRatio=ratio
  lens.supersample=Math.max(1,drawRatio/Math.min(devicePixelRatio,1.45))
- renderer.setDrawingBufferSize(innerWidth,innerHeight,drawRatio)
+ renderer.setDrawingBufferSize(width,height,drawRatio)
  reportResolution()
 }
 function resize(){
  still=''
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
- const {ratio,gain}=drawingScale(innerWidth,innerHeight,devicePixelRatio,view.supersample,renderer.capabilities.maxTextureSize)
+ viewport=renderer.domElement.getBoundingClientRect()
+ const {width,height}=viewport
+ camera.aspect=width/height;camera.updateProjectionMatrix()
+ const {ratio,gain}=drawingScale(width,height,devicePixelRatio,view.supersample,renderer.capabilities.maxTextureSize)
  screenRatio=drawRatio=ratio
  lens.supersample=gain
- renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio)
+ renderer.setDrawingBufferSize(width,height,ratio)
  reportResolution()
 }
 function notify(text){
@@ -244,7 +274,7 @@ function flyJet(saved,from){
  jet=flight(scene,coast,origin,saved)
  riding(true)
  jetView()
- if(!saved)notify('Jet · W/S speed · Hold right mouse and drag to fly')
+ if(!saved)notify('Jet · W/S speed · Shift afterburner · Right-drag to fly')
 }
 function resetJet(from){
  if(job&&!from)return job.restart()
@@ -692,15 +722,18 @@ async function dive(i,n=0,guestID){
  catch(error){loading.finish(error);throw error}
 }
 async function loadDive(i,n,guestID){
+ wires.reset()
+ encounter?.dispose();encounter=null
  leaveJet()
  leaveBike()
  if(player)release()
  if(utensil.equipped)equip(false)
+ stats.suspend()
  closePanel();locked=true;still='';inputs.clear();drag=null;$('hover').hidden=true
  if(site)loading.start(sites[i],siteSteps(sites[i]))
  await loading.stage('Reading the depth chart',sites[i].title+' · '+sites[i].region)
  remember()
- coast?.dispose();coast=null;engineCoast=null
+ coast?.dispose();water.wakes.reset();coast=null;engineCoast=null
  if(ground){scene.remove(ground.group,life.group);ground.dispose();life.dispose()}
  site=await loadSite(i)
  site.extended=site.id==='duesund'
@@ -718,8 +751,9 @@ async function loadDive(i,n,guestID){
  populate(site,ground,life,guestID)
  site.spots=[...site.spots,...(ground.denSpots??[]),...(ground.creviceSpots??[]),...(ground.cleaningSpots??[])]
  scene.add(ground.group,life.group)
+ syncGame()
  if(site.extended)coast=await createCoast({renderer,scene,camera,water,renderDive,site,ground,life,marine,loading})
- await loading.stage('Preparing the first view',coast?coast.highway.destinations.length+' road destinations · '+coast.spots.length+' coastal stops':site.spots.length+' dive stops')
+ await loading.stage('Preparing the first view',coast?coast.highway.destinations.length+' road destinations · '+(coast.coastSpots.length+coast.deepSpots.length)+' coastal stops':site.spots.length+' dive stops')
  $('shore').hidden=!coast
  $('ride').hidden=!coast
  $('jet').hidden=!coast
@@ -790,7 +824,7 @@ function frame(ms){
  const active=preserveFPS&&!document.hidden&&!locked
  if(!guard.render(ms,active,active&&coast&&camera.position.y>=0&&!paused&&$('panel').hidden))return
  const dt=clamp((ms-last)*.001,0,.08);last=ms
- if(locked||!$('panel').hidden&&$('panel').classList.contains('guide'))return
+ if(locked||!$('panel').hidden&&$('panel').matches('.guide,.atlas'))return stats.suspend()
  if(!paused){
   clock+=dt*tune.time
   if(site.index===0)animateOctopus(dt*tune.time)
@@ -806,11 +840,12 @@ function frame(ms){
   heading=pose.heading;tilt=pose.tilt
   engine.update(s,false,holding)
   $('jetSpeed').textContent=round(s.speed*3.6)
+  $('jetHUD').classList.toggle('afterburner',s.afterburner)
   $('jetPower').style.transform='scaleX('+s.throttle+')'
   $('jetHeading').textContent=String((round(s.heading/rad)+360)%360).padStart(3,'0')+'°'
   $('jetAlt').textContent=round(s.y)
   $('jetAGL').textContent=round(s.clearance)+' m AGL'
-  $('jetStatus').textContent=s.turningBack?'Map edge · Returning':s.clearance<105?'Terrain':s.y>=3895?'Ceiling':''
+  $('jetStatus').textContent=s.turningBack?'Map edge · Returning':s.clearance<105?'Terrain':s.y>=3895?'Ceiling':s.afterburner?'AFTERBURNER':''
  }else if(bike){
   const {south,aboard,assisted}=bike.drive
   const pose=bike.step(camera,inputs,holding?0:dt,drag?.steer)
@@ -856,7 +891,7 @@ function frame(ms){
  else move(dt)
  if(job&&!holding)job.step(dt)
  if(paused){
-  const pose=[...camera.position.toArray(),heading,tilt,clarity,light,near,detailMeters,photo,showStats,inspection?.id,view.weather,view.cinematic,view.focus].join('/')
+  const pose=[...camera.position.toArray(),heading,tilt,clarity,light,near,detailMeters,photo,showStats,inspection?.id,view.weather,view.cinematic,view.focus,camera.userData.treeRevision].join('/')
   if(still===pose)return
   still=pose
  }else still=''
@@ -869,6 +904,7 @@ function frame(ms){
  const quality=constrained&&near==='high'?'medium':near
  const inLake=!!coast?.lake.under(camera.position)
  const depth=(inLake?coast.lake.level:0)-(sub?.pos??camera.position).y,day=Math.exp(-max(0,depth)*.026)
+ water.wakes.update(sub?.pos??camera.position,paused?0:dt)
  uni.day.value=day;uni.clock.value=clock;uni.clarity.value=clarity
  const weather=updateWeather(uni,clock,site.index,view.weather)
  uni.weatherDirect.value*=tune.sun/100
@@ -904,12 +940,13 @@ function frame(ms){
   ground.update(camera,clock,near,body,distance)
   life.update(camera,clock,near,player||(inspection?.coast?null:inspection),diving&&!above,utensil.equipped,sub)
  }
+ encounter?.update(camera,clock,viewport.height)
  utensil.update(clock)
  if(diving){
   if(above||inLake)air.reset(clock)
   else air.update(clock,camera)
  }
- if(coast)coast.update({camera,clock,dt,near:quality,detailMeters:distance,fullRange,air:above||inLake,underwater:inLake,particles:tune.particles/100,diving,sub,weather,paused,focus:inspection,motorcycle:bike?.glider?null:bike?.drive,
+ if(coast)coast.update({camera,clock,dt,near:quality,detailMeters:distance,fullRange,air:above||inLake,underwater:inLake,particles:tune.particles/100,diving,sub,weather,paused,focus:inspection,aircraft:jet?.root,motorcycle:bike?.glider?null:bike?.drive,
   haze:tune.haze/100*(jet?1-.42*T.MathUtils.smoothstep(jet.state.y,200,1400):1),sun:tune.sun/100,ambient:tune.ambient/100,treeDistance:Math.min(tune.treeDistance,guard.trees.detail,constrained?95:Infinity),
   treeReach:Math.min(guard.trees.reach,constrained?1850:Infinity),
   shadowRange:tune.shadowRange,cloudShade:tune.cloudShade/100})
@@ -923,10 +960,10 @@ function frame(ms){
  if(showStats){renderer.info.autoReset=false;renderer.info.reset()}
  lens.mirrorScale=constrained?Math.min(.31,tune.mirrorScale/100):tune.mirrorScale/100
  lens.relief=tune.relief/100
- aa.render(camera,lens,fullRange?tune.photoSamples:1,options=>{
+ wires.draw(()=>aa.render(camera,lens,fullRange?tune.photoSamples:1,options=>{
   if(coast)coast.render(quality,options)
   else renderDive(scene,camera,near,options)
- })
+ }))
  $('depth').textContent=above?'+'+abs(depth).toFixed(1):depth.toFixed(1)
  $('gauge').title=inLake?'Depth below Storevatnet':above?'Height above sea level':'Depth below sea level'
  $('moveHint').textContent=above?(diving?'Walk':'Move'):'Swim'
@@ -966,10 +1003,15 @@ function frame(ms){
  }
  if(showRoads)coast.highway.map.update($('rideMap'),chartPosition())
  else localMap.update(sub?.pos??player?.pos??camera.position,sub?.heading??heading*rad)
- if(showStats){
-  renderer.info.autoReset=true
-  stats.frame(ms,paused,fullRange?tune.photoSamples:1)
- }
+ if(showStats)renderer.info.autoReset=true
+ stats.frame(ms,paused,fullRange?tune.photoSamples:1)
+}
+function showCoverage(area){
+ const city=scene.getObjectByName('Bergen · geometry experiment')
+ const here=city?.worldToLocal(camera.position.clone())
+ openPanel('<div class="atlas-loading">Loading Årstad…</div>')
+ $('panel').className='atlas'
+ onClose=completionMap($('panelBody'),here,area)
 }
 function closePanel(){
  onClose?.();onClose=null
@@ -1007,12 +1049,13 @@ async function withFork(i){
  equip(true)
  follow('lobster')
 }
-function follow(id,coastal){
+function follow(id,individual){
+ const coastal=individual?.coast
  leaveJet()
  leaveBike()
  leaveSub()
  if(player)release()
- const possible=coastal?[coastal]:life.items.filter(a=>a.id===id&&!a.dead)
+ const possible=individual?[individual]:life.items.filter(a=>a.id===id&&!a.dead)
  const present=possible.filter(a=>!a.absent)
  const candidates=present.length?present:possible
  const clear=coastal?possible:candidates.filter(a=>(a.den?ground.swimBed:ground.bed)(a.pos.x,a.pos.z)<a.pos.y+.03)
@@ -1098,11 +1141,13 @@ function controls(){
  openPanel(`<div class="eyebrow">Hordaland</div><h2>Explore Hordaland</h2>
  <p>In Duesund, press <kbd>J</kbd> to jump between the ferry landing and the reef. Use <kbd>Space</kbd> to surface and <kbd>C</kbd> to dive. Observer can fly. Diving follows the ground on land.</p>
  <p>Press <kbd>K</kbd> to design the curled octopus. When following or inhabiting it, use [ and ] to change patterns or 5–8 to recall saved designs.</p>
+ <p>Right-click a creature or object to toggle its wireframe. Left-click for creature info. The wireframe button or <kbd>F4</kbd> clears a selection or switches the entire scene.</p>
  <p>The camera button or <kbd>F8</kbd> toggles unlimited draw distance and up to 8× supersampling. Lower the sample count in Live controls for faster movement. Press <kbd>H</kbd> to hide the interface and <kbd>P</kbd> to pause.</p>
+ <p>Press <kbd>F9</kbd> to switch between a centered 16:9 recording frame and the full window. Use the full screen button to fill the display.</p>
  <p>Press <kbd>T</kbd> for live controls and three saved presets. Press <kbd>F3</kbd> to toggle performance details.</p>
  <p>Choose <b>Ride</b> at Duesund or press <kbd>E</kbd> in Observer to mount the motorcycle. W accelerates, Shift + W adds nitro, S or Space brakes and A/D steer on road or grass. Hold the right mouse button and drag left or right to steer. Small movements give fine control. Drag farther for sharper turns. Return to the starting point or release to straighten. Left-drag to look around. Press M to plan a route or try the Risnefjorden jump. Choose <b>Spawn</b> to start anywhere. Select a location or click the map. Turn off <b>Snap to road</b> for off-road starts. In flight, hold S for backflips or W for frontflips. Tap to adjust pitch. Space brakes on contact. R returns to the jump start until you select a road or park. N changes radio stations. Tap the station name to adjust the music and engine separately. Z turns steering assist on or off. Press Q to turn around when stopped, B to switch cameras, R to return to the ferry or Esc to park.</p>
  <p>For Masfjordnes, press Q at the Duesund start, then W to board on green. If the ferry has left, stop near the ramp and choose Wait for ferry in M. Esc parks on deck and E gets you back on the bike. Ride off through the open gate.</p>
- <p>Choose <b>Jet</b> or press <kbd>Y</kbd> to start airborne. Hold the right mouse button and drag to fly, or bank with A/D and pitch with ↑/↓ or Space/C. W/S changes speed up to 1,200 km/h. Left-drag to look around. B switches cameras, M opens the flight map, R resets and Esc leaves the jet.</p>
+ <p>Choose <b>Jet</b> or press <kbd>Y</kbd> to start airborne. Hold the right mouse button and drag to fly, or bank with A/D and pitch with ↑/↓ or Space/C. W/S changes speed up to 1,200 km/h. Hold <kbd>Shift</kbd> for afterburner up to 3,600 km/h. Release to slow down or press S to brake. Left-drag to look around. B switches cameras, M opens the flight map, R resets and Esc leaves the jet.</p>
  <p><b>Grand Theft Duesund</b> · Choose a timed job. <a href="?gtd=1">Wrong plates</a> · <a href="?gtd=2">Excess baggage</a> · <a href="?gtd=3">Borrowed wings</a>. Press R to retry. Your free-roam save stays separate.</p>
  <p><kbd>X</kbd> Release the bike and open your paraglider. Steer with A/D, dive with W or slow down with S. B switches cameras. Landing or Esc returns you to Observer.</p>
  <p><kbd>U</kbd> Choose a solo submersible. Drag to steer, use WASD and Space/C to pilot, Shift to accelerate, B for the cockpit, O for the bow, and the wheel to zoom. Esc returns to Observer.</p>
@@ -1136,6 +1181,8 @@ function livePanel(){
 function settings(){
  openPanel(`<div class="eyebrow">Hordaland</div><h2>Dive settings</h2>
  <button id="tuneLive" class="pill">Live controls <kbd>T</kbd></button>
+ <label>Game mode <input type="checkbox" id="gameMode" ${gameMode?'checked':''}></label>
+ <button class="pill" id="visitJordan" ${gameMode?'':'hidden'}>Visit Jordan in Vågen</button>
  <label>Water clarity <input type="range" id="clear" value="${round(clarity*100)}"></label>
  <label>Weather <select id="weather">${Object.entries(weatherOptions).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
  ${coast?'<label>Vessel sounds <input type="checkbox" id="vesselSound" '+(engines?'checked':'')+'></label>':''}
@@ -1156,6 +1203,7 @@ function settings(){
   </label>
  </div>
  <p id="lensNote"></p>
+ <label>16:9 recording frame · F9 <input id="recordingFrame" type="checkbox" ${recordingFrame?'checked':''}></label>
  <label>Supersampling <select id="sampling"><option value="1">Off</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
  <p id="resolution"></p><hr>
  <label>Minimap <input type="checkbox" id="showMap" ${$('minimap').hidden?'':'checked'}></label>
@@ -1168,6 +1216,19 @@ function settings(){
  <p>High adds light shafts and contact shading. Medium keeps moving shadows. Low skips both extra rendering passes.</p>
  <button class="pill" id="explain">Swim controls</button>`)
  $('tuneLive').onclick=livePanel
+ $('gameMode').onchange=e=>{
+  gameMode=e.target.checked
+  $('visitJordan').hidden=!gameMode
+  syncGame()
+ }
+ $('visitJordan').onclick=async()=>{
+  if(!gameMode)return
+  closePanel()
+  if(site.index!==0)await dive(0)
+  const animal=resident(life,ground)
+  if(animal&&!animal.dead)follow('lobster',animal)
+  else notify('Jordan is away from the den')
+ }
  $('clear').oninput=e=>{clarity=e.target.value/100;saveSettings({clarity:e.target.valueAsNumber})}
  $('weather').value=view.weather
  $('weather').onchange=e=>{view.weather=e.target.value;saveSettings({weather:view.weather})}
@@ -1202,6 +1263,7 @@ function settings(){
  $('focalMode').onchange=e=>{view.focus=e.target.value==='auto'?0:Math.min(50,10**Number($('distance').value));saveSettings({focus:view.focus});refreshLens()}
  $('distance').oninput=e=>{view.focus=Math.min(50,10**Number(e.target.value));saveSettings({focus:view.focus});refreshLens()}
  $('sampling').value=view.supersample
+ $('recordingFrame').onchange=e=>setRecordingFrame(e.target.checked)
  $('sampling').onchange=e=>{view.supersample=Number(e.target.value);saveSettings({supersample:view.supersample});resize();refreshLens()}
  refreshLens()
  $('showMap').onchange=e=>{$('minimap').hidden=!e.target.checked;saveSettings({showMap:e.target.checked});still=''}
@@ -1285,6 +1347,7 @@ function events(){
 
  music=soundtrack(openPanel,notify,engine)
  addEventListener('pagehide',e=>{if(!e.persisted)engine.dispose()})
+ document.addEventListener('visibilitychange',stats.suspend)
  addEventListener('resize',resize)
  addEventListener('pagehide',remember)
  $('inkLive').onclick=octopusPanel
@@ -1318,6 +1381,9 @@ function events(){
  $('fpsGuard').setAttribute('aria-pressed',String(preserveFPS))
  $('fpsGuard').onclick=()=>setGuard(false)
  $('settings').onclick=settings
+ $('wireframe').onclick=toggleWires
+ $('coverageMap').hidden=params.get('bergen')!=='1'
+ $('coverageMap').onclick=()=>showCoverage()
  $('screenshotMode').onclick=toggleScreenshot
  $('help').onclick=controls
  $('pauseButton').onclick=togglePause
@@ -1330,7 +1396,20 @@ function events(){
   if(e.code==='Escape'){if($('panel').hidden){leaveJet();leaveBike();leaveSub();if(player)release();inspection=null;still=''}closePanel();$('ui').hidden=false;return}
   if(locked||e.metaKey||e.ctrlKey||e.altKey)return
   const writing=e.target.closest('input[type=search],input[type=text],input:not([type]),textarea,[contenteditable]')
+  if(!writing&&e.code==='KeyM'&&e.shiftKey&&!$('coverageMap').hidden){
+   e.preventDefault()
+   if(!e.repeat)$('panel').classList.contains('atlas')?closePanel():showCoverage()
+   return
+  }
   const ink=$('inkEditor')??$('inkDive')
+  if(!writing&&e.code==='F9'&&!e.shiftKey){
+   e.preventDefault();if(!e.repeat)setRecordingFrame(!recordingFrame)
+   return
+  }
+  if(!writing&&e.code==='F4'&&!e.shiftKey){
+   e.preventDefault();if(!e.repeat)toggleWires()
+   return
+  }
   if(!writing&&e.code==='F8'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.shiftKey){
    e.preventDefault();if(!e.repeat)toggleScreenshot()
    return
@@ -1400,7 +1479,7 @@ function events(){
  const world=$('world')
  const pick=e=>{
   if(bike||jet)return
-  ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},camera)
+  ray.setFromCamera(pointerNDC(e),camera)
   if(coast&&!sub&&!player&&camera.position.distanceToSquared(coast.motorcycle.root.position)<144&&ray.intersectObject(coast.motorcycle.root).length)return coast.motorcycle.spot
   const reefHit=life.pick(ray),other=coast?.wildlife.pick(ray)
   const found=other&&(!reefHit||camera.position.distanceToSquared(other.pos)<camera.position.distanceToSquared(reefHit.pos))?other:reefHit
@@ -1431,12 +1510,15 @@ function events(){
   if(bike&&!bike.glider&&(e.buttons&2))return {origin:e.clientX,steer:0}
   return [e.clientX,e.clientY,heading,tilt,bike?.view.yaw??player?.pilot.lookX,bike?.view.pitch??player?.pilot.lookY]
  }
+ let rightTap
  world.onpointerdown=e=>{
+  rightTap=e.button===2&&e.buttons===2?{x:e.clientX,y:e.clientY,id:e.pointerId}:null
   world.setPointerCapture(e.pointerId)
   drag=beginDrag(e)
   $('hover').hidden=true
  }
  world.onpointermove=e=>{
+  if(rightTap&&(e.buttons!==2||Math.hypot(e.clientX-rightTap.x,e.clientY-rightTap.y)>=5))rightTap=null
   if(!drag){
    if(utensil.equipped||locked||!$('panel').hidden||e.pointerType==='touch'||performance.now()<next)return
    next=performance.now()+75
@@ -1445,8 +1527,8 @@ function events(){
    if(a){
     clearTimeout(hoverTimeout);hoverTimeout=setTimeout(()=>el.hidden=true,2000)
     el.textContent=a.id==='motorcycle'?'Ride motorcycle':commonName(a.id)
-    el.style.left=min(innerWidth-165,e.clientX+15)+'px'
-    el.style.top=max(20,e.clientY-48)+'px'
+    el.style.left=max(0,min(viewport.width-el.offsetWidth-8,e.clientX-viewport.left+15))+'px'
+    el.style.top=max(20,e.clientY-viewport.top-48)+'px'
    }
    return
   }
@@ -1483,10 +1565,23 @@ function events(){
   tilt=clamp(drag[3]-(e.clientY-drag[1])*sens,-89,89)
  }
  world.onpointerleave=()=>$('hover').hidden=true
- world.onpointercancel=world.onlostpointercapture=()=>{drag=null}
+ world.onpointercancel=world.onlostpointercapture=()=>{drag=rightTap=null}
  world.onpointerup=e=>{
-  if(drag&&!(bike&&e.button===2)&&!$('tuner')&&!$('inkDive')&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
-   if(utensil.equipped)prod(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight)
+  if(e.button===2){
+   const tap=rightTap
+   rightTap=drag=null
+   if(!locked&&tap?.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<5){
+    const a=pick(e)
+    wires.inspect(e,a?.id==='motorcycle'?coast.motorcycle.root:a)
+    still=''
+   }
+   return
+  }
+  if(drag&&e.button===0&&!$('tuner')&&!$('inkDive')&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
+   if(utensil.equipped){
+    const {x,y}=pointerNDC(e)
+    prod(x,y)
+   }
    else{
     const a=pick(e)
     if(a?.id==='motorcycle')rideBike()
@@ -1560,7 +1655,7 @@ async function boot(){
  await loading.stage('Loading the field guide and textures')
  const [list]=await Promise.all([records(),loadSurfaces((done,total)=>loading.detail(done+' / '+total+' surface maps decoded'))])
  entries=list
- water=waterSystem();uni=water.uniforms;renderDive=finish(renderer,uni)
+ water=waterSystem(params.get('waterworks')!=='0');uni=water.uniforms;renderDive=finish(renderer,uni)
  marine=plankton(uni);scene.add(water.sky,marine)
  air=breath(scene,uni.day,uni)
  scene.add(camera);utensil=fork(camera,uni)
@@ -1571,7 +1666,22 @@ async function boot(){
  const craft=fleet.find(s=>s.id===params.get('sub'))
  if(!saved&&coast&&params.has('coast')){
   const requested=params.get('coast'),id=requested==='grunnevika'?'grunneviken':requested
-  jumpCoast(landmarks.find(s=>s.id===id)??coast.spots.find(s=>s.id===id)??coast.arrival)
+  if(id==='sollien'&&params.get('bergen')==='1'){
+   const city=scene.getObjectByName('Bergen · geometry experiment')
+   const eye=camera.position.clone().set(1442,308,2220).applyMatrix4(city.matrix)
+   const dir=eye.clone().set(1612,159,2206).applyMatrix4(city.matrix).sub(eye).normalize()
+   jumpCoast({id,x:eye.x,y:eye.y,z:eye.z,heading:Math.atan2(dir.x,-dir.z)*180/Math.PI,tilt:Math.asin(dir.y)*180/Math.PI})
+  }else if(id==='finnbergasen'&&params.get('bergen')==='1'){
+   // Stationary overview of Finnbergåsen 20A and Inndalsveien 53.
+   const city=scene.getObjectByName('Bergen · geometry experiment')
+   const eye=camera.position.clone().set(197,85,2132).applyMatrix4(city.matrix)
+   const dir=eye.clone().set(240,39,2070).applyMatrix4(city.matrix).sub(eye).normalize()
+   jumpCoast({id,x:eye.x,y:eye.y,z:eye.z,heading:Math.atan2(dir.x,-dir.z)*180/Math.PI,tilt:Math.asin(dir.y)*180/Math.PI})
+  }else if(id==='ferry-waves'){
+   coast.boats.restoreService(53)
+   const {x,z}=coast.boats.ferry
+   jumpCoast({id,x:x+22,y:16,z:z-38,heading:210,tilt:-19})
+  }else jumpCoast(landmarks.find(s=>s.id===id)??coast.spots.find(s=>s.id===id)??coast.arrival)
  }
  if(saved){
   try{await resume(saved)}
@@ -1606,9 +1716,25 @@ async function boot(){
  if(params.has('pause'))togglePause()
  if(showStats)stats.enable(true)
  if(params.has('plain'))$('ui').hidden=true
- session.start?.()
+ if(coast&&params.get('bergen')==='1'){
+  const city=scene.getObjectByName('Bergen · geometry experiment')
+  if(city?.userData.kronstad)import('/public/bergen-preview/kronstad-progress.js').then(m=>m.watchKronstad(city,camera)).catch(console.warn)
+ }
+ if(coast&&params.get('bergen')==='1'&&params.get('tour')==='park'){
+  const tourURL='/public/bergen-preview/park-tour.js'
+  import(tourURL).then(m=>m.startTour({scene,camera,jump:jumpCoast,
+   height:(x,z)=>coast.highway.height(x,z),invalidate:()=>{still=''},
+   available:()=>coast&&!locked&&!paused&&!jet&&!bike&&!player&&!sub&&!diving&&$('panel').hidden
+  })).catch(console.error)
+ }else if(coast&&params.get('bergen')==='1'&&params.get('tour')==='vbig'){
+  const tourURL='/public/bergen-preview/bergen-tour.js'
+  import(tourURL).then(m=>m.startTour({scene,camera,jump:jumpCoast,
+   available:()=>coast&&!locked&&!paused&&!jet&&!bike&&!player&&!sub&&!diving&&$('panel').hidden
+  })).catch(console.error)
+ }else session.start?.()
  frame(performance.now())
  if(params.has('model'))guidePanel(params.get('model'))
+ else if(params.get('bergen')==='1'&&params.has('completion'))showCoverage(params.get('completion'))
 }
 // Suppress the browser menu on right-click without changing pointer controls.
 window.addEventListener('contextmenu',e=>{if(e.button===2)e.preventDefault()},true)

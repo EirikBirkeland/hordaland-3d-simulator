@@ -6,7 +6,9 @@ import {lensGLSL,lensBody} from '../../fjord/photo/lens.js'
 // Freshwater scenery and wildlife live in the mountain scene, 325 metres
 // above the fjord renderer. Use distances to the first hit OR the surface,
 // whichever comes first, so the far bank stays visible through the window.
+import {interactionGLSL} from '../pond/interactive.js'
 const fragmentShader=`
+${interactionGLSL}
 uniform sampler2D rendered,field;
 uniform highp sampler2D zBuffer;
 uniform float clock,level,beam,clarity,causticGain,rayGain,weatherDirect,weatherWind;
@@ -50,7 +52,7 @@ void main(){
  float sunlight=.30+.70*weatherDirect;
  vec3 ambient=mix(vec3(.015,.066,.062),vec3(.086,.27,.246),smoothstep(-.5,.85,ray.y))*sunlight;
  if(boundary<dist&&boundary<95.){
-  vec2 waves=turbulence(p*.63)+.31*turbulence(p*2.34);
+  vec2 waves=turbulence(p*.63)+.31*turbulence(p*2.34)-6.*disturbance(hit.xz,level).xy;
   vec3 normal=normalize(vec3(waves.x*(.12+.12*weatherWind),1.,waves.y*.15));
   float mu=dot(ray,normal);
   float window=smoothstep(.635,.68,mu);
@@ -99,7 +101,7 @@ void main(){
 export function optics(ctx,level){
  const {renderer,renderDive,scene,camera,water,coast,marine,lakeSurface}=ctx
  const {field,clock,clarity,beam,causticGain,rayGain,weatherDirect,weatherWind}=water.uniforms
- const uniforms={field,clock,clarity,beam,causticGain,rayGain,weatherDirect,weatherWind,
+ const uniforms={...water.wakes?.uniforms,field,clock,clarity,beam,causticGain,rayGain,weatherDirect,weatherWind,
   level:{value:level},sunDir:{value:coast.userData.airSun},rotation:{value:new T.Matrix3()},
   texel:{value:new T.Vector2()},detailed:{value:false},photoLens:{value:new T.Vector3()},
   clip:{value:new T.Vector2()},offset:{value:new T.Vector2()},metres:{value:new T.Vector2()},

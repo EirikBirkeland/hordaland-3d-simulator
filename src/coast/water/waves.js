@@ -3,7 +3,7 @@
 export const wavesGLSL=`
 uniform float rippleGain;
 float seaHeight(vec2 p){
- return weatherHeight(p,clock,weatherWind);
+ return weatherHeight(p,clock,weatherWind)+hullWave(p).x;
 }
 
 vec3 seaNormal(vec2 p,float width,float dist){
@@ -51,6 +51,7 @@ vec3 seaNormal(vec2 p,float width,float dist){
   slope+=detail*(.091+.16*weatherWind)*strength*(1.-smoothstep(.023,.12,width));
  }
  slope*=rippleGain;
+ slope+=disturbance(p,0.).xy+hullWave(p).yz;
  if(weatherRain>0.&&width<.032){
   slope+=rainSlope(p,clock,weatherRain,dist)*(1.-smoothstep(.012,.032,width));
  }

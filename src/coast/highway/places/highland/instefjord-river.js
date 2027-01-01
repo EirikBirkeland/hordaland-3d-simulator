@@ -1,3 +1,5 @@
+import * as T from '../../../../../vendor/three/three.module.js'
+import {interactionGLSL} from '../../../pond/interactive.js'
 import {concrete,glass} from '../../../village/finishes.js'
 
 // Fjordselva meets the inner end of the fjord here. Sections follow the
@@ -77,6 +79,14 @@ export function addFjordselva(site){
  }
  // The banks overlap the edge of the channel under the surface. Scatter
  // stones in patches along both waterlines and across the wider bars.
+ const wakes=site.ctx?.water?.wakes
+ const strip=[]
+ if(wakes?.enabled)wakes.register((x,z)=>{
+  const dz=z-site.z,dx=x-site.x
+  if(dz< -34||dz>60||dx<10||dx>64)return
+  const s=section(dz)
+  if(dx>=s.left&&dx<=s.right)return Math.max(0,s.y)
+ })
  let prev
  for(let i=0;i<=212;i++){
   const s=section(i*.5-46),{z}=s
@@ -84,6 +94,10 @@ export function addFjordselva(site){
    for(let j=0;j<10;j++){
     const a=j/10,b=(j+1)/10
     const tone=(s,t)=>.76+1.28*(t-.45)**2+.09*Math.sin(s.z*1.7+t*9)
+    if(wakes?.enabled){
+     const A=surface(prev,a),B=surface(s,a),C=surface(s,b),D=surface(prev,b)
+     strip.push(...A,...B,...C,...A,...C,...D)
+    }
     g.quad(surface(prev,a),surface(s,a),surface(s,b),surface(prev,b),water,
      [tone(prev,a),tone(s,a),tone(s,b),tone(prev,b)])
     const row=[riverbed(prev,a),riverbed(s,a),riverbed(s,b),riverbed(prev,b)]
@@ -128,4 +142,26 @@ export function addFjordselva(site){
   }
   prev=s
  }
+ if(!strip.length)return
+ const geometry=new T.BufferGeometry()
+ geometry.setAttribute('position',new T.Float32BufferAttribute(strip,3))
+ const material=new T.ShaderMaterial({
+  uniforms:wakes.uniforms,transparent:true,depthWrite:false,side:T.DoubleSide,
+  vertexShader:`varying vec3 river;
+   void main(){
+    river=(modelMatrix*vec4(position,1.)).xyz;
+    gl_Position=projectionMatrix*viewMatrix*vec4(river,1.);
+   }`,
+  fragmentShader:`${interactionGLSL}
+   varying vec3 river;
+   void main(){
+    vec3 wave=disturbance(river.xz,river.y);
+    float crest=clamp(.3+2.*wave.x+wave.z,0.,1.);
+    gl_FragColor=vec4(mix(vec3(.018,.06,.06),vec3(.76,.86,.93),crest),min(.82,2.*length(wave)));
+    #include <colorspace_fragment>
+   }`
+ })
+ const ripples=new T.Mesh(geometry,material)
+ ripples.position.set(site.x,.012,site.z)
+ site.ctx.coast.add(ripples)
 }

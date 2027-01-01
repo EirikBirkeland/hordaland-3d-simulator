@@ -59,6 +59,11 @@ function profile(v) {
       }
       r.points = dense
     }
+    // The paired 50/60 plates stand at the second surveyed vertex.
+    if (r.id === 23) {
+      const change = r.points.findIndex(([x,z]) => x === 237.6 && z === 35.6)
+      if (change > 0) r.limits = Array(change).fill(50)
+    }
     const p = r.points, last = p.length - 1
     r.normals = p.map((q, i) => i === 0 ? transverse(q, p[1]) :
       i === last ? transverse(p[i - 1], q) :

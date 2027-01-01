@@ -115,6 +115,8 @@ function candidate(site,i,s,routes){
  if(!route&&(site.road.kind==='trunk'||hash(group,821)>.66))return
  const side=route?.[2]??(hash(group,822)<.5?-1:1)
  const offset=(route?3.56:2.91)+.39*hash(i,823)
+ // Keep the service pole off the gravel entrance at the Duesund farm.
+ if(site.road.id===500&&side===1&&s>81&&s<97)s=78
  const p=site.sample(s,side,offset)
  if(excluded(p,route)||p.ground<1||Math.abs(p.ground-p.y)>2.45||site.busy(s,side,1.6))return
  if(!route&&!site.settled(p.x,p.z))return

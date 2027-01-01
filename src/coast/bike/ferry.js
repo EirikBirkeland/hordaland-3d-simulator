@@ -37,13 +37,13 @@ export function ferryRide(ship,road){
   return side<=3.55&&abs(along)<=halfLength+1e-6&&
    (along<0?ship.northGate===0:ship.southGate===0)
  }
- function surface(x,z,level,falling){
+ function surface(x,z,level,falling,heading){
   if(aboard(x,z))return {y:deckY,ref:'570'}
   // Clip the rounded ends produced by a normal road query. Beyond
   // either shore station there is only water if the apron is raised.
   const u=x-x0,v=z-z0,t=s*u+c*v
   if(t>0&&t<crossingLength&&abs(c*u-s*v)<5.47)return null
-  const p=road(x,z,level,falling)
+  const p=road(x,z,level,falling,heading)
   if(p?.seg?.id===440)return p
   const y=southApron(x,z)
   if(y!=null&&p?.seg?.id!==443)return {y,ref:'570'}

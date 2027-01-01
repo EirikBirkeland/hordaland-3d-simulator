@@ -392,6 +392,11 @@ export function barrier(rows,side,height){
   else if(rise[i]>0)next=a.s
   else if(next-a.s<=9)rise[i]=1
  }
+ // Weathered guardrail starts beyond the Duesund farm drive.
+ if(rows[0]?.road.id===500&&side===1)for(let i=0;i<rows.length;i++){
+  const z=rows[i].z
+  if(z< -889&&z> -941)rise[i]=1
+ }
  // Leave the lake-side junction onto Indre Haugsdal open.
  if(rows[0]?.road.id===661&&side<0)for(let i=0;i<rows.length;i++){
   const p=rows[i]

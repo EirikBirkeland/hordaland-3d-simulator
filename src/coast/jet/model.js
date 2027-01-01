@@ -1,4 +1,5 @@
 import * as T from '../../../vendor/three/three.module.js'
+import {coastalShadowReceiver} from '../sky/shadows.js'
 import {builder} from '../bike/parts/kit.js'
 
 // The same indexed material batches as the motorcycle. Design coordinates
@@ -206,7 +207,7 @@ function turbine({batch}){
 function exhaust(root){
  // Hollow translucent plume with a thin series of shock cells. The centre
  // is capped by a separate radial gradient inside the nozzle for chase view.
- const power={value:.38},time={value:0}
+ const power={value:.38},time={value:0},boost={value:0}
  const vertexShader=`
  varying vec2 coord;
  void main(){
@@ -215,9 +216,9 @@ function exhaust(root){
  }`
  function glow(geometry,source){
   const mesh=new T.Mesh(geometry,new T.ShaderMaterial({
-   uniforms:{power,time},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+   uniforms:{power,time,boost},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
    side:T.DoubleSide,forceSinglePass:true,vertexShader,fragmentShader:`
-   uniform float power,time;
+   uniform float power,time,boost;
    varying vec2 coord;
    void main(){
     ${source}
@@ -238,16 +239,18 @@ function exhaust(root){
  const tube=new T.CylinderGeometry(.07,.45,1,36,1,true).translate(0,.5,0).rotateX(PI/2)
  const plume=glow(tube,`
   float t=coord.y;
-  float cells=pow(abs(sin(t*12.-time*1.5)),4.);
+  float cells=pow(abs(sin(t*(12.+8.*boost)-time*1.5)),4.);
   float noise=sin(time*65.+coord.x*94.2478+t*24.);
   float fade=(1.-t)*(1.-t)*smoothstep(.0,.06,t);
   vec3 c=mix(vec3(.33,.51,1.),vec3(1.,.36,.104),cells);
-  gl_FragColor=vec4(c,fade*power*(.32+.24*cells+.065*noise));
+  c=mix(c,mix(vec3(.18,.46,1.),vec3(1.,.86,.64),cells),boost);
+  gl_FragColor=vec4(c,fade*power*(.32+.24*cells+.065*noise+.42*boost));
  `)
- return (throttle,clock)=>{
+ return (throttle,clock,afterburner)=>{
+  boost.value=afterburner?1:0
   power.value=.16+.84*throttle
   time.value=clock
-  plume.scale.z=.35+(3.95+.09*sin(clock*51))*throttle**3
+  plume.scale.z=.35+(3.95+4.5*boost.value+.09*sin(clock*51))*throttle**3
  }
 }
 
@@ -268,9 +271,24 @@ export function jetModel(){
    [.906,1.82,-1.47,0,.102],[2.95,-.332,-1.586,-.184,.041],true))
   return hinge
  })
+ // Mirrored skins and markings have opposite winding. The lighting normal
+ // flips per fragment, but shadow bias is applied earlier, per vertex.
+ // Keep the sample on the sunlit side on both wings and stabilators.
+ const receivers=new Set()
+ root.traverse(mesh=>{
+  if(mesh.receiveShadow)receivers.add(mesh.material)
+ })
+ for(const mat of receivers){
+  const prepare=mat.onBeforeCompile,key=mat.customProgramCacheKey()
+  mat.customProgramCacheKey=()=>key+'-jet-shadow'
+  mat.onBeforeCompile=function(shader,renderer){
+   prepare.call(this,shader,renderer)
+   coastalShadowReceiver(shader)
+  }
+ }
  const burn=exhaust(root)
- function update(throttle,bank,pitch,clock){
-  burn(throttle,clock)
+ function update(throttle,bank,pitch,clock,afterburner){
+  burn(throttle,clock,afterburner)
   tails[0].rotation.x=-.36*pitch+.092*bank
   tails[1].rotation.x=-.36*pitch-.092*bank
  }

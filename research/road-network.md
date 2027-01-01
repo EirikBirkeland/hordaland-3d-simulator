@@ -18,7 +18,7 @@ The southern and western extensions combine OpenStreetMap roads and footprints, 
 
 ## Ride radio
 
-The radio plays 120 original instrumentals generated with Sound, 12 on each of ten stations. Each frequency loops its own songs and remembers the last position during a session. Press **N** to tune the next station. Select the title to choose a station or song. Parking resumes the exploration playlist.
+The radio plays 119 original instrumentals generated with Sound across ten stations. Each frequency loops its own songs and remembers the last position during a session. Press **N** to tune the next station. Select the title to choose a station or song. Parking resumes the exploration playlist.
 
 | Station | Rotation |
 | --- | --- |
@@ -28,7 +28,7 @@ The radio plays 120 original instrumentals generated with Sound, 12 on each of t
 | Trykk 92.7 | Rødlinje · Bremsemerke · Friksjon · Fritt fall · Full last · Kortslutning · Overtrykk · Lause skruar · Vekslepengar · Hard landing · Sprekker i betongen · Hjulet går |
 | Neon 101.2 | Sommarnatt · Nattskift · Våte fortau · Radarpar · Mjuke kurver · Vindaugsplass · Kassettspelaren · Heis til månen · Stjernestøv · Midnattsblå · Plastpalmar · Prisme |
 | Røsk 89.3 | Førstemann · Køfri · Ekstraomgang · Snarvegen · Kaos på kaien · Tjuvstart · Det går bra · Lommetjuv · Utan billett · Skrubbsår · Ingen retur · Alltid for seint |
-| Driv 106.8 | Lys i tunnelen · Høgvatn · Forbikøyring · Regnbyger · Nattbussen · Sidevind · Kaldfront · Etter regnet · Siste sjanse · Mellom bruene · Kvite netter · Snøgrense |
+| Driv 106.8 | Høgvatn · Forbikøyring · Regnbyger · Nattbussen · Sidevind · Kaldfront · Etter regnet · Siste sjanse · Mellom bruene · Kvite netter · Snøgrense |
 | Groove 95.5 | Grønt lys · Klinkekule · To på hjul · Småpengar · Feil lomme · Raud paraply · Sundagssko · Kaffipause · Rett i lomma · Litt på skeiva · Tjukke sokkar · Lime og is |
 | Jern 99.2 | Stål mot stein · Svart berg · Kjetting · Under fjellet · Vêrhardt · Svart is · Skredvarsel · Malm · Skoddeheim · Steinbrot · Flodbølgje · Siste vakt |
 | Glød 90.4 | Heile vegen heim · Utepils · Gullranda · Siste lys · Sola står opp · Danseplassen · Dans i køen · Rosa skyer · Spegelkule · Hundre · Blanke sko · Fyrverkeri |

@@ -1,3 +1,4 @@
+import {distancePanel,duesundSigns} from './places/duesund/signs.js'
 import * as T from '../../../vendor/three/three.module.js'
 import {zones} from '../bike/zones.js'
 import {batch} from '../village/batch.js'
@@ -8,8 +9,7 @@ import {section,isOpen,registerSign} from './roadside/registry.js'
 const white='#fffef0',ink='#111719',yellow='#ffc62c',blue='#085398'
 const {max,min,hypot,atan2,abs}=Math
 
-function signSheet(){
- const size=4096,height=2048
+function signSheet(size=4096,height=2048,scale=1){
  const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(size,height):
   typeof document!=='undefined'?document.createElement('canvas'):null
  if(!canvas)return
@@ -17,19 +17,19 @@ function signSheet(){
  const c=canvas.getContext('2d')
  if(!c)return
  const slots=new Map(),positions=[],uv=[],indices=[]
- const rows=new Uint16Array(17)
+ const rows=new Uint16Array(Math.floor(height/(120*scale)))
  function draw(key,w,h,paint){
   if(slots.has(key))return slots.get(key)
   // Let discs and short place names share a row with full-width boards.
-  const width=100*w/h,pw=min(496,Math.ceil(1.12*width))
-  const i=rows.findIndex(x=>x+pw+8<=size),x=rows[i]+4,y=120*i+4
+  const width=100*w/h,pw=min(496*scale,Math.ceil(1.12*scale*width))
+  const i=rows.findIndex(x=>x+pw+8<=size),x=rows[i]+4,y=120*scale*i+4
   rows[i]+=pw+8
   c.save()
   c.translate(x,y)
-  c.scale(pw/width,1.12)
+  c.scale(pw/width,1.12*scale)
   paint(width)
   c.restore()
-  const rect=[x/size,y/height,pw/size,112/height]
+  const rect=[x/size,y/height,pw/size,112*scale/height]
   slots.set(key,rect)
   return rect
  }
@@ -43,6 +43,21 @@ function signSheet(){
  function face(frame,w,h,dy,type,label,ref,arrow){
   const speed=type==='speed',place=type==='place',tunnel=type==='tunnel'
   const [u,v,du,dv]=draw([type,label,ref,arrow].join('/'),w,h,W=>{
+   if(type==='distance'){distancePanel(c,W,label,ref);return}
+   if(type==='county'){
+    c.fillStyle=white;c.fillRect(-1,-1,W+2,102)
+    c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(3,3,W-6,94)
+    text(label,W/2,51,76,W-21)
+    return
+   }
+   if(type==='end60'){
+    c.fillStyle=white
+    c.beginPath();c.arc(50,50,50,0,Math.PI*2);c.fill();c.clip()
+    text('60',50,50,48,59,'#686965')
+    c.rotate(-Math.PI/4);c.fillStyle='#3b4042'
+    for(let i=-2;i<=2;i++)c.fillRect(-56,69+i*6,112,2.4)
+    return
+   }
    if(speed){
     c.fillStyle='#cc2528'
     c.beginPath();c.arc(50,50,50,0,Math.PI*2);c.fill()
@@ -112,7 +127,7 @@ function signSheet(){
   panel.name='Masfjorden · road sign faces'
   coast.add(panel)
  }
- return {face,finish,get full(){return rows.every(x=>x+504>size)}}
+ return {face,finish,get full(){return rows.every(x=>x+496*scale+8>size)}}
 }
 
 function distanceTable({points}){
@@ -341,7 +356,7 @@ export function signs(ctx,roads,height=ctx.terrain.height,destinations=[]){
   }
   // Use the same change points as the dash. The two faces show the
   // limit a rider enters from either direction.
-  if(id===500||id===501||id===502||id===657||id===661){
+  if(id===501||id===502||id===657||id===661){
    let before=80
    for(const [i,after] of zones[id]??[]){
     if(i&&i<s.length)limit(s[i],after,before)
@@ -349,6 +364,11 @@ export function signs(ctx,roads,height=ctx.terrain.height,destinations=[]){
    }
   }
   if(id===500){
+   // Larger lettering on the close approach from the landing.
+   const local=signSheet(2048,1024,2)
+   duesundSigns(g,height,local)
+   local?.finish(ctx.coast)
+   for(const [i,side,w] of [[46,1,.72],[46,-1,.72],[131,1,2.27]])registerSign(road,s[i],side,w)
    guide(end-107,1,['Hosteland','570',0],...(east?[['Matre','571',1]]:[]))
    guide(300,-1,['Duesund','570',0])
   }

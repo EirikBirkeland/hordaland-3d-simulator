@@ -63,8 +63,8 @@ for(const r of [...southRoads,...roads,matreRoad(),southRoad()]){
  let speed=80
  const changes=[]
  for(let i=0;i<r.points.length-1;i++){
-  // The existing 60→80 sign is 43 m into the first regional road.
-  const next=r.id===500&&i<18?60:match(r,i)
+  // NVDB 339497584 at the farm, FV570 S5D1 m1216.
+  const next=r.id===500&&i<46?60:match(r,i)
   if(next!==speed)changes.push([i,next])
   speed=next
  }

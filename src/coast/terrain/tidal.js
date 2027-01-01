@@ -1,4 +1,5 @@
 import * as T from '../../../vendor/three/three.module.js'
+import {interactionGLSL} from '../pond/interactive.js'
 import {random} from '../../sites.js'
 
 const {sin,cos,PI,min,max}=Math
@@ -102,6 +103,10 @@ export function tidal(ctx,field,stone=field.stone){
     }
    }
   }
+  ctx.water?.wakes?.register((X,Z)=>{
+   const u=X-x,v=Z-z
+   if(Math.abs(u)<a&&Math.abs(v)<a&&((u*c+v*s)/a)**2+((v*c-u*s)/b)**2<1)return y
+  })
   pools.push({x,y,z,r})
   field.reserve(x,z,r)
  }
@@ -110,6 +115,17 @@ export function tidal(ctx,field,stone=field.stone){
    stone??new T.MeshStandardMaterial({vertexColors:true,roughness:.66}),rgb)
  const brine=new T.MeshPhongMaterial({color:0x718d92,transparent:true,
    opacity:.27,depthWrite:false,shininess:125,specular:0x929998})
+ if(ctx.water?.wakes?.enabled)brine.onBeforeCompile=shader=>{
+  Object.assign(shader.uniforms,ctx.water.wakes.uniforms)
+  shader.vertexShader='varying vec3 poolPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+   '#include <begin_vertex>\n poolPoint=position;')
+  shader.fragmentShader=interactionGLSL+'varying vec3 poolPoint;\n'+shader.fragmentShader.replace('#include <normal_fragment_begin>',`
+   #include <normal_fragment_begin>
+   vec3 kick=disturbance(poolPoint.xz,poolPoint.y);
+   normal=normalize(normal-mat3(viewMatrix)*vec3(kick.x,0.,kick.y));
+   diffuseColor.rgb+=.6*kick.z;
+  `)
+ }
  const film=mesh('Tide pools · trapped seawater',water,surface,brine)
  ctx.coast.add(bed,film)
  return {pools,update({camera,near}){

@@ -74,6 +74,9 @@
   <div class="tools">
   <button id="fork" class="pill" aria-pressed="false" hidden title="Equip fork (F)"><svg><use href="#forkIcon"/></svg><span>Fork</span></button>
    <button id="inkLive" class="pill" hidden title="Octopus patterns (K)">Patterns <kbd>K</kbd></button>
+   <button hidden id="coverageMap" class="pill" aria-label="Årstad completion map" aria-keyshortcuts="Shift+M" title="Årstad completion map (Shift+M)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span>Progress</span>
+   </button>
    <button id="guide" class="pill" aria-label="Field guide"><svg><use href="#book"/></svg><span>Field guide</span></button>
    <button id="fpsGuard" class="circle" aria-pressed="false" aria-label="FPS preserver" title="FPS preserver · 165 FPS" hidden>
     <svg viewBox="0 0 36 36" aria-hidden="true">
@@ -84,6 +87,7 @@
      <text x="18" y="31.5" fill="#fff" text-anchor="middle">FPS</text>
     </svg>
    </button>
+   <button id="wireframe" class="circle" aria-label="Wireframe" aria-keyshortcuts="F4" aria-pressed="false" title="Scene wireframe (F4) · Right-click an object to inspect it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 8v9l-10 5-10-5V8zM2 8l10 5 10-5M12 2v20M2 17l10-4 10 4"/></svg></button>
    <button id="screenshotMode" class="circle" title="Screenshot mode · Unlimited draw distance and photo AA (F8) · Adjust with T" aria-label="Screenshot mode" aria-keyshortcuts="F8" aria-pressed="false"><svg aria-hidden="true"><use href="#cameraIcon"/></svg></button>
    <button id="settings" class="circle" title="Dive settings" aria-label="Dive settings"><svg><use href="#tune"/></svg></button>
    <button id="full" class="circle" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
@@ -99,7 +103,7 @@
    <div class="bikeRev"><div id="jetPower"></div></div>
    <div class="bikeReadout"><output id="jetSpeed" aria-live="off"></output> km/h <span class="bikeGear">ALT <b id="jetAlt"></b> m</span></div>
    <div class="jetStrip"><span id="jetAGL"></span><span id="jetStatus"></span></div>
-   <div class="bikeKeys"><kbd>W S</kbd> Speed <kbd>A D</kbd> Bank <kbd>↑ ↓</kbd> Pitch</div>
+   <div class="bikeKeys"><kbd>W S</kbd> Speed <kbd>A D</kbd> Bank <kbd>↑ ↓</kbd> Pitch <kbd>Shift</kbd> Boost</div>
   </div>
   <div class="bikeTools">
    <button id="jetCamera" title="Switch camera (B)"><kbd>B</kbd><span>Nose view</span></button>
@@ -161,6 +165,10 @@
  <div id="touch"><button data-key="KeyA" class="circle" hidden>←</button><button data-key="KeyD" class="circle" hidden>→</button><button data-key="KeyW" class="circle">↑</button><button data-key="KeyS" class="circle">↓</button><button data-key="Space" class="circle">+</button><button data-key="KeyC" class="circle">−</button></div>
  <button id="tracking" hidden class="pill" title="Stop following (Esc)"><b id="subject"></b><span id="action"></span><svg><use href="#x"/></svg></button>
  <div id="hover"  hidden></div>
+ <div id="bergenWarm" hidden>
+  <div><span>Bergen shaders</span><output>0%</output></div>
+  <progress aria-label="Bergen shaders" max="100" value="0"></progress>
+ </div>
  <div id="toast" role="status" hidden></div>
 </div>
 <div id="shade" hidden></div>

@@ -1,3 +1,5 @@
+import {depot} from './places/duesund/depot.js'
+import {duesundFarm} from './places/duesund/farm.js'
 import {getJSON} from '../../sites.js'
 import * as T from '../../../vendor/three/three.module.js'
 import {batch} from '../village/batch.js'
@@ -13,7 +15,7 @@ const {sin,cos,min,max,PI}=Math
 // Typography, facade details and forecourts are original approximations.
 // Optional fourth value turns the entrance to the short side by the road.
 // These footprints are built in full in places/hosteland and places/brekkestranda.
-const bespoke=new Set([920039134,920039627,920039246,920039607,920038970,
+const bespoke=new Set([920039322,920039284,920039134,920039627,920039246,920039607,920038970,
  920042527,920042740,920046391,920046393,920046159])
 const fronts={
  920039284:['Duesund brannstasjon','#8f241c',3.58],
@@ -236,6 +238,7 @@ export async function houses(ctx,roads,height){
  for(const road of roads)for(const [x,z] of road.points)nearby.add(Math.floor(x/512)+','+Math.floor(z/512))
  const regional=roads.some(road=>road.id>=600)
  for(const [x,z,w,d,yaw,kind,levels,id,distance] of buildings){
+  if(ctx.bergen?.contains(x,z))continue
   // Matre has two purpose-built service structures. The halls are underground.
   if(id===728195708||id===920039200||id===550059246)continue
   if(!regional&&distance!=null)continue
@@ -254,6 +257,7 @@ export async function houses(ctx,roads,height){
   const turn=fronts[id]?.[3]??0
   const site={x,z,y,w:turn?d:w,d:turn?w:d,yaw:yaw+turn*PI/2,kind,levels,id,compact,r:.5*Math.hypot(w,d),base:y-lo+.79}
   const frame=g.near(2400).local(x,y,z,site.yaw)
+  if(duesundFarm(frame,site,height,g)){site.compact=true;objects.push(site);continue}
   if(bespoke.has(id)){objects.push(site);continue}
   build(frame,site)
   if(fronts[id]){
@@ -263,6 +267,7 @@ export async function houses(ctx,roads,height){
   }
   objects.push(site)
  }
+ if(roads.some(road=>road.id===500))depot(g,height,ctx)
  finish()
  return {objects,update(frame){
   update(frame)

@@ -111,27 +111,28 @@ export function signs(v) {
       v.ctx.blocks.push({x:x+u*cs-.075*sn,z:z-u*sn-.075*cs,w:.095,d:.095,yaw,
         bottom:y+low-.12,top:y+h*.4})
     }
-    if(style<4) {
-      frame.box(0,0,0,w,h,.037,print ? 0x9aa3a3 : parseInt(field.slice(1),16))
-      for(const t of [-.27,.27]) near.box(0,t*h,-.03,w*.92,.025,.027,0x757f81)
-      print?.panel(x,y,z,yaw,w-.009,h-.009,style,text,field,colour)
-    } else {
-      frame.rod([0,0,-.018],[0,0,.005],w/2,0x959d9e,28)
-      frame.rod([0,0,.005],[0,0,.013],w*.485,0xb42c2d,28)
-      if(style===4) {
-        frame.rod([0,0,.013],[0,0,.019],w*.382,0xedece0,28)
-        print?.speed(x,y,z,yaw,text)
-      } else frame.box(0,0,.016,w*.71,w*.154,.006,0xedece0)
-    }
+    frame.box(0,0,0,w,h,.037,print ? 0x9aa3a3 : parseInt(field.slice(1),16))
+    for(const t of [-.27,.27]) near.box(0,t*h,-.03,w*.92,.025,.027,0x757f81)
+    print?.panel(x,y,z,yaw,w-.009,h-.009,style,text,field,colour)
   }
   // Locations are inferred from mapped lane directions, speed changes,
   // street names and the ferry route. Positive local Z faces the driver.
-  sign(351.1,119.8,-.25,2.15,.56,2.04,0,'Duesund')
-  sign(278.2,66.9,-2.08,3.16,.55,1.91,1,'Masfjordnes',yellow,ink)
+  sign(330.04,130.31,-.18,2.15,.56,2.04,0,'Duesund')
+  sign(196.88,15.09,-2.20,3.16,.55,1.91,1,'Masfjordnes',yellow,ink)
   sign(175.3,-437.5,.63,2.04,.50,1.89,2,'Klenevågen')
   sign(151.7,-91.9,-1.52,1.33,.24,2.02,3,'Duesundøyna',white,ink)
-  sign(249.6,48.6,-2.14,.60,.60,1.88,4,'50')
-  sign(254.4,41.0,1.00,.60,.60,1.88,4,'60')
-  sign(341.4,99.2,-1.96,.60,.60,1.88,5)
+  // NVDB 82622975–82622987, paired 50/60 signs on the same posts.
+  for(const [x,z] of [[234.22,38.85],[240.21,31.63]]){
+    const ground=Math.max(v.roadY(x,z),v.height(x,z)),y=ground+1.88
+    const frame=v.g.local(x,y,z,1)
+    frame.rod([0,-2.12,0],[0,-.22,0],.035,0x8c979c,8)
+    frame.rod([0,0,-.018],[0,0,.018],.30,0xb42c2d,32)
+    for(const [yaw,text] of [[1,'60'],[1+Math.PI,'50']]){
+      const side=v.g.local(x,y,z,yaw)
+      side.rod([0,0,.018],[0,0,.021],.229,0xedece0,32)
+      print?.speed(x,y,z,yaw,text)
+    }
+    v.ctx.blocks.push({x,z,w:.095,d:.095,yaw:1,bottom:ground-.12,top:y+.30})
+  }
   print?.finish()
 }

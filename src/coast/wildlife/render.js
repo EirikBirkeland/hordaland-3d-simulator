@@ -1,3 +1,4 @@
+import {hasWireframe} from '../../wireframe.js'
 import * as T from '../../../vendor/three/three.module.js'
 import {asset,rangeFor} from '../../library.js'
 import {profiles} from '../../species/index.js'
@@ -299,12 +300,15 @@ export function render(ctx){
    if(!level)continue
    a.opacity=presenceAt(a,clock)*(fullRange?1:small?fade:1-T.MathUtils.smoothstep(d,.86*a.renderRange,a.renderRange))
    if(!(a.opacity>0))continue
-   const key=a.id+'/'+level
+   const wire=hasWireframe(a)
+   const key=a.id+'/'+level+(wire?'/wire':'')
    let b=batches.get(key)
-   const capacity=level==='master'?1:counts.get(a.id)
+   const capacity=wire||level==='master'?1:counts.get(a.id)
    if(!b||b.capacity<capacity){
     if(b)release(b)
     batches.set(key,b=makeBatch(ctx,a.id,level,capacity,group))
+    b.wire=wire
+    if(wire)for(const mesh of b.meshes)mesh.material.wireframe=true
    }
    if(b.glass)a.viewZ=cameraFrame[2]*a.pos.x+cameraFrame[6]*a.pos.y+cameraFrame[10]*a.pos.z
    b.order[b.n++]=a
@@ -312,7 +316,7 @@ export function render(ctx){
   }
   contacts?.update(eye,clock)
   for(const [key,b] of batches){
-   if(!b.n&&b.master){
+   if(!b.n&&(b.master||b.wire)){
     release(b)
     batches.delete(key)
    }else submit(b,clock)

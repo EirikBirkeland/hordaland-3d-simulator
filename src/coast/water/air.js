@@ -88,6 +88,8 @@ vec3 surfaceLight(vec3 d,float dist,float bottom,vec3 direct,bool openSea){
   color=waterLight(reflected,color,d,n,width,air);
  }
  color=spume(color,hit,n,width,dist,bottom);
+ float churn=disturbance(hit.xz,0.).z;
+ color=mix(color,vec3(.73,.88,.92),churn*.56);
  if(cameraPosition.y<.12){
   // At the split, replace empty downward sky rays by deep water.
   vec3 submerged=openSea?water(d):direct;

@@ -17,7 +17,7 @@ export function performancePanel(renderer,el){
  const logical=navigator.hardwareConcurrency
  const row=(label,id)=>'<div><span>'+label+'</span><b id="'+id+'">–</b></div>'
  el.innerHTML='<div class="rates"><b id="fps">–</b><span id="ms"></span></div>'+
-  row('Render size','drawSize')+row('Triangles / frame','triangles')+row('Draw calls','calls')+
+  row('60 s average','avgFps')+row('Render size','drawSize')+row('Triangles / frame','triangles')+row('Draw calls','calls')+
   '<div id="photoCost" hidden><span>Photo samples</span><b id="aaCount"></b></div>'+
   row('WebGL est.','allocated')+row('JS heap','heap')+
   '<section id="hardware" hidden><div class="device" id="gpuName"></div>'+
@@ -76,7 +76,27 @@ export function performancePanel(renderer,el){
   started=null;sampled=false
   if(on){sample();timer=setInterval(sample,1100)}
  }
+ // Track actual frame completions on a gameplay clock, even with F3 off.
+ // A long frame counts against the average. Pauses and loading do not.
+ const windowMs=60000
+ let ticks=[],first=0,elapsed=0,previous=null
+ function suspend(){
+  previous=started=null
+ }
  function frame(ms,paused,samples=1){
+  if(document.hidden){suspend();return}
+  if(paused)suspend()
+  else{
+   if(previous!==null&&ms>previous){
+    elapsed+=ms-previous
+    ticks.push(elapsed)
+    while(ticks[first]<=elapsed-windowMs)first++
+    // Compact occasionally instead of moving the whole minute on each frame.
+    if(first>=4096){ticks=ticks.slice(first);first=0}
+   }
+   previous=ms
+  }
+  if(el.hidden)return
   if(paused||started===null||ms-started>2500){
    started=paused?null:ms;count=0
    write('fps',paused?'Paused':'– FPS');write('ms','')
@@ -89,11 +109,13 @@ export function performancePanel(renderer,el){
    started=ms;count=0
   }
   sampled=true
+  const seconds=Math.min(elapsed,windowMs)/1000
+  write('avgFps',seconds?((ticks.length-first)/seconds).toFixed(1)+' FPS':'–')
   field('photoCost').hidden=samples===1
   if(samples>1)write('aaCount',samples+'×')
   write('triangles',fmt.format(renderer.info.render.triangles))
   write('calls',fmt.format(renderer.info.render.calls))
   write('allocated',memory(storage()))
  }
- return {enable,frame}
+ return {enable,frame,suspend}
 }

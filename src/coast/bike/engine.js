@@ -151,10 +151,10 @@ function turbine(ctx,master){
   const now=ctx.currentTime
   if(now-last<.04)return
   last=now
-  const power=s.throttle,speed=s.speed*.003
-  bass.f.setTargetAtTime(145+140*power,now,.24)
-  bass.g.setTargetAtTime(.72+1.1*power,now,.16)
-  wind.g.setTargetAtTime(.04+.18*speed,now,.18)
+  const power=s.throttle,speed=Math.min(1,s.speed*.003),boost=s.afterburner?1:0
+  bass.f.setTargetAtTime(145+140*power+55*boost,now,.24)
+  bass.g.setTargetAtTime(.72+1.1*power+.35*boost,now,.16)
+  wind.g.setTargetAtTime(.04+.18*speed+.055*boost,now,.18)
   fan.f.setTargetAtTime(1040+1180*power,now,.31)
   fan.g.setTargetAtTime(.035+.047*power,now,.22)
  }

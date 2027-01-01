@@ -54,7 +54,8 @@ const builders={
  lake:[storevatnet,'Detailing Storevatnet','Island woodland, trout and freshwater habitats'],
  nav:[ctx=>ctx.deep.navigation(nav(ctx)),'Charting the coast','Landings, dive sites and navigation']
 }
-export const coastSteps=Object.keys(builders).length+highwaySteps
+const previewBergen=new URLSearchParams(globalThis.location?.search).get('bergen')==='1'
+export const coastSteps=Object.keys(builders).length+highwaySteps+Number(previewBergen)
 export async function createCoast({renderer,scene,camera,water,renderDive,site,ground,life,marine,loading}){
  const coast=new T.Group(),subsea=new T.Group()
  coast.name='Duesundøyna'
@@ -80,12 +81,25 @@ export async function createCoast({renderer,scene,camera,water,renderDive,site,g
   camera.updateProjectionMatrix()
  }
  try{
+  if(previewBergen){
+   ctx.bergen=await import('./bergen-preview.js')
+   coast.userData.bergenPreview=true
+  }
+  const pond=new URLSearchParams(globalThis.location?.search).get('coast')==='pond'
+   ?await import('./pond/index.js'):null
   for(const [key,[build,label,info]] of Object.entries(builders)){
    await loading?.stage(label,info)
    ctx[key]=await build(ctx)
    parts.push(ctx[key])
+   if(key==='terrain'&&pond)ctx.terrain.flooded=pond.footprint(ctx.terrain.height)
    if(key==='wildlife')ctx.wildlife.community(ctx.wreck.fish,1944)
   }
+  if(ctx.bergen){
+   await loading?.stage('Building Bergen','Loading the experimental city geometry')
+   parts.push(await ctx.bergen.loadBergen(ctx))
+  }
+  water.wakes?.attach(coast)
+  if(pond)parts.push(pond.createPond(ctx))
  }catch(error){dispose();throw error}
  // A map jump also moves a piloted sub. Look up its current chart before
  // placement and motion so it never clamps to the other patch of seabed.
@@ -98,7 +112,13 @@ export async function createCoast({renderer,scene,camera,water,renderDive,site,g
  const order=['ferry-landing','ferry-deck','nesjane-pier','island','masfjord','wheelhouse','funnel','crab-pot','seal-watch','eider-cove','oystercatchers','rock-pool','naust','pine-point','west-ridge','crab-shelf','herring-run','kelp-forest','scallop-bank','deep-ledge']
  const rank=spot=>order.includes(spot.id)?order.indexOf(spot.id):order.length
  const spots=[...ctx.spots].sort((a,b)=>rank(a)-rank(b))
- const coastSpots=spots.filter(s=>!s.deep),deepSpots=spots.filter(s=>s.deep)
+ // Keep inspection viewpoints addressable by ?coast= without giving them map pins.
+ const debugOnly=new Set([
+  'wheelhouse','funnel','crab-pot','seal-watch','eider-cove',
+  'oystercatchers','rock-pool','crab-shelf','herring-run','scallop-bank'
+ ])
+ const coastSpots=spots.filter(s=>!s.deep&&!debugOnly.has(s.id))
+ const deepSpots=spots.filter(s=>s.deep)
  const arrival=spots.find(s=>s.id==='ferry-landing')
  const updates=parts.filter(p=>p?.update)
  const chart={bounds:ctx.terrain.bounds,height:ctx.terrain.height,roads:ctx.village.roads,buildings:ctx.village.sites}

@@ -43,7 +43,7 @@ function nearby(grid,x,z,r){
  return hits
 }
 
-function layout(g,roads,height,existing){
+function layout(g,roads,height,existing,covered){
  const ways=new Map(),yards=new Map()
  // Index scalar offsets instead of retaining one object per road segment.
  // A typed staging buffer is released as soon as the last lot is placed.
@@ -84,7 +84,7 @@ function layout(g,roads,height,existing){
  // Separating-axis checks keep shaded façades clear of adjacent houses.
  // For roads the candidates are capsules around each paved segment.
  function place(x,z,w,d,yaw,shore,landmark,scale=1){
-  if(airportClear(x,z)||bergenClear(x,z)||hamletClear(x,z))return
+  if(covered?.(x,z)||airportClear(x,z)||bergenClear(x,z)||hamletClear(x,z))return
   const a=w*.5*scale,b=d*.5*scale,rad=hypot(a,b),c=cos(yaw),s=sin(yaw)
   const street=nearby(ways,x,z,rad)
   if(street)for(const i of street){
@@ -204,7 +204,7 @@ function streets(ctx,plan){
 
 export function islandScenery(ctx,roads,height,pins){
  const {g,finish,update}=batch(ctx)
- const plan=layout(g.near(4900),roads.concat(southRoads),height,ctx.highwayBuildings??[])
+ const plan=layout(g.near(4900),roads.concat(southRoads),height,ctx.highwayBuildings??[],ctx.bergen?.contains)
  const airfield=airport(ctx,roads,height,plan.clearance)
  const site={g,height,pins,...plan}
  sotra(site)

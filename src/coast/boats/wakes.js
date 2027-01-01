@@ -1,4 +1,5 @@
 import * as T from '../../../vendor/three/three.module.js'
+import {hullWaves} from './hull-waves.js'
 import {waveLevel} from '../water/waves.js'
 import {rockRange} from '../../fjord/rock-range.js'
 
@@ -85,6 +86,7 @@ void main(){
 }`
 
 export function wakes(ctx,vessels){
+ const waves=ctx.water?.wakes?.enabled?hullWaves(ctx.water.uniforms,vessels):null
  const tracks=vessels.map(boat=>({boat,path:[{}]}))
  const count=rows*tracks.length*4 // up to two bow and two stern strips
  const dynamic=(data,n)=>new T.BufferAttribute(data,n).setUsage(T.DynamicDrawUsage)
@@ -153,7 +155,7 @@ export function wakes(ctx,vessels){
    const amount=fade*speed*decay*smooth(-bed,.18,.85)*(ferry&&!bow?.32:bow?.76:.69)
    for(let j=-1;j<=1;j++){
     const px=x+j*dx,pz=z+j*dz
-    position.setXYZ(vertices,px,waveLevel(px,pz,clock,wind),pz)
+    position.setXYZ(vertices,px,waveLevel(px,pz,clock,wind)+(waves?.height(px,pz)??0),pz)
     wash.setXYZW(vertices++,j,d,amount,bow?1:0)
    }
    if(previous===direction)for(let i=vertices-6;i<vertices-4;i++){
@@ -168,6 +170,10 @@ export function wakes(ctx,vessels){
  let lastClock
  function update({clock=0,paused,camera,air=true,weather={},near,detailMeters=rockRange.initial}){
   if(paused&&lastClock!=null)clock=lastClock
+  // Keep recording foam paths, but skip the finite-difference grids when
+  // the entire fleet is beyond the coast camera's far plane. A return
+  // after a long absence already resets each grid on the clock jump.
+  if(waves&&(!camera.far||vessels.some(b=>Math.hypot(b.x-camera.position.x,b.z-camera.position.z)<camera.far+100)))waves.update(clock)
   vertices=indices=0
   const {x,y,z}=camera.position,wind=weather.roughness??0
   for(const track of tracks){
@@ -198,6 +204,7 @@ export function wakes(ctx,vessels){
   }
  }
  function dispose(){
+  waves?.dispose()
   if(ctx.coast.userData.drawWakes===drawWakes)delete ctx.coast.userData.drawWakes
  }
  return {update,dispose}

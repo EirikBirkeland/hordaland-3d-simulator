@@ -410,7 +410,9 @@ export function forest(ctx,mesh,roads,objects=ctx.highwayBuildings??[],use,extra
   // stands incrementally instead of rebuilding a whole ring in one frame.
   const p=camera.position,reach=min(fullRange?camera.far+460:4250,treeReach+size*.8)
   const moved=last.distanceToSquared(p)
-  const jump=moved>700**2||paused||fullRange&&!Number.isFinite(treeReach)&&range!==reach
+  // A jet launch can cross several forest tiles in one jump. Keep the
+  // incremental work budget there too, except during full-range captures.
+  const jump=moved>700**2&&!(frame.aircraft&&!fullRange)||paused||fullRange&&!Number.isFinite(treeReach)&&range!==reach
   if(moved>48**2||range!==reach)schedule(p,reach)
   // On ordinary rides spread the next ridge's work over several frames.
   // Jumps and still captures must have a complete view immediately.

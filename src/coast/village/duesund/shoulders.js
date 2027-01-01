@@ -59,7 +59,7 @@ function fill(v,g,r,side){
 
 // Short, bent stems with opposite leaves stand out against pale stone.
 // The green pass leaves a rectangular gap around the whole terminal.
-function scrub(g,r,h){
+export function scrub(g,r,h,fine=false){
   const m=g.near(210),n=g.near(90)
   for(let j=0;j<11;j++){
     const yaw=j*2.4+.34*r(),reach=(.16+.39*r())*h
@@ -67,13 +67,15 @@ function scrub(g,r,h){
     const height=h*(.46+.62*r())
     const pt=t=>[reach*t,height*(t-.2*t*t)-.075,reach*(t*t-.4*t)]
     const color=greens[Math.floor(r()*greens.length)]
-    b.rod(pt(0),pt(.52),h*.012,0x62503c,4)
-    b.rod(pt(.52),pt(1),h*.007,0x594a35,4)
-    for(let i=1;i<=7;i++){
-      const [x,y,z]=pt(.23+i*.11)
+    const radius=fine?.005:.012
+    b.rod(pt(0),pt(.52),h*radius,0x62503c,4)
+    b.rod(pt(.52),pt(1),h*(fine?.003:.007),0x594a35,4)
+    const count=fine?15:7
+    for(let i=1;i<=count;i++){
+      const [x,y,z]=pt(.23+i*.77/count)
       const d=i%2?1:-1
-      const length=(.1+.1*r())*h,width=length*.34
-      const leaf=b.local(x,y,z,.72*r())
+      const length=(.1+.1*r())*(fine?Math.min(h*.6,1.13):h),width=length*.34
+      const leaf=b.local(x,y,z,(fine?3:.72)*r())
       const tip=[length*.48,.42*length,d*length]
       const root=[0,0,0],left=[-width,.42*length,d*.52*length],right=[width*1.8,.54*length,d*.46*length]
       leaf.quad(root,left,tip,right,color,[.46,.85,1.28,1.02])

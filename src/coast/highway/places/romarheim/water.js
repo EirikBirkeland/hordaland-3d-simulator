@@ -1,5 +1,6 @@
 import * as T from '../../../../../vendor/three/three.module.js'
 import {mirrorCamera} from '../../../water/mirror.js'
+import {interactionGLSL} from '../../../pond/interactive.js'
 import {lakes} from './lakes.js'
 
 const vertexShader=`
@@ -11,6 +12,7 @@ void main(){
  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
 }`
 const fragmentShader=`
+${interactionGLSL}
 varying vec3 point;
 varying vec2 bank;
 uniform sampler2D field,coastline,reflection;
@@ -45,6 +47,8 @@ void main(){
   }
  }
  #endif
+ vec3 wake=disturbance(point.xz,point.y);
+ tilt-=wake.xy;
  vec3 n=normalize(vec3(tilt.x,1.,tilt.y));
  vec3 r=reflect(ray,n);
  r.y=abs(r.y);
@@ -74,6 +78,7 @@ void main(){
  opacity=1.-min(.83,opening*1.04)*(1.-fresnel);
  color+=scene*fresnel*(1./opacity-1.);
  #endif
+ color=mix(color,vec3(.73,.88,.92),.56*wake.z);
  gl_FragColor=vec4(mix(haze,color,exp(-fog*fog)),opacity);
  #include <colorspace_fragment>
 }`
@@ -203,7 +208,19 @@ export function water({ctx,height},basins=lakes,margin=0){
   geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3))
   geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
   geometry.setIndex(faces.flat())
-  const uniforms={field,clock,weatherWind,weatherDirect,rippleGain,coastline:{value:texture},
+  ctx.water.wakes?.register((x,z)=>{
+   if(x<box.min.x||x>box.max.x||z<box.min.y||z>box.max.y)return
+   let inside=false
+   for(const ring of rings){
+    let a=ring[ring.length-1]
+    for(const b of ring){
+     if((a.y>z)!==(b.y>z)&&x<(b.x-a.x)*(z-a.y)/(b.y-a.y)+a.x)inside=!inside
+     a=b
+    }
+   }
+   if(inside)return y
+  })
+  const uniforms={...ctx.water.wakes?.uniforms,field,clock,weatherWind,weatherDirect,rippleGain,coastline:{value:texture},
    zenith:{value:null},haze:{value:null},density:{value:0},sunDir:{value:null},
    vp:{value:new T.Matrix4()},reflection:{value:null},reflectivity:{value:0}}
   const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,side:T.DoubleSide})

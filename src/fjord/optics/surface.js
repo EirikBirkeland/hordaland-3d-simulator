@@ -55,7 +55,9 @@ vec3 windowRay(vec3 d,vec3 n,float footprint,out float through){
 `
 
 // Appended to the water system's shared fragment shader.
+import {interactionGLSL} from '../../coast/pond/interactive.js'
 export const surfaceBody=`
+${interactionGLSL}
 varying vec3 ray;
 uniform float rippleGain;
 ${waveGLSL}
@@ -158,6 +160,7 @@ vec3 diveSurface(vec3 d){
    impact=smoothstep(.021,.14,tilt)*(.73+.56*dot(drop,sun.xz)/max(.021,tilt));
   }
  }
+ swell+=disturbance(hit,0.).xy;
  vec3 surface=fjordSurface(hit,d,fjordNormal(hit,footprint,swell),footprint);
  if(weatherWind>0.){
   float foam=stormFoam(hit,clock,weatherWind,crest,dist);

@@ -1,6 +1,6 @@
 import {zones} from './zones.js'
 import {airtime} from './airtime.js'
-import {groundPose} from './ground.js'
+import {groundPose,tyreHeight} from './ground.js'
 import {routes} from './routes.js'
 import {southLink} from './ferry.js'
 import {section} from '../highway/roadside/registry.js'
@@ -29,7 +29,7 @@ export function transmission(bike){
  bike.rpm=max(1300,Math.round(14200*kmh/redline[bike.gear-1]))
 }
 
-export function roadNetwork(roads,terrain,destinations=[]){
+export function roadNetwork(roads,terrain,destinations=[],cityHeight){
  if(roads.some(r=>r.id===440)&&!roads.some(r=>r.id===443))roads=roads.concat(southLink)
  const segments=[],grid=new Map()
  const route=[],paths={Hosteland:route},ends={}
@@ -202,9 +202,17 @@ export function roadNetwork(roads,terrain,destinations=[]){
   }
   return false
  }
- function surface(x,z,level,falling=false){
+ function surface(x,z,level,falling=false,heading){
   if(!falling&&blocked(x,z))return null
   const p=closest(x,z,false,true,level)
+  // A covered regional tunnel or bridge can be metres away from the
+  // rendered road. Keep its route metadata but never use its elevation.
+  const city=cityHeight&&tyreHeight(cityHeight,x,z,heading,level)
+  if(city!=null){
+   if(!Number.isFinite(city)||city<=.04)return null
+   if(p&&p.d<=p.width){p.y=city;p.flag=0;return p}
+   return {y:city,offroad:true}
+  }
   if(p&&apron){
    const y=apron(x,z)
    if(y!==undefined){p.y=y;return p}
@@ -225,11 +233,20 @@ export function roadNetwork(roads,terrain,destinations=[]){
   return {y:t===1?land:mix(p.y,land,t*t*(3-2*t)),offroad:true}
  }
  const {plan,goals,gates,southDefault,islands}=routes(segments,destinations,point,(x,z)=>nearest(x,z,true,undefined,true))
- return {segments,sample,closest,surface,blocked,plan,goals,southDefault,islands,start:13,end:ends.Hosteland,ends,fork}
+ return {segments,sample,closest,surface,cityHeight,blocked,plan,goals,southDefault,islands,start:13,end:ends.Hosteland,ends,fork}
 }
 
 export function motorcycleDrive(network){
- const {sample,closest,surface,plan,ferry}=network
+ const {sample,closest,surface,plan,ferry,cityHeight}=network
+ function cityPose(p,level){
+  if(!cityHeight)return true
+  const y=tyreHeight(cityHeight,p.x,p.z,p.heading,level)
+  if(y==null)return true
+  const pose=groundPose((x,z)=>x===p.x&&z===p.z?y:cityHeight(x,z,y)??surface(x,z,y)?.y,p.x,p.z,p.heading)
+  if(!pose)return false
+  Object.assign(p,pose,{flag:0})
+  return true
+ }
  let route,cursor,pending
  const bike={snapshot,restore,reset,spawn,step,turn,toggleAssist,stop,choose,arrive,destination:'Hosteland',south:false,
   get isolated(){return network.goals.get(bike.destination)?.island?.name},
@@ -311,6 +328,7 @@ export function motorcycleDrive(network){
    const field=Object.getOwnPropertyDescriptor(bike,key)
    if(field?.writable&&typeof field.value!=='function')bike[key]=value
   }
+  if(!bike.airborne)cityPose(bike,bike.y)
   if(saved.state.speedLimit===undefined)bike.speedLimit=surface(x,z,y)?.speedLimit
   route=next;cursor=saved.cursor
   pending=saved.pending&&{...saved.pending,path:turn}
@@ -358,15 +376,15 @@ export function motorcycleDrive(network){
   position.offset=lane
   position.pitch=Math.atan((path.sample(start+.72).y-path.sample(start-.72).y)/1.44)
   if(exact){
-   const ground=surface(x,z,undefined,true)
+   const ground=surface(x,z,undefined,true,position.heading)
    if(!ground||network.blocked(x,z))return false
    const heading=ground.offroad?atan2(position.x-x,z-position.z):
     ground.s==null?ground.heading??position.heading:position.heading
-   const pose=groundPose((a,b)=>surface(a,b,ground.y)?.y,x,z,heading)
+   const pose=groundPose((a,b)=>a===x&&b===z&&cityHeight?.(x,z)!=null?ground.y:surface(a,b,ground.y)?.y,x,z,heading)
    if(!pose)return false
    Object.assign(position,pose,{x,z,heading,offset:ground.offset??0,offroad:!!ground.offroad,
     flag:ground.flag??0,ref:ground.ref,branch:ground.branch,speedLimit:ground.speedLimit})
-  }
+  }else if(!cityPose(position))return false
   stop()
   pending=null
   route=path
@@ -395,7 +413,8 @@ export function motorcycleDrive(network){
   if(bike.airborne||bike.aboard)return false
   if(bike.assisted){bike.assisted=false;return true}
   const p=nearest()
-  if(p.d>p.width-.2||abs(p.y-bike.y)>1.5)return false
+  const deck=cityHeight?.(bike.x,bike.z,bike.y)??p.y
+  if(p.d>p.width-.2||abs(deck-bike.y)>1.5)return false
   if(!select(p,bike.destination,pending?.returning??route.returning))return false
   bike.branch=p.branch
   bike.lateral=0
@@ -450,35 +469,45 @@ export function motorcycleDrive(network){
    const old=bike.heading
    let grade
    if(following){
-    if(turning)pending.u-=ds
-    cursor=min(route.end,cursor+ds)
-    bike.s=route.returning?route.length-cursor:cursor
-    const p=route.sample(cursor),bound=p.width-.68
-    bike.branch=p.branch
-    bike.flag=p.flag;bike.ref=p.ref;bike.speedLimit=p.speedLimit
+    const next=min(route.end,cursor+ds)
+    const p=route.sample(next),bound=p.width-.68
     const merge=clamp((bike.offset-1.4)*.8,-1.3,1.3)
     const target=bike.steer*min(5,.48*bike.speed)-(bike.merging?merge:0)
     bike.lateral=mix(bike.lateral,target,1-exp(-10*h))
     const side=clamp(bike.offset+bike.lateral*h,-bound,bound)
     const slip=atan2(side-bike.offset,ds)
+    const x=p.x+cos(p.heading)*side,z=p.z+sin(p.heading)*side
+    const heading=delta(p.heading+slip)
+    const city=cityHeight&&tyreHeight(cityHeight,x,z,heading,bike.y)
+    if((city!=null&&city<=.04)||network.barrier?.(x,z,bike.y)){
+     stop()
+     bike.assisted=false
+     bike.waiting=true
+     return
+    }
+    if(turning)pending.u-=ds
+    cursor=next
+    bike.s=route.returning?route.length-cursor:cursor
+    bike.branch=p.branch
+    bike.flag=city==null?p.flag:0
+    bike.ref=p.ref;bike.speedLimit=p.speedLimit
     bike.offset=side
-    bike.x=p.x+cos(p.heading)*side
-    bike.z=p.z+sin(p.heading)*side
-    bike.y=p.y
-    bike.heading=delta(p.heading+slip)
-    grade=(route.sample(cursor+.72).y-route.sample(cursor-.72).y)/1.44
+    bike.x=x;bike.z=z
+    bike.heading=heading
+    grade=city==null?(route.sample(cursor+.72).y-route.sample(cursor-.72).y)/1.44:(city-bike.y)/ds
+    bike.y=city??p.y
    }else{
     const yawRate=bike.deadEnd||bike.waiting?steering*1.5:
      bike.steer*min(.41*v,1.62,27/max(1,v))+bike.tightTurn*min(.27*v,1.5,.5+70/max(1,v))
     bike.heading=delta(bike.heading+yawRate*h)
     const x=bike.x+sin(bike.heading)*ds,z=bike.z-cos(bike.heading)*ds
-    if(ferry?.obstructed(bike,x,z)){
+    if(ferry?.obstructed(bike,x,z)||network.barrier?.(x,z,bike.y)){
      stop()
      bike.waiting=true
      return
     }
     bike.waiting=false
-    const p=surface(x,z,bike.y)
+    const p=surface(x,z,bike.y,false,bike.heading)
     if((p||!network.blocked(x,z))&&air.leavesGround(p,h,ds,tilt)){
      air.fly(h,tilt,steering)
      if(bike.deadEnd)return

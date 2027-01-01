@@ -111,7 +111,7 @@ test('Ride radio stations have distinct local recordings and independent rating 
  const files=new URL('../public/music/',import.meta.url)
  const titles=[...tracks,...radioTracks].map(slot=>slot.at(-1))
  assert.equal(stations.length,10)
- for(const station of stations)assert.equal(station.songs.length,12,station.name)
+ for(const station of stations)assert.equal(station.songs.length,station.name==='Driv 106.8'?11:12,station.name)
  assert.equal(new Set(titles).size,titles.length)
  assert.equal(new Set(stations.map(s=>s.name)).size,stations.length)
  const recordings=new Set()

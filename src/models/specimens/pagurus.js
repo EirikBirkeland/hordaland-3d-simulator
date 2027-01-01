@@ -509,6 +509,50 @@ export function buildCrab(detail='high'){
     [[-.077,.118,.224],[-.125,.119,.369],[-.187,.221,.543],[-.226,.184,.665],[-.214,.089,.745],[-.137,0,.755]],
     [[-.145,.128,.186],[-.220,.136,.296],[-.374,.193,.404],[-.458,.163,.494],[-.492,.097,.594],[-.434,0,.662]]
   ]
+  // Small rust-red tubercles on the warm margins, much finer speckles
+  // on the cream underside. Anchor to the actual triangles of the leg
+  // so the marks keep a round footprint across the long shell facets.
+  const rustDot=new T.Color(0xa33214),darkDot=new T.Color(0x751d12)
+  function legDots(first,cols,rings,shape,length,radius,seed){
+    const noise=()=>hash(++seed)
+    const rowT=Array.from({length:rings+1},(_,j)=>shape(j/rings)[0])
+    const vertex=(j,k)=>V().fromArray(xyz,3*(first+1+(j-1)*cols+k%cols)).multiplyScalar(1/size)
+    function dot(t,angle,r,belly){
+      const j=rowT.findIndex(x=>x>=t)-1
+      const row=(t-rowT[j])/(rowT[j+1]-rowT[j])
+      const u=(angle/(2*PI)+1)*cols,k=floor(u),col=u-k
+      // The sweep splits each quad from its upper left to lower right.
+      const flip=row+col>1
+      const origin=flip?vertex(j+1,k+1):vertex(j,k)
+      const tangent=vertex(j,k+1).sub(origin),along=vertex(j+1,k).sub(origin)
+      const p=origin.addScaledVector(tangent,flip?1-row:col).addScaledVector(along,flip?1-col:row)
+      const n=tangent.clone().cross(along).normalize()
+      if(flip)n.negate()
+      const x=tangent.normalize(),z=n.clone().cross(x)
+      const pigment=belly?hinge.clone().lerp(umber,noise()):rustDot.clone().lerp(darkDot,noise()*.83)
+      const rim=pigment.clone().lerp(belly?ochre:copper,belly?.46:.17+.25*noise())
+      const peak=emit(p.clone().addScaledVector(n,r*(belly?.39:.54)),pigment,.72)
+      const sides=master?7:6
+      for(let q=0;q<sides;q++){
+        const a=q*2*PI/sides,reach=r*(.81+.32*noise())
+        emit(p.clone().addScaledVector(x,reach*cos(a)).addScaledVector(z,reach*sin(a)).addScaledVector(n,-.16*r),rim)
+      }
+      bridge(peak+1,sides,peak,1)
+    }
+    const scale=radius/.049
+    const lines=master?[0,-1.35,1.35,-.43,.43,-1.84,1.84,2.65,-2.65,PI]:[0,-1.35,1.35]
+    for(const angle of lines){
+      const belly=abs(angle)>1.65
+      const fine=belly||abs(angle)===.43
+      const count=max(2,Math.round(.78*length/((belly?.023:.016)*scale)))
+      for(let j=0;j<count;j++){
+        const t=.11+.78*(j+.2+.60*noise())/count
+        if(noise()<(fine?.32:.09))continue
+        const r=(belly?.0031:fine?.0038:.0064)*scale*(.62+.68*noise())
+        dot(t,angle+(noise()-.5)*(belly?.54:.235),r,belly)
+      }
+    }
+  }
   function walking(s,k){
     const path=fan[k].map(([x,y,z],j)=>{
       const sway=ramp(1,5,j)
@@ -535,7 +579,8 @@ export function buildCrab(detail='high'){
           .addScaledVector(vertical,radius*((toe?.58:.137)*arch+w*c*(height+lobe)))
           .addScaledVector(across,radius*((toe?.25:.1)*arch*s+w*d*(width+lobe)))
       }
-      sweep(pick(30,9,5,3),pick(37,10,6,3),f=>{
+      const rings=pick(37,10,6,3),cols=pick(30,9,5,3),first=xyz.length/3
+      sweep(cols,rings,f=>{
         const [t,w]=shape(f)
         return (c,d,angle)=>{
           const p=sample(t,w,angle)
@@ -546,12 +591,22 @@ export function buildCrab(detail='high'){
           const fur=oxblood.clone().lerp(sienna,ramp(.31,.76,.34*a+.66*b))
           fur.lerp(ochre,.57*ramp(.46,.74,a)*ridge)
           fur.lerp(ivory,sat(pale+.28*ramp(.69,.89,b)+.21*ramp(.84,.92,t)))
+          if(!root&&!toe){
+            const belly=ramp(.06,-.55,c)
+            const rim=bell((abs(c)-.18)/.25)+bell((1-c)/.13)
+            fur.lerp(copper,.21+.21*a)
+            fur.lerp(peach,rim*(.23+.24*b))
+            fur.lerp(ivory,.80*belly+.08*ridge)
+          }
           fur.lerp(hinge,min(.8,seam))
           if(toe)fur.lerp(umber,.96*ramp(.48,.81,t)).lerp(tip,.72*ramp(.67,.95,t))
           const shade=(.64+.38*b+.13*ridge)*(1-.37*seam)*(.53+.47*ramp(.28,.60,abs(p.z)))
           emit(p,fur,shade)
         }
       })
+      if(!root&&!toe&&(master||high)){
+        legDots(first,cols,rings,shape,a.distanceTo(b),radius,31001*(s+2)+2027*k+419*i)
+      }
       if(!toe&&!low){
         const r=radius*.62
         oval(b,V(.96*r,r,.95*r),(p,x,y,z)=>oxblood.clone().lerp(ochre,.15+.48*grain(p,125)).multiplyScalar(.58+.26*y),

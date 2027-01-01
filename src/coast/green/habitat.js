@@ -83,11 +83,14 @@ export function habitat(ctx,add) {
       if(name!=='rowan'||s>.92)return
     }
     stretch??=.83+.34*r()
-    place(name,x,y-.04*s,z,up,s,yaw,stretch)
+    // Keep the same spacing and random sequence outside a flooded hollow.
+    trees.reserve(x,z,(scrub?1.74:1.28)*s)
+    const variant=r()<.5?0:1
+    if(f.flooded?.(x,z))return true
+    place(name,x,y-.04*s,z,up,s,yaw,stretch,variant)
     const [radius,height]=crowns[name]
     f.stone?.userData?.treeShade?.(name,x,y,z,radius*s,height*s*stretch)
     f.treeShade?.(name,x,y,z,radius*s,height*s*stretch)
-    trees.reserve(x,z,(scrub?1.74:1.28)*s)
     if (!scrub && x>=west && x<=east && z>=north && z<=south) {
       const w=s*(name==='oak'?.46:name==='pine'?.39:name==='spruce'?.34:.23)
       ctx.blocks.push({x,z,yaw,w,d:w,bottom:y-.42,top:y+2.75*s})

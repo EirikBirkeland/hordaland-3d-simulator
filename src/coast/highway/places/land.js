@@ -73,6 +73,16 @@ export function landUse(destinations){
    }
  }
  return (x,y,z)=>{
+  // Duesund pastures between the fork at Fv570 and the two farmyards.
+  if(x>228&&x<380&&z> -922&&z< -852){
+   if(oval(x,z,274,-890,51,25)||oval(x,z,313,-881,61,23)||
+      strip(x,z,9,285,-906,316,-903,327,-900))return 'field'
+  }
+  // Duesund fire station and garage forecourt.
+  if(x>399&&x<485&&z> -1390&&z< -1290){
+   const dx=x-450.5,dz=z+1332.6,u=-.444*dx+.896*dz,v=-.896*dx-.444*dz
+   if(u> -44&&u<39&&v> -9&&v<31)return 'yard'
+  }
   if(x>15549&&x<15788&&z> -7358&&z< -7156){
    const u=x-15692,v=z+7286
    if((Math.abs(.847*u+.531*v)<62&&Math.abs(.847*v-.531*u+3)<39)||

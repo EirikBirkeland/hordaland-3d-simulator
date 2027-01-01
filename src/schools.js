@@ -1,3 +1,4 @@
+import {hasWireframe} from './wireframe.js'
 import {diveSkin} from './surface/skin.js'
 import {bindMotion} from './fjord/articulation.js'
 import {addGuests} from './fjord/helm/guests.js'
@@ -58,18 +59,22 @@ export function shoals(water){
   totals[id]=(totals[id]||0)+1
   return o
  }
- function batch(id,level){
-  const key=id+'/'+level
+ function batch(id,level,wire=false){
+  const key=id+'/'+level+(wire?'/wire':'')
   if(!batches.has(key)){
    const a=asset(id,level),mode=idMode(id)
    const meshes=a.parts.map(part=>{
-    const {geometry,material}=part
-    const m=new T.InstancedMesh(geometry,water.material(mode,a.size,mode===4?material:null),level==='master'?1:totals[id])
+    // The selected animal needs its own pose attributes, even when
+    // its normal batch is already using this cached species geometry.
+    const {material}=part
+    const geometry=wire&&level!=='master'?part.geometry.clone():part.geometry
+    const m=new T.InstancedMesh(geometry,water.material(mode,a.size,mode===4?material:null),wire||level==='master'?1:totals[id])
+    m.material.wireframe=wire
     m.material.defines.SWIMMERS=1
     if(m.material.defines.CROWN_TISSUE)m.renderOrder=-1
     if(mode===21&&part.name==='Quicksilver')m.material.defines.QUICKSILVER=1
-    if(a.family==='octopus'||id==='cod'||level==='high'||level==='master')diveSkin(id,part,a.size,m.material,level)
-    bindMotion(m.material,id,part,a.size,level)
+    if(a.family==='octopus'||id==='cod'||level==='high'||level==='master')diveSkin(id,wire?{...part,geometry}:part,a.size,m.material,level)
+    bindMotion(m.material,id,wire?{...part,geometry}:part,a.size,level)
     if(m.material.defines.FISH_MOTION){
      const age=new T.InstancedBufferAttribute(new Float32Array(m.instanceMatrix.count),1)
      m.geometry.setAttribute('gulp',age.setUsage(T.DynamicDrawUsage))
@@ -83,14 +88,14 @@ export function shoals(water){
     group.add(m)
     return m
    })
-   batches.set(key,{meshes,order:[],n:0,master:level==='master'?a:null})
+   batches.set(key,{wire,meshes,order:[],n:0,master:level==='master'?a:null})
   }
   return batches.get(key)
  }
  // The one specimen explicitly followed by the camera can afford a
  // separate master. Release its geometry on exit or when switching focus.
  function release(b){
-  for(const o of b.meshes){group.remove(o);o.dispose();o.material.dispose()}
+  for(const o of b.meshes){group.remove(o);o.dispose();o.material.dispose();if(b.wire&&!b.master)o.geometry.dispose()}
   if(b.master)for(const {geometry,material} of b.master.parts){
    geometry.dispose();material.map?.dispose();material.dispose()
   }
@@ -134,7 +139,7 @@ export function shoals(water){
    if(a.kind==='jelly'||a.kind==='medusa')ball.radius*=3
    if(!frustum.intersectsSphere(ball)&&!(near!=='low'&&d<11&&a.size>.075&&
      castsInto(frustum,ball,water.uniforms.sun.value,a.awake?3.2:1.6*ball.radius)))continue
-   const b=batch(a.id,level)
+   const b=batch(a.id,level,hasWireframe(a))
    b.order[b.n]=a
    for(const mesh of b.meshes){
     mesh.setMatrixAt(b.n,a.mat)
@@ -147,7 +152,7 @@ export function shoals(water){
    }
    a.level=level;b.n++;if(visibility>0)visible++
   }
-  for(const [key,b] of batches)if(!b.n&&b.master){release(b);batches.delete(key)}
+  for(const [key,b] of batches)if(!b.n&&(b.master||b.wire)){release(b);batches.delete(key)}
   for(const b of batches.values())for(const mesh of b.meshes){
    mesh.count=b.n;mesh.visible=!!b.n
    if(b.n&&mesh.geometry.attributes.gulp)mesh.geometry.attributes.gulp.needsUpdate=true

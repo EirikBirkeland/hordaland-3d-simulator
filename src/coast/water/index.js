@@ -188,7 +188,9 @@ export function coastWater(renderer,water,renderDive){
    hideCopies(subsea)
    // Share the transforms between the surface and mirror passes as the
    // diver comes up for air. Keep the ordinary land and flight path intact.
-   if(camera.position.y<1&&auto){
+   // Bergen also has thousands of hidden tiles. Compute visible transforms
+   // once and reuse them for the reflected view, as at the waterline.
+   if((camera.position.y<1||coast.userData.bergenPreview)&&auto){
     updateVisible(scene)
     scene.matrixWorldAutoUpdate=false
    }

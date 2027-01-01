@@ -24,7 +24,7 @@ function alignment(r, startSpan, endSpan) {
     const point = (u,h=0) => [x+u*nx,y+h,z+u*nz]
     // Klenevågen is wider than Duesundet. Return the wider rail to the
     // edge of the gravel shoulder over the first ten metres.
-    const width = 3.34+.49*Math.max(0,
+    const width = (r.halfWidths?mix(r.halfWidths[i-1],r.halfWidths[i],f):r.w/2)+.29+.49*Math.max(0,
       startSpan?.id===4 ? 1-s/10 : 0,
       endSpan?.id===4 ? 1-(length-s)/10 : 0)
     return {point,y,width,yaw:Math.atan2(-nz,nx),sun:(.41*nx-.36*nz)/.84}
@@ -96,6 +96,11 @@ export function lanes(v) {
   const a = alignment(find(23),null,find(6))
   const b = alignment(find(5),find(6),find(4))
   const c = alignment(find(25),find(4),null)
+  // Fv570 along the outside of the quay bend and up to the rock cut.
+  const bend=alignment(find(7)), approach=alignment(find(115))
+  railing(v,bend,1,9,bend.length)
+  railing(v,approach,1,0,approach.length)
+  railing(v,a,1,0,47)
   railing(v,a,1,a.length-54,a.length)
   railing(v,a,-1,a.length-21,a.length)
   railing(v,b,1,0,b.length)

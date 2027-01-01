@@ -189,7 +189,7 @@ export async function highway(ctx){
  const otherLakes=westLakes.concat(cityLakes,eastLakes)
  const settlements=islandScenery(ctx,allRoads,height,islands.destinations)
  parts.push(settlements,osteroyLakes(ctx,height),sotraLakes(ctx,height))
- const trees=forest(ctx,mesh,allRoads,village.objects,(x,y,z)=>use(x,y,z)||verges.cleared(x,z)||
+ const trees=forest(ctx,mesh,allRoads,village.objects,(x,y,z)=>ctx.bergen?.contains(x,z)||use(x,y,z)||verges.cleared(x,z)||
   settlements.cleared(x,z)||
   (x>1000&&x<2200&&z>3700&&z<6500&&southCleared(x,z))||
   (x>1000&&x<10200&&z>3700&&z<16200&&hamletClear(x,z))||

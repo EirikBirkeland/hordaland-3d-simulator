@@ -10,7 +10,7 @@ function clean(input){
   light:[0,1.6].includes(input?.light)?input.light:null,
   focus:Number.isFinite(input?.focus)&&input.focus>=.1&&input.focus<=50?input.focus:0,
   supersample:[1.5,2].includes(input?.supersample)?input.supersample:1,
-  cinematic:flag('cinematic'),showMap:flag('showMap',true),showStats:flag('showStats'),
+  recordingFrame:flag('recordingFrame'),cinematic:flag('cinematic'),showMap:flag('showMap',true),showStats:flag('showStats'),
   preserveFPS:flag('preserveFPS',true),photo:flag('photo',true),engines:flag('engines')
  }
 }

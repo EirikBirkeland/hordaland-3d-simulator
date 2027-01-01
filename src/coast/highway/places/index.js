@@ -46,7 +46,7 @@ export function buildPlace(site){
 
 export function places(ctx,destinations,height,objects,network){
  const {g,finish,update}=batch(ctx)
- for(const pin of destinations)buildPlace(localSite(pin,g,height,objects,network))
+ for(const pin of destinations)buildPlace({...localSite(pin,g,height,objects,network),ctx})
  matre({g:g.near(1550),height,network})
  const e39={ctx,g:g.near(1750),height,network}
  for(const add of [water,lakeShore,tunnels,rest,camp,romarheim,pass])add(e39)

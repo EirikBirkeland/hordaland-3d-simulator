@@ -11,13 +11,16 @@ const {sin,cos,exp,atan2,PI}=Math
 const rad=PI/180
 
 export function motorcycle(ctx){
- const network=roadNetwork(ctx.highway.roads,ctx.highway.height,ctx.highway.destinations)
+ // Bergen loads after the motorcycle, so resolve its surface at ride time.
+ const cityHeight=ctx.bergen?(x,z,level)=>ctx.highway.rideHeight?.(x,z,level):undefined
+ const network=roadNetwork(ctx.highway.roads,ctx.highway.height,ctx.highway.destinations,cityHeight)
+ if(ctx.bergen)network.barrier=(x,z,y)=>ctx.highway.rideBarrier?.(x,z,y)
  let course,glider,wing,retry=false
  const ship=ctx.ferry??ctx.boats?.ferry
  if(ship)network.ferry=ferryRide(ship,network.surface)
  const roadSurface=network.ferry?.surface??network.surface
- network.surface=(x,z,level,falling)=>
-  (course&&rampSurface(x,z,level))??roadSurface(x,z,level,falling)
+ network.surface=(x,z,level,falling,heading)=>
+  (course&&rampSurface(x,z,level))??roadSurface(x,z,level,falling,heading)
  const drive=motorcycleDrive(network)
  const {root,pose}=motorcycleModel()
  const spot={id:'motorcycle',name:'Motorcycle · Fv570'}
@@ -179,7 +182,11 @@ export function motorcycle(ctx){
    }
    const eye=camera.position.set(drive.x+arm*dx,
     drive.y+.83+arm*(.355+sin(view.pitch)-grade),drive.z+arm*dz)
-   if(deck?.flag===1&&Math.abs(deck.y-drive.y)<3&&(drive.flag===1||deck.d<deck.width+.4)){
+   // Sample from the rider's level so an overhead road never lifts
+   // the chase camera into the ceiling of a city underpass.
+   const floor=cityHeight?.(eye.x,eye.z,drive.y)
+   if(floor!=null)eye.y=Math.max(eye.y,floor+.42)
+   else if(deck?.flag===1&&Math.abs(deck.y-drive.y)<3&&(drive.flag===1||deck.d<deck.width+.4)){
     const u=Math.min(1,deck.d/(deck.width+.58))
     const arch=2.15+3.35*Math.sqrt(1-u*u)
     eye.y=Math.min(deck.y+Math.min(4.1,arch-.35),Math.max(eye.y,deck.y+.42))

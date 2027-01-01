@@ -1,13 +1,10 @@
-// The two outlines of building 176651008 share a small raised landing.
-// The programme, colours and joinery are interpreted, not surveyed.
-const landing=2.34
-const oxide=0x95483b, trim=0xe9e4d6, zinc=0x545e62, iron=0x354044, slate=0x40474b
+import {wood,tiles} from './finishes.js'
+import {busShelter} from './bus-shelter.js'
 
-function footprint(p){
-  const [[u,f],,[a,b],[c,d]]=p
-  const x=(u+a)/2,z=(f+b)/2,yaw=Math.atan2(d-f,u-c)
-  return {x,z,yaw}
-}
+// The mapped quay building has two staggered footprints. Both ridges
+// run parallel to the slip, with the green door facing the vehicle lanes.
+const landing=2.34
+const blue=0x4c7088, trim=0xe6e4da, iron=0x354044, rail=0x345570
 
 function block(v,frame,u,f,w,d,top){
   const {x,z,yaw}=frame.local(u,0,f)
@@ -34,7 +31,7 @@ function forecourt(v){
     const du=(r-l)/n,df=(end-start)/9
     for(let i=0;i<n;i++)for(let j=0;j<9;j++){
       const u=l+du*i,f=start+j*df
-      const pigment=[0xa5a49e,0xaaa9a2,0xaba9a1,0xa7a6a0][(i*i+j*7+i*j)%4]
+      const pigment=[0x858379,0x868479,0x878579,0x85847a][(i*i+j*7+i*j)%4]
       g.quad(at(u,f),at(u,f+df),at(u+du,f+df),at(u+du,f),pigment)
     }
     for(const f of [start,end]){
@@ -49,127 +46,76 @@ function forecourt(v){
   for(let j=0;j<5;j++)g.box(8.55+j*1.27,landing+.052,end-.09,1.26,.104,.175,0xb5b2a6)
 }
 
-function windowPanel(g,x,w,y=1.49,h=1.15){
-  g.box(x,y,.036,w+.16,h+.16,.072,trim)
-  g.box(x,y,.076,w+.044,h+.044,.036,0x3a4546)
-  g.box(x,y,.097,w,h,.012,0x4f656e)
-  const n=g.near(210)
-  const left=x-w/2,right=x+w/2,b=y-h/2,t=y+h/2
-  n.quad([left,y-.09,.105],[right,y+.02,.105],[right,t,.105],[left,t,.105],0x78909a)
-  n.quad([left,b,.107],[right,b,.107],[right,y-.16,.107],[x,y-.13,.107],0x39494e)
-  n.box(x,b-.052,.084,w+.20,.051,.162,0xb5bbaf)
-  n.box(x,t-.23,.113,w,.047,.045,trim)
-  if(w>1.1)n.box(x,y,.114,.046,h,.045,trim)
-}
-
-function timetable(g){
-  g.box(0,0,0,1.17,.88,.09,iron)
-  g.box(0,0,.055,1.12,.83,.024,0xd6d6c8)
-  const n=g.near(90)
-  n.box(0,.306,.07,1.11,.18,.012,0x34566b)
-  // A ferry pictogram, route line and paper inserts. No invented sailings.
-  n.quad([-.5,.303,.079],[-.336,.303,.079],[-.367,.265,.079],[-.48,.265,.079],trim)
-  n.box(-.419,.329,.08,.092,.033,.009,trim)
-  n.box(-.419,.354,.08,.025,.023,.009,trim)
-  n.box(.087,.311,.08,.642,.014,.008,0xdad8c8)
-  for(const u of [-.233,.408])n.rod([u,.311,.08],[u,.311,.091],.029,0xe3ae50,8)
-  for(const u of [-.35,0,.35]){
-    n.box(u,-.092,.072,.312,.54,.009,0xf1efe4)
-    n.box(u,.132,.082,.253,.042,.008,0x637482)
-    for(let i=0;i<9;i++)n.box(u,-.314+i*.047,.081,.24,.012,.007,0x9c9f9b)
-  }
-}
-
-function office(v){
-  const {x,z,yaw}=footprint(v.source[50].points)
-  const g=v.g.local(x,landing,z,yaw),n=g.near(210)
-  const a=4.26,b=1.11
-  block(v,g,0,0,2*a,2*b,3.25)
-  g.shadow(.14,.013,-.12,9.5,3.2,.38)
-  g.box(0,.055,0,8.56,.25,2.27,0x757570)
-  g.box(0,1.405,0,8.52,2.49,2.22,oxide)
-  g.box(0,.217,0,8.55,.11,2.25,0x75382f)
+function hut(v,id,yaw,a,b,floor,eave){
+  const [[x,z],,[u,t]]=v.source[id].points
+  const g=v.g.local((x+u)/2,landing,(z+t)/2,yaw)
+  const pitch=.76,run=b+.30,ridge=eave+b*pitch
+  const span=Math.hypot(run,run*pitch),angle=Math.atan(pitch)
+  block(v,g,0,0,2*a,2*b,ridge)
+  g.shadow(0,.015,0,2*a+.85,2*b+.89,.54)
+  const close=g.near(120)
   for(const s of [-1,1]){
-    const side=g.local(0,0,s*b,s===1?0:Math.PI)
-    const end=g.local(a*s,0,0,s*Math.PI/2)
-    for(const [wall,r] of [[side,a],[end,b]]){
-      const close=wall.near(90)
-      for(let i=0;i<15;i++){
-        const h=.31+i*.155
-        close.quad([-r,h,.004],[r,h,.004],[r,h+.014,.004],[-r,h+.014,.004],0x69342c)
-      }
-      wall.box(0,2.535,.02,r*2,.21,.04,0x73372e)
+    g.box(0,floor-.09,s*(b-.14),2*a,.18,.18,0x463e35)
+    for(const x of [0,a-.17,.5*a,-.5*a,.17-a]){
+      g.box(x,(floor-.24)/2,s*(b-.17),.15,floor+.04,.16,0x8a887e)
     }
-    for(const t of [-1,1])g.box(s*(a-.044),1.405,t*(b-.044),.15,2.52,.15,trim)
-    end.tri([-b,2.64,.001],[b,2.64,.001],[0,3.25,.001],oxide)
-    windowPanel(end,0,1.32)
-    windowPanel(side,s*-.86,1.66)
-    if(s<0)windowPanel(side,-2.74,1.22)
-    else{
-      side.box(-2.99,1.114,.044,1.17,2.228,.096,trim)
-      side.box(-2.99,1.072,.10,1.005,2.144,.044,0x354847)
-      windowPanel(side.local(-2.99,0,.12),0,.717,1.47,.90)
-      side.box(-2.99,.125,.128,.93,.175,.015,0x899194)
-      n.rod([-2.56,.92,b+.175],[-2.56,1.27,b+.175],.019,0xbfc1b5)
-      for(const y of [.924,1.266])n.rod([-2.56,y,b+.12],[-2.56,y,b+.185],.015,0xbfc1b5)
-      timetable(side.local(.86,1.43,.067))
-    }
-    // Folded metal sheets with narrow raised seams.
-    const pitch=s*Math.atan(.55),run=1.405,roofY=3.255-run*.55/2
-    g.box(0,roofY,s*run/2,9,.14,run/Math.cos(pitch)+.03,slate,0,pitch)
-    for(const t of [-1,1])g.box(t*4.503,roofY-.017,s*run/2,.06,.19,1.63,trim,0,pitch)
-    for(let i=0;i<20;i++)n.box(-4.275+i*.45,roofY+.074,s*(run/2+.041),.022,.03,1.60,zinc,0,pitch)
-    n.rod([-4.5,2.45,s*1.44],[4.5,2.45,s*1.44],.071,zinc,8)
-    n.rod([-3.97,2.45,s*1.44],[-3.97,2.18,s*1.19],.049,zinc)
-    n.rod([-3.97,2.18,s*1.19],[-3.97,.10,s*1.19],.049,zinc)
   }
-  g.box(0,3.337,0,9.05,.092,.172,zinc)
+  g.box(0,(floor+eave)/2,0,2*a,eave-floor,2*b,g.finish(wood,[0,3.2,0],[2,0,2])(blue))
+  for(const side of [-1,1]){
+    const end=g.local(side*a,0,0,side*Math.PI/2)
+    end.tri([-b,eave,0],[b,eave,0],[0,ridge,0],end.finish(wood,[0,3.2,0],[2,0,0])(blue))
+    const y=ridge-run*pitch/2+.033,z=side*run/2
+    const roof=g.finish(tiles,[3.5,0,0],[0,-1.5*pitch,side*1.5])(0x46494d)
+    g.box(0,y,z,2*a+.59,.118,span+.04,roof,0,side*angle)
+    for(const k of [-1,1]){
+      g.box(k*(a+.31),y,z,.064,.191,span+.13,trim,0,side*angle)
+      g.box(k*(a-.048),(floor+eave)/2,side*(b-.048),.126,eave-floor,.126,trim)
+    }
+    close.rod([-a-.28,eave-.23,side*run],[a+.28,eave-.23,side*run],.058,iron,8)
+  }
+  g.box(0,ridge+.079,0,2*a+.67,.061,.136,0x3c4043)
+  return g.local(0,0,b)
 }
 
-function waitingBay(v){
-  const [a,b,c]=v.source[109].points
-  const x=(a[0]+c[0])/2,z=(a[1]+c[1])/2
-  const g=v.g.local(x,landing,z,Math.atan2(b[1]-c[1],c[0]-b[0])),n=g.near(210)
-  // Sheltered from the fjord side, open to the ramp and north approach.
-  block(v,g,0,-1.49,2.79,.13,2.39)
-  block(v,g,1.31,0,.12,3.07,2.39)
-  block(v,g,-1.31,1.44,.13,.13,2.27)
-  block(v,g,0,-1.09,2.36,.62,.89)
-  g.shadow(.23,.017,-.31,3.97,4.15,.33)
-  g.box(0,1.26,-1.49,2.76,2.40,.128,0x754338)
-  g.box(1.31,.446,0,.12,.86,3,oxide)
-  g.box(1.31,2.19,0,.124,.146,3.03,trim)
-  for(const side of [-1,1])for(const end of [-1,1]){
-    const u=side*1.31,f=end*1.44
-    g.box(u,1.175,f,.13,2.35,.13,trim)
-    n.box(u,.091,f,.154,.18,.154,zinc)
+function entrance(v,g){
+  g.box(0,1.66,.031,1.10,2.18,.082,trim)
+  g.box(0,1.62,.081,.92,2.07,.028,0x243926)
+  const n=g.near(95)
+  n.rod([-.375,1.54,.09],[-.375,1.54,.164],.034,0x90948b)
+  n.rod([-.375,1.54,.164],[-.239,1.54,.164],.017,0xbdbeb5)
+  n.box(-.68,2.48,.085,.083,.214,.13,iron)
+  n.box(-.68,2.51,.146,.071,.115,.046,0xece0b4)
+  for(const [x,y] of [[-3.2,1.8],[-2.82,1.84]]){
+    n.box(x,y,.012,.184,.277,.018,0xd6d8d1,0,0,x<-3?.33:0)
   }
-  g.box(1.31,1.5,0,.097,1.26,.072,trim)
-  g.box(1.31,.879,0,.154,.081,2.84,trim)
-  g.box(0,2.199,1.44,2.67,.175,.126,trim)
-  g.box(0,2.356,-.14,3.10,.146,3.86,slate,0,.061)
-  for(const s of [-1,1])g.box(s*1.54,2.334,-.14,.055,.182,3.87,zinc,0,.061)
-  g.box(0,2.216,1.782,3.11,.168,.063,zinc)
-  for(let i=0;i<8;i++)n.box(-1.33+.38*i,2.44,-.14,.023,.028,3.83,zinc,0,.061)
-  // Sealed light, bench cleats, oiled timber slats and galvanised feet.
-  n.box(0,2.221,.22,1.22,.058,.15,iron)
-  n.box(0,2.186,.22,1.13,.031,.118,0xe1dfc8)
-  g.shadow(0,.022,-1.06,2.65,.96,.53)
-  for(const u of [-.89,.89]){
-    n.box(u,.23,-1.08,.066,.46,.089,iron)
-    n.box(u,.037,-1.08,.12,.074,.43,iron)
-    n.box(u,.411,-1.08,.072,.065,.512,iron)
-    n.box(u,.647,-1.307,.061,.51,.045,iron,0,-.13)
+  // Three treads descend to the left from the raised doorway.
+  for(let i=0;i<4;i++){
+    const x=i?-.46-.286*i:0,w=i?.28:1.21,y=.58-.145*i
+    g.box(x,y-.04,.51,w,.08,1.01,0x69665c)
+    const step=g.local(x,y,.51)
+    v.ctx.decks.push({x:step.x,z:step.z,w,d:1.01,yaw:g.yaw,y:step.y})
+    for(const z of [.094,.95])g.box(x,(y-.08)/2,z,.082,y-.08,.081,rail)
   }
-  for(let i=0;i<5;i++){
-    const wood=[0xac8059,0x9f7752,0xae835f][i%3]
-    g.box(0,.461,-1.272+.103*i,2.35,.046,.091,wood)
-    if(i<3)g.box(0,.62+i*.115,-1.25-i*.015,2.35,.101,.039,wood,0,-.13)
+  for(const x of [-1.43,-.585,.566]){
+    const y=x<-1?.14:.58
+    g.box(x,(y+.84)/2,.95,.076,y+.84,.075,rail)
+  }
+  for(const y of [1.02,1.42]){
+    g.box(0,y,.95,1.22,.075,.079,rail)
+    g.box(-1.02,y-.22,.95,.988,.075,.079,rail,0,0,.473)
   }
 }
 
 export function terminal(v){
   forecourt(v)
-  office(v)
-  waitingBay(v)
+  const [[x,z],,,[u,t]]=v.source[50].points
+  const yaw=Math.atan2(t-z,x-u)
+  const main=hut(v,50,yaw,4.26,1.11,.53,2.97)
+  entrance(v,main.local(-.47,0,0))
+  const small=hut(v,109,yaw,1.39,1.53,.17,2.41).near(90)
+  small.box(.35,1.51,.053,.163,.24,.107,iron)
+  small.rod([.35,1.52,.102],[.35,1.48,.22],.076,0x284f84,10)
+  small.box(.85,.45,.12,.56,.90,.249,0x898e8d)
+  small.rod([.35,1.48,.21],[.72,.87,.25],.017,iron)
+  busShelter(v)
 }
