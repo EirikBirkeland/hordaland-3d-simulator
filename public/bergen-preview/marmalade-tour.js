@@ -1,9 +1,10 @@
+import {bergenAsset} from './assets.js'
 import * as T from '/vendor/three/three.module.js'
 import {marmalade} from './marmalade.js'
 
 // Start this walk only from the explicit Marmalade tour link.
 export async function follow(city,jump,available,scene,camera){
- const path=await (await fetch(new URL('./marmalade-route.json',import.meta.url))).json()
+ const path=await (await bergenAsset('marmalade-route.json')).json()
  const {root,pose}=marmalade()
  city.add(root)
  const previousRender=scene.onBeforeRender

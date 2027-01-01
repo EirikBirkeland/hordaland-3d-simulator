@@ -1,3 +1,4 @@
+import {bergenAsset} from './assets.js'
 export function construction(city,camera){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2'
@@ -6,12 +7,12 @@ export function construction(city,camera){
  let rows=[],released=new Set(),queue=[],next=0
  async function poll(){
   try{
-   const response=await fetch('/public/bergen-preview/fill.json',{cache:'no-store'})
+   const response=await bergenAsset('fill.json',{cache:'no-store'})
    const data=await response.json()
    rows=data.map(([key,x,y,z,info])=>({key,pos:camera.position.clone().set(x,y+3,z),info}))
    for(const row of rows)if(row.info&&!released.has(row.key)){released.add(row.key);if(!city.children.some(c=>c.name==='Bergen '+row.key&&c.children.length))queue.push(row)}
   }catch(e){console.warn(e)}
-  setTimeout(poll,1600)
+  if(!globalThis.__pack)setTimeout(poll,1600)
  }
  poll()
  const p=camera.position.clone()

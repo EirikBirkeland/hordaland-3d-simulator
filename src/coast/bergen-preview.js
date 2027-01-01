@@ -103,8 +103,7 @@ function bridgeContacts({motorway,rails}){
 }
 
 export async function loadBergen(ctx){
- const url='/public/bergen-preview/scene.js'
- const {buildCity}=await import(url)
+ const {buildCity}=await import('../../public/bergen-preview/scene.js')
  const group=new T.Group(),eye=new T.Vector3(),point=new T.Vector3()
  const regional=ctx.highway.height
  group.name='Bergen · geometry experiment'

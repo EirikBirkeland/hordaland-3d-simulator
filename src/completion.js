@@ -1,3 +1,4 @@
+import {bergenAsset} from '../public/bergen-preview/assets.js'
 // The map is local to Bergen's grid. Never move the player to inspect a district.
 const digits=new Intl.NumberFormat('en')
 const count=n=>digits.format(n)
@@ -58,7 +59,7 @@ function prepare(data,live){
 export function completionMap(body,here,requested=''){
  const controller=new AbortController()
  const load=async name=>{
-  const res=await fetch('/public/bergen-preview/'+name+'.json',{cache:'no-store',signal:controller.signal})
+  const res=await bergenAsset(name+'.json',{cache:'no-store',signal:controller.signal})
   if(!res.ok)throw Error('Map data unavailable')
   return res.json()
  }

@@ -1,3 +1,4 @@
+import {bergenAsset} from './assets.js'
 // A separate observer tab. Show new buildings in manifest order, including
 // existing releases on a fresh visit. Camera input always suspends the tour.
 export async function startTour({scene,camera,jump,available}) {
@@ -8,7 +9,7 @@ export async function startTour({scene,camera,jump,available}) {
  if(new URLSearchParams(location.search).get('batch')==='sollien')return (await import('./sollien.js')).watch(city,camera)
  if(new URLSearchParams(location.search).get('batch')==='fill')return (await import('./fill.js')).construction(city,camera)
  if(new URLSearchParams(location.search).get('batch')==='finn')return (await import('./finn.js')).construction(city,camera)
- const buildings=await fetch('/public/bergen-preview/vnext.json').then(r=>r.json())
+ const buildings=await bergenAsset('vnext.json').then(r=>r.json())
  const panel=document.createElement('section')
  panel.style.cssText='position:fixed;z-index:12;top:12vh;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:#071f2be6;border:1px solid #94ddd854;border-radius:14px;padding:8px 12px;color:#efffff;font:14px system-ui;max-width:95vw'
  const label=document.createElement('span')
@@ -105,7 +106,7 @@ export async function startTour({scene,camera,jump,available}) {
  async function refresh(){
   if(closed)return
   try{
-   const r=await fetch('/public/bergen-preview/bergen/live.json',{cache:'no-store'})
+   const r=await bergenAsset('bergen/live.json',{cache:'no-store'})
    if(!r.ok)throw Error('Manifest unavailable')
    const {harbourDetail}=await r.json()
    if(closed)return
@@ -122,7 +123,7 @@ export async function startTour({scene,camera,jump,available}) {
    retry=false
   }catch{retry=true}
   draw()
-  if(!closed)setTimeout(refresh,3000)
+  if(!closed&&!globalThis.__pack)setTimeout(refresh,3000)
  }
 
  draw()

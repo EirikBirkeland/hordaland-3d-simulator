@@ -1,3 +1,4 @@
+import * as bergen from './bergen-preview.js'
 import {planting} from './highway/places/masfjordnes/planting.js'
 import {highway,highwaySteps,offshoreHeight} from './highway/index.js'
 import {motorcycle} from './bike/index.js'
@@ -54,13 +55,12 @@ const builders={
  lake:[storevatnet,'Detailing Storevatnet','Island woodland, trout and freshwater habitats'],
  nav:[ctx=>ctx.deep.navigation(nav(ctx)),'Charting the coast','Landings, dive sites and navigation']
 }
-const previewBergen=new URLSearchParams(globalThis.location?.search).get('bergen')==='1'
-export const coastSteps=Object.keys(builders).length+highwaySteps+Number(previewBergen)
+export const coastSteps=Object.keys(builders).length+highwaySteps+1
 export async function createCoast({renderer,scene,camera,water,renderDive,site,ground,life,marine,loading}){
  const coast=new T.Group(),subsea=new T.Group()
  coast.name='Duesundøyna'
  subsea.name='Sandnesosen'
- const ctx={renderer,scene,camera,water,renderDive,site,ground,life,marine,coast,subsea,loading,spots:[],blocks:[],decks:[]}
+ const ctx={bergen,renderer,scene,camera,water,renderDive,site,ground,life,marine,coast,subsea,loading,spots:[],blocks:[],decks:[]}
  const parts=[]
  const tide=coastWater(renderer,water,renderDive)
  const renderGroups={coast,subsea,ground:ground.group,life:life.group,marine}
@@ -81,10 +81,6 @@ export async function createCoast({renderer,scene,camera,water,renderDive,site,g
   camera.updateProjectionMatrix()
  }
  try{
-  if(previewBergen){
-   ctx.bergen=await import('./bergen-preview.js')
-   coast.userData.bergenPreview=true
-  }
   const pond=new URLSearchParams(globalThis.location?.search).get('coast')==='pond'
    ?await import('./pond/index.js'):null
   for(const [key,[build,label,info]] of Object.entries(builders)){
@@ -94,10 +90,8 @@ export async function createCoast({renderer,scene,camera,water,renderDive,site,g
    if(key==='terrain'&&pond)ctx.terrain.flooded=pond.footprint(ctx.terrain.height)
    if(key==='wildlife')ctx.wildlife.community(ctx.wreck.fish,1944)
   }
-  if(ctx.bergen){
-   await loading?.stage('Building Bergen','Loading the experimental city geometry')
-   parts.push(await ctx.bergen.loadBergen(ctx))
-  }
+  await loading?.stage('Building Bergen','Streets, buildings and terrain')
+  parts.push(await bergen.loadBergen(ctx))
   water.wakes?.attach(coast)
   if(pond)parts.push(pond.createPond(ctx))
  }catch(error){dispose();throw error}

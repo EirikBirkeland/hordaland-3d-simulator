@@ -1,3 +1,4 @@
+import {bergenURL} from '../assets.js'
 import {grow as oak} from './oak.js'
 import {grow as beech} from './beech.js'
 import {grow as birch} from './birch.js'
@@ -11,7 +12,7 @@ let worker,serial=0
 function imageFor(species,foliage) {
     if(worker===undefined && typeof OffscreenCanvas==='function') {
         try {
-            worker=new Worker(new URL('./atlas.js',import.meta.url),{type:'module'})
+            worker=new Worker(bergenURL('trees/atlas.js','text/javascript'),{type:'module'})
             worker.onmessage=({data:{id,image}})=>{
                 jobs.get(id)?.(image)
                 jobs.delete(id)

@@ -1,3 +1,4 @@
+import {bergenAsset} from './assets.js'
 export function watch(city,camera){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2'
@@ -8,7 +9,7 @@ export function watch(city,camera){
  async function poll(){
   if(ended)return
   try{
-   const list=await (await fetch('/public/bergen-preview/sollien.json',{cache:'no-store'})).json()
+   const list=await (await bergenAsset('sollien.json',{cache:'no-store'})).json()
    const updates={}
    for(const [key,x,y,z,info,built] of list){
     if(info&&rows.get(key)?.rev!==info[0])updates[key]=info
@@ -16,7 +17,7 @@ export function watch(city,camera){
    }
    if(Object.keys(updates).length)city.userData.syncBergen(updates)
   }catch(e){console.warn(e)}
-  if(!ended)setTimeout(poll,650)
+  if(!ended&&!globalThis.__pack)setTimeout(poll,650)
  }
  function frame(t){
   if(!city.parent){ended=true;canvas.remove();return}

@@ -1,3 +1,4 @@
+import {bergenURL} from './assets.js'
 // Kronstad X, OSM 507893944. Local shop positions 11027127009, 12297633731
 // and 14100594101. The shop fittings are illustrative. Two local street
 // probes supply the view-dependent glass without a second scene render.
@@ -111,7 +112,7 @@ function interiors(){
 export function curtain(root){
  const atlas=interiors()
  const back=[],uv=[],front=[],face=[],probe=[]
- for(const a of [0,1])probe.push(new T.TextureLoader().load(new URL(a?'kronstad-corner.jpg':'kronstad-tram.jpg',import.meta.url).href,t=>{
+ for(const a of [0,1])probe.push(new T.TextureLoader().load(bergenURL(a?'kronstad-corner.jpg':'kronstad-tram.jpg','image/jpeg'),t=>{
   t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.needsUpdate=true
  }))
  function bay(wall,i,u,y,h,w,k,office){

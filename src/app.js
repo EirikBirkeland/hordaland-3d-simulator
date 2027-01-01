@@ -756,6 +756,7 @@ async function loadDive(i,n,guestID){
  await loading.stage('Preparing the first view',coast?coast.highway.destinations.length+' road destinations · '+(coast.coastSpots.length+coast.deepSpots.length)+' coastal stops':site.spots.length+' dive stops')
  $('shore').hidden=!coast
  $('ride').hidden=!coast
+ $('coverageMap').hidden=!coast
  $('jet').hidden=!coast
  clock=0;last=performance.now()
  localMap=minimap(site,$('minimap'),camera,coast)
@@ -1382,7 +1383,6 @@ function events(){
  $('fpsGuard').onclick=()=>setGuard(false)
  $('settings').onclick=settings
  $('wireframe').onclick=toggleWires
- $('coverageMap').hidden=params.get('bergen')!=='1'
  $('coverageMap').onclick=()=>showCoverage()
  $('screenshotMode').onclick=toggleScreenshot
  $('help').onclick=controls
@@ -1666,12 +1666,12 @@ async function boot(){
  const craft=fleet.find(s=>s.id===params.get('sub'))
  if(!saved&&coast&&params.has('coast')){
   const requested=params.get('coast'),id=requested==='grunnevika'?'grunneviken':requested
-  if(id==='sollien'&&params.get('bergen')==='1'){
+  if(id==='sollien'){
    const city=scene.getObjectByName('Bergen · geometry experiment')
    const eye=camera.position.clone().set(1442,308,2220).applyMatrix4(city.matrix)
    const dir=eye.clone().set(1612,159,2206).applyMatrix4(city.matrix).sub(eye).normalize()
    jumpCoast({id,x:eye.x,y:eye.y,z:eye.z,heading:Math.atan2(dir.x,-dir.z)*180/Math.PI,tilt:Math.asin(dir.y)*180/Math.PI})
-  }else if(id==='finnbergasen'&&params.get('bergen')==='1'){
+  }else if(id==='finnbergasen'){
    // Stationary overview of Finnbergåsen 20A and Inndalsveien 53.
    const city=scene.getObjectByName('Bergen · geometry experiment')
    const eye=camera.position.clone().set(197,85,2132).applyMatrix4(city.matrix)
@@ -1716,25 +1716,23 @@ async function boot(){
  if(params.has('pause'))togglePause()
  if(showStats)stats.enable(true)
  if(params.has('plain'))$('ui').hidden=true
- if(coast&&params.get('bergen')==='1'){
+ if(coast&&!globalThis.__pack){
   const city=scene.getObjectByName('Bergen · geometry experiment')
-  if(city?.userData.kronstad)import('/public/bergen-preview/kronstad-progress.js').then(m=>m.watchKronstad(city,camera)).catch(console.warn)
+  if(city?.userData.kronstad)import('../public/bergen-preview/kronstad-progress.js').then(m=>m.watchKronstad(city,camera)).catch(console.warn)
  }
- if(coast&&params.get('bergen')==='1'&&params.get('tour')==='park'){
-  const tourURL='/public/bergen-preview/park-tour.js'
-  import(tourURL).then(m=>m.startTour({scene,camera,jump:jumpCoast,
+ if(coast&&params.get('tour')==='park'){
+  import('../public/bergen-preview/park-tour.js').then(m=>m.startTour({scene,camera,jump:jumpCoast,
    height:(x,z)=>coast.highway.height(x,z),invalidate:()=>{still=''},
    available:()=>coast&&!locked&&!paused&&!jet&&!bike&&!player&&!sub&&!diving&&$('panel').hidden
   })).catch(console.error)
- }else if(coast&&params.get('bergen')==='1'&&params.get('tour')==='vbig'){
-  const tourURL='/public/bergen-preview/bergen-tour.js'
-  import(tourURL).then(m=>m.startTour({scene,camera,jump:jumpCoast,
+ }else if(coast&&params.get('tour')==='vbig'){
+  import('../public/bergen-preview/bergen-tour.js').then(m=>m.startTour({scene,camera,jump:jumpCoast,
    available:()=>coast&&!locked&&!paused&&!jet&&!bike&&!player&&!sub&&!diving&&$('panel').hidden
   })).catch(console.error)
  }else session.start?.()
  frame(performance.now())
  if(params.has('model'))guidePanel(params.get('model'))
- else if(params.get('bergen')==='1'&&params.has('completion'))showCoverage(params.get('completion'))
+ else if(coast&&params.has('completion'))showCoverage(params.get('completion'))
 }
 // Suppress the browser menu on right-click without changing pointer controls.
 window.addEventListener('contextmenu',e=>{if(e.button===2)e.preventDefault()},true)

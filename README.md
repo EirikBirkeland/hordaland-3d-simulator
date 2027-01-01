@@ -2,11 +2,11 @@
 
 Explore the roads, islands and fjords of western Norway in your browser. Ride a motorcycle onto the ferry at Duesund and follow the coastal roads south to Bergen. Fly a jet over Øygarden, or dive into the fjords and use the field guide to identify the marine life you encounter.
 
-To explore the detailed Bergen preview, run `npm start` from the project folder and [start at Danmarksplass](http://127.0.0.1:4873/?bergen=1&coast=danmarksplass) in a browser with WebGL 2 and `DecompressionStream` support. The preview loads city assets from the local server and is separate from the standalone HTML build.
+Bergen is part of the main map. You can ride into the city from the coast or start at Danmarksplass. The simulator runs in a browser with WebGL 2 and `DecompressionStream` support.
 
 ## Project layout
 
-Run `npm start` here and open [Hordaland](http://127.0.0.1:4873/). The game runs straight from source with the included Three.js files. Keep the same browser, hostname and port to reuse local saves.
+Run `npm start` here and open [Hordaland](http://127.0.0.1:4873/) or [start at Danmarksplass](http://127.0.0.1:4873/?coast=danmarksplass). The game runs straight from source with the included Three.js files. Keep the same browser, hostname and port to reuse local saves.
 
 | Folder | Contents | In Git |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Run `npm start` here and open [Hordaland](http://127.0.0.1:4873/). The game runs
 | `profiling/` | Performance reports, captures and benchmark sessions | No |
 | `work/` | Local terrain caches, mapping inputs and working references | No |
 
-Use `npm install` for the optional build dependency, then `npm run build` to write `dist/Hordaland.html`. A fresh Git checkout can run the game without the three untracked folders. Keep separate copies of these folders if you need the raw surveys or historical exports. The source zip in `dist/` is a snapshot from before the migration.
+Use `npm install` for the optional build dependency, then `npm run build` to write `dist/Hordaland.html`. Open that file directly to play offline, including the full Bergen map. A fresh Git checkout can run the game without the three untracked folders. Keep separate copies of these folders if you need the raw surveys or historical exports. The source zip in `dist/` is a snapshot from before the migration.
 
 ## Exploring the new sites
 
@@ -371,7 +371,7 @@ npm run build
 node tools/vessels.mjs
 ```
 
-## Optional Bergen integration
+## Reusing the Vågen seabed in another project
 
 [src/bergen-modern.js](src/bergen-modern.js) adapts the Vågen square to the modern heightmap. The host must use EPSG:25833 and supply `meta.json` plus its decompressed Float32 height array. Both scenes use x east, y up and z south. Import the adapter before building any host terrain tiles. Pass the returned copy to the tile builder. This function skips land above the waterline and blends a 6 m margin into the original host data.
 

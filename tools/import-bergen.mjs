@@ -39,10 +39,11 @@ for(const dir of ['bergen','data','centrum','danmarksplass']){
   copyFileSync(join(source,file),join(dest,file.replace(/\.gz$/,'.bin')))
  }
 }
-const banner=`const packed = new Set(${JSON.stringify(compressed)});
+const banner=`import {bergenAsset,bergenURL} from './assets.js';
+const packed = new Set(${JSON.stringify(compressed)});
 async function cityFetch(path){
  const gzip=packed.has(path);
- const r=await globalThis.fetch('/public/bergen-preview'+path+(gzip?'.bin':''));
+ const r=await bergenAsset(path.slice(1)+(gzip?'.bin':''));
  if(!r.ok)throw Error('Bergen snapshot '+path+' '+r.status);
  return gzip?new Response(r.body.pipeThrough(new DecompressionStream('gzip'))):r;
 }`
@@ -55,7 +56,7 @@ const code=[
  'const versions=await fetch("/bergen/live.json").then(r=>r.json());',
  'async function revisions(){return versions}',
  block(124,150),
- block(154,292).replace('/data/ground.png','/public/bergen-preview/data/ground.png')
+ block(154,292).replace(/['"]\/data\/ground\.png['"]/, "bergenURL('data/ground.png','image/png')")
   .replace('(modelMatrix * vec4(position, 1.0)).xz','position.xz')
   .replace('const terrainTiles = [];',`
    terrainMaterial.onBeforeCompile=shader=>{addGroundDetail(shader);clipPassage(shader)};
@@ -159,6 +160,6 @@ function parkHooks(scene){
  for(const [from,to] of [["        root.add(mesh2);\n        if(file.startsWith('harbour-hssollien'))", "        root.add(mesh2);\n        if(file.startsWith('harbour-hskc'))scene.userData.kronstad.install(file.slice(8),mesh2);\n        if(file.startsWith('harbour-hssollien'))"], ["if (!id.startsWith(\"hsfill\") &&", "if (!id.startsWith(\"hskc\") && !id.startsWith(\"hsfill\") &&"], ["      const limit = (file.startsWith(\"harbour-hsfill\")", "      if(file.startsWith('harbour-hskc'))continue;\n      const limit = (file.startsWith(\"harbour-hsfill\")"], ["  harbourDetail.sync(versions.harbourDetail);", "  bindKronstad(scene,versions.harbourDetail,harbourDetail.sync);\n  harbourDetail.sync(versions.harbourDetail);"]])patch(from,to)
  return "import {bindKronstad} from './kronstad-progress.js';\n"+"import {hide as replaceSollien,ids as sollienIds} from './sollien-shell.js';\n"+"import {hide,shellRanges,fillIds} from './hide.js';\n"+"import {parkBuilder,enablePark} from './nygarden.js';\n"+scene
 }
-writeFileSync(join(dest,'scene.js'),parkHooks(result.outputFiles[0].text.replaceAll(/\bfetch\(/g,'cityFetch(').replace('globalThis.cityFetch(','globalThis.fetch(')))
+writeFileSync(join(dest,'scene.js'),parkHooks(result.outputFiles[0].text.replaceAll(/\bfetch\(/g,'cityFetch(')))
 copyFileSync(join(source,'../node_modules/three/LICENSE'),join(dest,'THREE-LICENSE.md'))
 console.log('Bergen snapshot:',compressed.length,'compressed assets',meta.attribution)
