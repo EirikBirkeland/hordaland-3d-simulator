@@ -1,3 +1,5 @@
+import {bergenAsset} from './assets.js'
+
 // Each mask belongs to one verified footprint. Apply only with its loaded packet.
 export function bindKronstad(city,versions,sync){
   const ranges=new Map(), visible=new Map(), attrs={}
@@ -74,10 +76,10 @@ export function watchKronstad(city,camera){
  async function poll(){
   if(!city.parent){ended=true;canvas.remove();return}
   try{
-   const feed=await (await fetch('/public/bergen-preview/kronstad-progress.json',{cache:'no-store'})).json()
+   const feed=await (await bergenAsset('kronstad-progress.json',{cache:'no-store'})).json()
    rows=Date.now()-feed.time<16000?feed.active:[]
    if(feed.count!==revision){
-     const live=await (await fetch('/public/bergen-preview/bergen/live.json',{cache:'no-store'})).json()
+     const live=await (await bergenAsset('bergen/live.json',{cache:'no-store'})).json()
      api.add(Object.fromEntries(Object.entries(live.harbourDetail).filter(([k])=>k.startsWith('hskc'))))
      revision=feed.count
    }

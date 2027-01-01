@@ -111,7 +111,7 @@ const result=await build({stdin:{contents:code,resolveDir:source},bundle:true,fo
  platform:'browser',write:false,treeShaking:true,banner:{js:banner},
  plugins:[{name:'host-three',setup(b){
   b.onLoad({filter:/\/centrum\/bridges\.js$/},({path})=>({contents:bridgeContacts(readFileSync(path,'utf8')),loader:'js'}))
-  b.onResolve({filter:/^three$/},()=>({path:'/vendor/three/three.module.js',external:true}))}}]})
+  b.onResolve({filter:/^three$/},()=>({path:'../../vendor/three/three.module.js',external:true}))}}]})
 // The bundled district and forest are generated upstream. Keep Vestland's
 // park module separate and fail before writing a scene if any hook moves.
 function parkHooks(scene){

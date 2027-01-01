@@ -2,7 +2,7 @@ const parkFixes=[];
 // Nygårdsparken. Mapped paths and objects follow OSM, pond surfaces stay
 // in the underlying terrain. Reference material from Bergen kommune, NODE
 // and Bergens Tidende. Curved roofs and sculpture details are interpreted.
-import * as THREE from '/vendor/three/three.module.js';
+import * as THREE from '../../vendor/three/three.module.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),tau=Math.PI*2;
 const color=k=>new THREE.Color(k), radial=(a,r,h=0)=>V(r*Math.cos(a),h,r*Math.sin(a));
 function studio(ctx){

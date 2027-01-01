@@ -2,7 +2,7 @@ import {bergenURL} from './assets.js'
 // Kronstad X, OSM 507893944. Local shop positions 11027127009, 12297633731
 // and 14100594101. The shop fittings are illustrative. Two local street
 // probes supply the view-dependent glass without a second scene render.
-import * as T from '/vendor/three/three.module.js'
+import * as T from '../../vendor/three/three.module.js'
 export function shopSign(g,i){
  const rect=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}
  const text=(t,font,c,x,y,w)=>{

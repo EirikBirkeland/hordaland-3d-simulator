@@ -1,5 +1,5 @@
 import {bergenAsset} from './assets.js'
-import * as T from '/vendor/three/three.module.js'
+import * as T from '../../vendor/three/three.module.js'
 import {marmalade} from './marmalade.js'
 
 // Start this walk only from the explicit Marmalade tour link.

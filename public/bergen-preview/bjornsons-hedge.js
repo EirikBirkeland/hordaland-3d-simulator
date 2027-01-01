@@ -1,4 +1,4 @@
-import {Color,Vector3} from '/vendor/three/three.module.js'
+import {Color,Vector3} from '../../vendor/three/three.module.js'
 import {east} from './bjornsons-grade.js'
 
 // Two front gardens and the short return into the first garden.

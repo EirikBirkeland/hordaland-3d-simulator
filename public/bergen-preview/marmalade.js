@@ -1,5 +1,5 @@
 // Hand-built domestic shorthair, local metres. +Z points from hips towards nose.
-import * as T from '/vendor/three/three.module.js'
+import * as T from '../../vendor/three/three.module.js'
 const {sin,cos,PI,abs,max,min,sqrt}=Math,tau=2*PI,vec=(...p)=>new T.Vector3(...p)
 const C=s=>new T.Color(s),mix=(a,b,k)=>a+(b-a)*k,clip=x=>min(1,max(0,x)),ease=x=>clip(x)**2*(3-2*clip(x))
 export function marmalade(){

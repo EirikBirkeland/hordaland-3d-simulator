@@ -182,7 +182,7 @@ function siteWorks(layer5, meta, heights) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/pavement.js
-import * as THREE from "/vendor/three/three.module.js";
+import * as THREE from "../../vendor/three/three.module.js";
 var D = Math.hypot(25.82, 7.08);
 var C = 25.82 / D;
 var S = 7.08 / D;
@@ -2315,10 +2315,10 @@ function fitHomes(layer5, names2, data, meta, roofMap, collision, walls2, doors)
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/aarstad.js
-import * as THREE63 from "/vendor/three/three.module.js";
+import * as THREE63 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/christie.js
-import * as THREE2 from "/vendor/three/three.module.js";
+import * as THREE2 from "../../vendor/three/three.module.js";
 var revealVisit = null;
 var retired = null;
 var visits = Promise.resolve();
@@ -2509,7 +2509,7 @@ function christieLayer(scene, csm, file = "christie", title = "Mus\xE9plassen", 
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/bryggen.js
-import * as THREE3 from "/vendor/three/three.module.js";
+import * as THREE3 from "../../vendor/three/three.module.js";
 var PI = Math.PI;
 var TAU = 2 * PI;
 var white = "#ffffff";
@@ -4106,7 +4106,7 @@ function vaagen(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/havn.js
-import * as THREE4 from "/vendor/three/three.module.js";
+import * as THREE4 from "../../vendor/three/three.module.js";
 var pontoon = 762;
 function shipwright(ctx, harbour = false) {
   const materials2 = [
@@ -4763,7 +4763,7 @@ function havn(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/fisketorget.js
-import * as THREE5 from "/vendor/three/three.module.js";
+import * as THREE5 from "../../vendor/three/three.module.js";
 function fisketorget(ctx) {
   let seed4 = 711607;
   const rand = () => (seed4 = 1664525 * seed4 + 1013904223 >>> 0) / 4294967296;
@@ -5648,7 +5648,7 @@ function fisketorget(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/domkirke.js
-import * as THREE6 from "/vendor/three/three.module.js";
+import * as THREE6 from "../../vendor/three/three.module.js";
 function masonryKit(ctx, draw) {
   const canvas3 = document.createElement("canvas");
   canvas3.width = canvas3.height = 1024;
@@ -7345,7 +7345,7 @@ function vagen(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/marien.js
-import * as THREE7 from "/vendor/three/three.module.js";
+import * as THREE7 from "../../vendor/three/three.module.js";
 function architecture(ctx, name) {
   const pi8 = Math.PI, sides4 = [-1, 1], rgb4 = new THREE7.Color();
   const dregg = name === "Dreggsallmenningen";
@@ -8202,7 +8202,7 @@ function marien(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/festning.js
-import * as THREE8 from "/vendor/three/three.module.js";
+import * as THREE8 from "../../vendor/three/three.module.js";
 function fortKit(ctx) {
   const PI6 = Math.PI, both3 = [-1, 1], { root, ground } = ctx;
   let seed4 = 1917;
@@ -9221,7 +9221,7 @@ function festning(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/sverresborg.js
-import * as THREE9 from "/vendor/three/three.module.js";
+import * as THREE9 from "../../vendor/three/three.module.js";
 function sverresborg(ctx) {
   const {
     W: W2,
@@ -9969,7 +9969,7 @@ function sverresborg(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/skolten.js
-import * as THREE10 from "/vendor/three/three.module.js";
+import * as THREE10 from "../../vendor/three/three.module.js";
 var white3 = "#eceeea";
 var cream3 = "#dfdfd7";
 var orange = "#ee5b16";
@@ -11663,7 +11663,7 @@ function sandviken(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/strandkaien.js
-import * as THREE11 from "/vendor/three/three.module.js";
+import * as THREE11 from "../../vendor/three/three.module.js";
 function strandkaien(ctx) {
   let seed4 = 512007;
   const rand = () => (seed4 = 1664525 * seed4 + 1013904223 >>> 0) / 4294967296;
@@ -12618,10 +12618,10 @@ function strandkaien(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/strandgaten.js
-import * as THREE13 from "/vendor/three/three.module.js";
+import * as THREE13 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/nykirken.js
-import * as THREE12 from "/vendor/three/three.module.js";
+import * as THREE12 from "../../vendor/three/three.module.js";
 var stone4 = 11906200;
 var dark2 = 3619900;
 var white6 = 15855073;
@@ -14064,7 +14064,7 @@ function strandgaten(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/kloster.js
-import * as THREE14 from "/vendor/three/three.module.js";
+import * as THREE14 from "../../vendor/three/three.module.js";
 var white7 = 15986401;
 var cream7 = 14800836;
 var iron3 = 3488313;
@@ -14521,7 +14521,7 @@ function kloster(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/akvariet.js
-import * as THREE15 from "/vendor/three/three.module.js";
+import * as THREE15 from "../../vendor/three/three.module.js";
 var V2 = (x, y, z) => new THREE15.Vector3(x, y, z);
 var tau = Math.PI * 2;
 var color = (k) => new THREE15.Color(k);
@@ -15199,7 +15199,7 @@ function woodland(ctx, tools, trees2, name, limit) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/nordnespark.js
-import * as THREE16 from "/vendor/three/three.module.js";
+import * as THREE16 from "../../vendor/three/three.module.js";
 var V3 = (x, y, z) => new THREE16.Vector3(x, y, z);
 var tau2 = Math.PI * 2;
 var color2 = (k) => new THREE16.Color(k);
@@ -15725,7 +15725,7 @@ function nordnespark(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/verftet.js
-import * as THREE17 from "/vendor/three/three.module.js";
+import * as THREE17 from "../../vendor/three/three.module.js";
 var mag = Math.hypot(0.728, 0.68556);
 var site = (x, d) => [-1562.8 + (0.728 * x - 0.68556 * d) / mag, -1504.6 + (0.68556 * x + 0.728 * d) / mag];
 var paper = 15526370;
@@ -16494,7 +16494,7 @@ function verftet(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/nostet.js
-import * as THREE18 from "/vendor/three/three.module.js";
+import * as THREE18 from "../../vendor/three/three.module.js";
 var pearl = 15657696;
 var bone = 13945263;
 var sand2 = 11642254;
@@ -18044,7 +18044,7 @@ function hurtigruten(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/dokken.js
-import * as THREE19 from "/vendor/three/three.module.js";
+import * as THREE19 from "../../vendor/three/three.module.js";
 function dokken(ctx) {
   const { frame, lettering: lettering4, flush } = shipwright(ctx);
   const angle = -0.882, site3 = frame(-1643, -675, angle, 0), both3 = [-1, 1], half5 = Math.PI / 2;
@@ -18578,7 +18578,7 @@ function dokken(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/jonsvoll.js
-import * as THREE20 from "/vendor/three/three.module.js";
+import * as THREE20 from "../../vendor/three/three.module.js";
 function jonsvoll(ctx) {
   let seed4 = 733778;
   const rand = () => (seed4 = 1664525 * seed4 + 1013904223 >>> 0) / 4294967296;
@@ -19520,7 +19520,7 @@ function jonsvoll(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/teater.js
-import * as THREE21 from "/vendor/three/three.module.js";
+import * as THREE21 from "../../vendor/three/three.module.js";
 var mag2 = Math.hypot(0.648, 0.76165);
 var place = (x, d) => [-962.7 + (0.648 * x + 0.76165 * d) / mag2, -1047.6 + (-0.76165 * x + 0.648 * d) / mag2];
 var pearl2 = 15657696;
@@ -20406,7 +20406,7 @@ function teater(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/tinghus.js
-import * as THREE22 from "/vendor/three/three.module.js";
+import * as THREE22 from "../../vendor/three/three.module.js";
 function tinghus(ctx) {
   let seed4 = 433211;
   const rand = () => (seed4 = 1664525 * seed4 + 1013904223 >>> 0) / 4294967296;
@@ -21441,7 +21441,7 @@ function tinghus(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/vaskerelven.js
-import * as THREE23 from "/vendor/three/three.module.js";
+import * as THREE23 from "../../vendor/three/three.module.js";
 var pearl3 = 15657696;
 var bone3 = 13945263;
 var charcoal3 = 3487544;
@@ -22486,7 +22486,7 @@ function vaskerelven(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/johannes.js
-import * as THREE24 from "/vendor/three/three.module.js";
+import * as THREE24 from "../../vendor/three/three.module.js";
 function johannes(ctx) {
   const { pi: pi8, sides: sides4, rnd, batch: batch7, ash: ash3, brick: brick2, tiles, rough, wood, trim, metal: metal4, pane: pane2, at, begin, nest, face: face2, flat, box, rod, arch, opening, window, roof: roof2, sign, label, finish } = architecture(ctx, "Sydnesplassen");
   const yaw = 0.914, ox = -1068, oz = -622;
@@ -23138,7 +23138,7 @@ function johannes(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/museum.js
-import * as THREE25 from "/vendor/three/three.module.js";
+import * as THREE25 from "../../vendor/three/three.module.js";
 function museum(ctx) {
   const { ground, byId, root } = ctx;
   let seed4 = 1814;
@@ -23866,7 +23866,7 @@ function museum(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/student.js
-import * as THREE26 from "/vendor/three/three.module.js";
+import * as THREE26 from "../../vendor/three/three.module.js";
 function student(ctx) {
   const { ground, byId, root } = ctx;
   let seed4 = 34508;
@@ -24653,7 +24653,7 @@ function student(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/sydnes.js
-import * as THREE27 from "/vendor/three/three.module.js";
+import * as THREE27 from "../../vendor/three/three.module.js";
 var sydnesFronts = {
   579069970: 9,
   579069971: 6,
@@ -25368,7 +25368,7 @@ function sydnes(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/nygardspark.js
-import * as THREE28 from "/vendor/three/three.module.js";
+import * as THREE28 from "../../vendor/three/three.module.js";
 var V4 = (x, y, z) => new THREE28.Vector3(x, y, z);
 var tau3 = Math.PI * 2;
 var color3 = (k) => new THREE28.Color(k);
@@ -26873,7 +26873,7 @@ function mohlenpris(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/marineholmen.js
-import * as THREE29 from "/vendor/three/three.module.js";
+import * as THREE29 from "../../vendor/three/three.module.js";
 function marineholmen(ctx) {
   const { ground, byId, root } = ctx;
   let seed4 = 261412;
@@ -27599,7 +27599,7 @@ function marineholmen(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/puddefjord.js
-import * as THREE30 from "/vendor/three/three.module.js";
+import * as THREE30 from "../../vendor/three/three.module.js";
 function puddefjord(ctx) {
   const lines = new Map(ctx.ways.map((w) => [w.id, w.points]));
   function line(...ids) {
@@ -28099,7 +28099,7 @@ function puddefjord(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/gyldenpris.js
-import * as THREE31 from "/vendor/three/three.module.js";
+import * as THREE31 from "../../vendor/three/three.module.js";
 function gyldenpris(ctx) {
   const groups2 = [], color7 = new THREE31.Color(), floor = [];
   let seed4 = 190923;
@@ -28849,7 +28849,7 @@ function gyldenpris(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/damsgard.js
-import * as THREE32 from "/vendor/three/three.module.js";
+import * as THREE32 from "../../vendor/three/three.module.js";
 function damsgard(ctx) {
   const { pi: pi8, sides: sides4, rnd, batch: batch7, ash: ash3, rough, wood, trim, metal: metal4, pane: pane2, at, begin, nest, face: face2, flat, box, rod, sign, label, finish } = architecture(ctx, "Damsg\xE5rdssundet");
   const yaw = -0.798, C4 = Math.cos(yaw), S4 = Math.sin(yaw);
@@ -30052,7 +30052,7 @@ function markus(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/lovstakken.js
-import * as THREE33 from "/vendor/three/three.module.js";
+import * as THREE33 from "../../vendor/three/three.module.js";
 var V5 = (x, y, z) => new THREE33.Vector3(x, y, z);
 var up = V5(0, 1, 0);
 var east3 = V5(1, 0, 0);
@@ -30777,7 +30777,7 @@ function lovstakken(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/floibanen.js
-import * as THREE34 from "/vendor/three/three.module.js";
+import * as THREE34 from "../../vendor/three/three.module.js";
 var black2 = 2369836;
 var steel4 = 5593949;
 var stone7 = 9210493;
@@ -31267,7 +31267,7 @@ function floibanenY(x, z, feet) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/skansen.js
-import * as THREE35 from "/vendor/three/three.module.js";
+import * as THREE35 from "../../vendor/three/three.module.js";
 var towerId = 393025478;
 var homes = [
   376535427,
@@ -31966,7 +31966,7 @@ function houses(ctx, tools, ids, villas2 = false) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/fjellsiden.js
-import * as THREE36 from "/vendor/three/three.module.js";
+import * as THREE36 from "../../vendor/three/three.module.js";
 var groups = [
   // Skivebakken
   [
@@ -32987,7 +32987,7 @@ function marken(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/kalfaret.js
-import * as THREE37 from "/vendor/three/three.module.js";
+import * as THREE37 from "../../vendor/three/three.module.js";
 var pi4 = Math.PI;
 var sides2 = [-1, 1];
 var white12 = 16578795;
@@ -33470,10 +33470,10 @@ function kalfaretY(x, z, feet) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/mollendal.js
-import * as THREE39 from "/vendor/three/three.module.js";
+import * as THREE39 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/sjukehus.js
-import * as THREE38 from "/vendor/three/three.module.js";
+import * as THREE38 from "../../vendor/three/three.module.js";
 function layer(material) {
   const pos = [], rgb4 = [], uv = [], idx = [], tint = new THREE38.Color();
   function quad3(a, b, c3, d, colour, tex2 = [0, 0, 1, 1]) {
@@ -34917,7 +34917,7 @@ function mollendal(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/bir.js
-import * as THREE40 from "/vendor/three/three.module.js";
+import * as THREE40 from "../../vendor/three/three.module.js";
 var depot = [
   984868691,
   462443881,
@@ -35328,7 +35328,7 @@ function bir(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/alrek.js
-import * as THREE41 from "/vendor/three/three.module.js";
+import * as THREE41 from "../../vendor/three/three.module.js";
 var cluster = 722261722;
 var clinic = 280058999;
 var archive = 371820275;
@@ -36124,7 +36124,7 @@ function alrek(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/arstad.js
-import * as THREE42 from "/vendor/three/three.module.js";
+import * as THREE42 from "../../vendor/three/three.module.js";
 function arstad(ctx) {
   let seed4 = 342682;
   const random = () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -36774,7 +36774,7 @@ function arstad(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/glasblokk.js
-import * as THREE43 from "/vendor/three/three.module.js";
+import * as THREE43 from "../../vendor/three/three.module.js";
 var white14 = "#e6e8e6";
 var black4 = "#18272f";
 var slate6 = "#414747";
@@ -37445,7 +37445,7 @@ function glasblokk(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/ulriken.js
-import * as THREE44 from "/vendor/three/three.module.js";
+import * as THREE44 from "../../vendor/three/three.module.js";
 var V10 = (x, y, z) => new THREE44.Vector3(x, y, z);
 var up2 = V10(0, 1, 0);
 var N = V10(0.974109226, 0, -0.226077896);
@@ -38161,7 +38161,7 @@ function terraceY(x, z, feet) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/gimle.js
-import * as THREE45 from "/vendor/three/three.module.js";
+import * as THREE45 from "../../vendor/three/three.module.js";
 function makeTextures(rng) {
   const canvas3 = (w, h) => {
     const cv = document.createElement("canvas");
@@ -38951,7 +38951,7 @@ function gimle(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/sammen.js
-import * as THREE46 from "/vendor/three/three.module.js";
+import * as THREE46 from "../../vendor/three/three.module.js";
 function sammen(ctx) {
   const { ground, byId, root } = ctx;
   let seed4 = 274193;
@@ -39577,7 +39577,7 @@ function sammen(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/stadion.js
-import * as THREE47 from "/vendor/three/three.module.js";
+import * as THREE47 from "../../vendor/three/three.module.js";
 function textures(random) {
   const canvas3 = (w, h) => {
     const c3 = document.createElement("canvas");
@@ -43385,7 +43385,7 @@ function stadion(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/fridalen.js
-import * as THREE48 from "/vendor/three/three.module.js";
+import * as THREE48 from "../../vendor/three/three.module.js";
 function makeTextures2(rng) {
   const canvas3 = (w, h) => {
     const cv = document.createElement("canvas");
@@ -44153,7 +44153,7 @@ function fridalen(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/landas.js
-import * as THREE49 from "/vendor/three/three.module.js";
+import * as THREE49 from "../../vendor/three/three.module.js";
 function landas(ctx) {
   let seed4 = 108478;
   const random = () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -45204,7 +45204,7 @@ function solheimgrav(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/bybanen.js
-import * as THREE50 from "/vendor/three/three.module.js";
+import * as THREE50 from "../../vendor/three/three.module.js";
 var ORANGE = 15880994;
 var IVORY = 15330022;
 var BLACK = 1120290;
@@ -45677,7 +45677,7 @@ function bybanen(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/banen.js
-import * as THREE51 from "/vendor/three/three.module.js";
+import * as THREE51 from "../../vendor/three/three.module.js";
 var V11 = (x, y, z) => new THREE51.Vector3(x, y, z);
 var up3 = V11(0, 1, 0);
 var rgb = (c3) => new THREE51.Color(c3);
@@ -46342,7 +46342,7 @@ function banen(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/wergeland.js
-import * as THREE52 from "/vendor/three/three.module.js";
+import * as THREE52 from "../../vendor/three/three.module.js";
 var V12 = (x, y, z) => new THREE52.Vector3(x, y, z);
 var tau4 = Math.PI * 2;
 var color4 = (k) => new THREE52.Color(k);
@@ -46910,7 +46910,7 @@ function wergeland(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/mindemyren.js
-import * as THREE53 from "/vendor/three/three.module.js";
+import * as THREE53 from "../../vendor/three/three.module.js";
 function mindemyren(ctx) {
   const groups2 = [], color7 = new THREE53.Color(), floor = [];
   let seed4 = 190923;
@@ -47428,7 +47428,7 @@ function mindemyren(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/kristianborg.js
-import * as THREE54 from "/vendor/three/three.module.js";
+import * as THREE54 from "../../vendor/three/three.module.js";
 function makeTextures3(rng) {
   const canvas3 = (w, h) => {
     const cv = document.createElement("canvas");
@@ -48403,7 +48403,7 @@ function kristianborg(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/sletten.js
-import * as THREE55 from "/vendor/three/three.module.js";
+import * as THREE55 from "../../vendor/three/three.module.js";
 var between2 = (z, a, b) => z >= a && z <= b;
 var crossing = [3172, 3182, 3194, 3236, 3286, 3301, 3446, 3457, 3553, 3560, 3711, 3888, 3895, 3949];
 var longRun = {
@@ -48549,7 +48549,7 @@ function sletten(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/slettebakken.js
-import * as THREE56 from "/vendor/three/three.module.js";
+import * as THREE56 from "../../vendor/three/three.module.js";
 function slettebakken(ctx) {
   const pi8 = Math.PI;
   let seed4 = 378199;
@@ -49179,7 +49179,7 @@ function slettebakken(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/tveiten.js
-import * as THREE57 from "/vendor/three/three.module.js";
+import * as THREE57 from "../../vendor/three/three.module.js";
 var V13 = (x, y, z) => new THREE57.Vector3(x, y, z);
 var tau5 = Math.PI * 2;
 var color5 = (k) => new THREE57.Color(k);
@@ -49821,7 +49821,7 @@ function tveiten(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/bjerknes.js
-import * as THREE58 from "/vendor/three/three.module.js";
+import * as THREE58 from "../../vendor/three/three.module.js";
 function bjerknes(ctx) {
   let seed4 = 9354241;
   const random = () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -50225,7 +50225,7 @@ function bjerknes(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/storetveit.js
-import * as THREE59 from "/vendor/three/three.module.js";
+import * as THREE59 from "../../vendor/three/three.module.js";
 function storetveit(ctx) {
   let seed4 = 286118;
   const random = () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -50925,7 +50925,7 @@ function storetveit(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/fantoft.js
-import * as THREE60 from "/vendor/three/three.module.js";
+import * as THREE60 from "../../vendor/three/three.module.js";
 function fantoft(ctx) {
   const { ground, byId, root } = ctx;
   let seed4 = 814651;
@@ -51592,7 +51592,7 @@ function fantoft(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/stavkirke.js
-import * as THREE61 from "/vendor/three/three.module.js";
+import * as THREE61 from "../../vendor/three/three.module.js";
 function stavkirke(ctx) {
   const { root, ground } = ctx, pi8 = Math.PI, Q = pi8 / 2, sides4 = [-1, 1], white19 = 16777215;
   let seed4 = 1183;
@@ -52546,7 +52546,7 @@ function stavkirke(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/sentrumsveier.js
-import * as THREE62 from "/vendor/three/three.module.js";
+import * as THREE62 from "../../vendor/three/three.module.js";
 var island = 1;
 var university = 2;
 var kalfaret2 = 3;
@@ -53354,7 +53354,7 @@ async function varyHomes(tiles, claimed, apartments, { walls: walls2, blind, roo
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/displays.js
-import * as THREE64 from "/vendor/three/three.module.js";
+import * as THREE64 from "../../vendor/three/three.module.js";
 function shopWindows() {
   const canvas3 = document.createElement("canvas");
   canvas3.width = 2048;
@@ -53552,7 +53552,7 @@ function shopWindows() {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/spatial.js
-import * as THREE65 from "/vendor/three/three.module.js";
+import * as THREE65 from "../../vendor/three/three.module.js";
 function splitGeometry(geometry, size) {
   const xyz3 = geometry.attributes.position, index = geometry.index?.array;
   const count = index?.length ?? xyz3.count, cells = /* @__PURE__ */ new Map();
@@ -53605,7 +53605,7 @@ function splitDistrict(section3) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/materials.js
-import * as THREE66 from "/vendor/three/three.module.js";
+import * as THREE66 from "../../vendor/three/three.module.js";
 function streetWalls() {
   const c3 = document.createElement("canvas");
   c3.width = c3.height = 2048;
@@ -53834,10 +53834,10 @@ function roofCovering() {
 }
 
 // <stdin>
-import * as THREE134 from "/vendor/three/three.module.js";
+import * as THREE134 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/neighbourhood.js
-import * as THREE67 from "/vendor/three/three.module.js";
+import * as THREE67 from "../../vendor/three/three.module.js";
 function apartmentMaterial() {
   const canvas3 = document.createElement("canvas");
   canvas3.width = canvas3.height = 2048;
@@ -54074,7 +54074,7 @@ function neighbourhood({ root, claimed, buildings, wallLayers, ground }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/fronts.js
-import * as THREE68 from "/vendor/three/three.module.js";
+import * as THREE68 from "../../vendor/three/three.module.js";
 var hues = ["#28444b", "#69312b", "#183f38", "#4a5265", "#a36636", "#454746", "#4c6658", "#203852"];
 var houseTypes = /* @__PURE__ */ new Set(["house", "terrace", "detached", "semidetached_house", "residential", "apartments", "yes", "retail", "hotel", "commercial", "office"]);
 var density = 32;
@@ -54307,13 +54307,13 @@ function streetFronts({ buildings, nodes, claimed, ground, roofAt, road, root, c
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/district.js
-import * as THREE129 from "/vendor/three/three.module.js";
+import * as THREE129 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/district.js
-import * as THREE100 from "/vendor/three/three.module.js";
+import * as THREE100 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/bridges.js
-import * as THREE69 from "/vendor/three/three.module.js";
+import * as THREE69 from "../../vendor/three/three.module.js";
 function bridges(ctx) {
   const ways = new Map(ctx.ways.map((w) => [w.id, w.points]));
   const path2 = (id) => ways.get(id);
@@ -54720,7 +54720,7 @@ function bridges(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/rails.js
-import * as THREE70 from "/vendor/three/three.module.js";
+import * as THREE70 from "../../vendor/three/three.module.js";
 var V14 = (x, y, z) => new THREE70.Vector3(x, y, z);
 var up5 = V14(0, 1, 0);
 var rgb2 = (c3) => new THREE70.Color(c3);
@@ -55264,7 +55264,7 @@ function rails(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/stops.js
-import * as THREE71 from "/vendor/three/three.module.js";
+import * as THREE71 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
 import {
@@ -55279,7 +55279,7 @@ import {
   TriangleStripDrawMode,
   TrianglesDrawMode,
   Vector3 as Vector334
-} from "/vendor/three/three.module.js";
+} from "../../vendor/three/three.module.js";
 function mergeGeometries(geometries, useGroups = false) {
   const isIndexed = geometries[0].index !== null;
   const attributesUsed = new Set(Object.keys(geometries[0].attributes));
@@ -55943,10 +55943,10 @@ function stops2(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/terminal.js
-import * as THREE73 from "/vendor/three/three.module.js";
+import * as THREE73 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/traffic.js
-import * as THREE72 from "/vendor/three/three.module.js";
+import * as THREE72 from "../../vendor/three/three.module.js";
 var fleet = {
   h: [4.17, 1.79, 1.48],
   s: [4.72, 1.84, 1.44],
@@ -57006,7 +57006,7 @@ function terminal(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/museums.js
-import * as THREE74 from "/vendor/three/three.module.js";
+import * as THREE74 from "../../vendor/three/three.module.js";
 function museums(ctx) {
   let seed4 = 1709;
   const rnd = () => (seed4 = 1664525 * seed4 + 1013904223 >>> 0) / 4294967296;
@@ -57706,7 +57706,7 @@ function museums(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/station.js
-import * as THREE75 from "/vendor/three/three.module.js";
+import * as THREE75 from "../../vendor/three/three.module.js";
 var PI3 = Math.PI;
 var TAU4 = 2 * PI3;
 var C2 = -42.8 / Math.hypot(42.8, 38.8);
@@ -58543,7 +58543,7 @@ function station(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/media.js
-import * as THREE76 from "/vendor/three/three.module.js";
+import * as THREE76 from "../../vendor/three/three.module.js";
 function layer2(material) {
   const pos = [], rgb4 = [], uv = [], idx = [], tint = new THREE76.Color();
   function quad3(a, b, c3, d, colour, tex2 = [0, 0, 1, 1]) {
@@ -59310,13 +59310,13 @@ function media(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/festive.js
-import * as THREE77 from "/vendor/three/three.module.js";
+import * as THREE77 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
 import {
   BoxGeometry as BoxGeometry9,
   Vector3 as Vector335
-} from "/vendor/three/three.module.js";
+} from "../../vendor/three/three.module.js";
 var _tempNormal = new Vector335();
 function getUv(faceDirVector, normal, uvAxis, projectionAxis, radius, sideLength) {
   const totArcLength = 2 * Math.PI * radius / 4;
@@ -60133,7 +60133,7 @@ function festive(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/bypark.js
-import * as THREE78 from "/vendor/three/three.module.js";
+import * as THREE78 from "../../vendor/three/three.module.js";
 var C3 = Math.cos(35 * Math.PI / 180);
 var S3 = Math.sin(35 * Math.PI / 180);
 var X = -721.45;
@@ -60787,7 +60787,7 @@ function bypark(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/grieg.js
-import * as THREE79 from "/vendor/three/three.module.js";
+import * as THREE79 from "../../vendor/three/three.module.js";
 var norm = Math.hypot(1, 0.6);
 var site2 = (u, v2) => [-671.1 + (u + 0.6 * v2) / norm, -606.7 + (0.6 * u - v2) / norm];
 var paper2 = 15591642;
@@ -61401,7 +61401,7 @@ function grieg(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/florida.js
-import * as THREE80 from "/vendor/three/three.module.js";
+import * as THREE80 from "../../vendor/three/three.module.js";
 function florida(ctx) {
   const { ground, byId, root } = ctx;
   let seed4 = 21809;
@@ -61974,7 +61974,7 @@ function florida(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/county.js
-import * as THREE81 from "/vendor/three/three.module.js";
+import * as THREE81 from "../../vendor/three/three.module.js";
 function county(ctx) {
   let seed4 = 520090;
   const random = () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -62538,7 +62538,7 @@ function county(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/hall.js
-import * as THREE82 from "/vendor/three/three.module.js";
+import * as THREE82 from "../../vendor/three/three.module.js";
 function makeTextures4(rng) {
   const canvas3 = (w, h) => {
     const cv = document.createElement("canvas");
@@ -63117,7 +63117,7 @@ function hall(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/library.js
-import * as THREE83 from "/vendor/three/three.module.js";
+import * as THREE83 from "../../vendor/three/three.module.js";
 function library(ctx) {
   const PI6 = Math.PI, both3 = [-1, 1], { root, ground } = ctx;
   let seed4 = 1917;
@@ -63789,7 +63789,7 @@ function library(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/norge.js
-import * as THREE84 from "/vendor/three/three.module.js";
+import * as THREE84 from "../../vendor/three/three.module.js";
 function glazing5(rng) {
   const canvas3 = document.createElement("canvas");
   canvas3.width = canvas3.height = 2048;
@@ -64402,7 +64402,7 @@ function norge(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/shopping.js
-import * as THREE85 from "/vendor/three/three.module.js";
+import * as THREE85 from "../../vendor/three/three.module.js";
 function materials() {
   const cn = document.createElement("canvas");
   cn.width = 2048;
@@ -64929,7 +64929,7 @@ function shopping(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/ado.js
-import * as THREE86 from "/vendor/three/three.module.js";
+import * as THREE86 from "../../vendor/three/three.module.js";
 function ado(ctx) {
   let seed4 = 829942;
   const random = () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -65378,7 +65378,7 @@ function ado(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/historic.js
-import * as THREE87 from "/vendor/three/three.module.js";
+import * as THREE87 from "../../vendor/three/three.module.js";
 var PI4 = Math.PI;
 var TAU6 = 2 * PI4;
 function makeCanvas2(size) {
@@ -66135,7 +66135,7 @@ function historic(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/science.js
-import * as THREE88 from "/vendor/three/three.module.js";
+import * as THREE88 from "../../vendor/three/three.module.js";
 function layer3(material) {
   const pos = [], rgb4 = [], uv = [], idx = [], tint = new THREE88.Color();
   function quad3(a, b, c3, d, colour, tex2 = [0, 0, 1, 1]) {
@@ -66908,7 +66908,7 @@ function science(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/shipyard.js
-import * as THREE89 from "/vendor/three/three.module.js";
+import * as THREE89 from "../../vendor/three/three.module.js";
 function makeTextures5(rng) {
   const canvas3 = (w, h) => {
     const cv = document.createElement("canvas");
@@ -67723,7 +67723,7 @@ function shipyard(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/realfag.js
-import * as THREE90 from "/vendor/three/three.module.js";
+import * as THREE90 from "../../vendor/three/three.module.js";
 function realfag(ctx) {
   const { ground, root } = ctx;
   let seed4 = 5021228;
@@ -68149,7 +68149,7 @@ function realfag(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/solheim.js
-import * as THREE91 from "/vendor/three/three.module.js";
+import * as THREE91 from "../../vendor/three/three.module.js";
 function glazing6(rng) {
   const canvas3 = document.createElement("canvas");
   canvas3.width = canvas3.height = 2048;
@@ -68677,7 +68677,7 @@ function solheim(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/roadworks.js
-import * as THREE92 from "/vendor/three/three.module.js";
+import * as THREE92 from "../../vendor/three/three.module.js";
 var maps = /* @__PURE__ */ new Map();
 function streetSurfaces(ctx, plan) {
   const batches = [];
@@ -69401,7 +69401,7 @@ function surfaces2(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/crossings.js
-import * as THREE93 from "/vendor/three/three.module.js";
+import * as THREE93 from "../../vendor/three/three.module.js";
 function signAtlas() {
   const cn = document.createElement("canvas");
   cn.width = 1024;
@@ -69985,7 +69985,7 @@ function motors(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/bergenhus.js
-import * as THREE94 from "/vendor/three/three.module.js";
+import * as THREE94 from "../../vendor/three/three.module.js";
 function bergenhus(ctx) {
   const PI6 = Math.PI, both3 = [-1, 1], { root, ground } = ctx;
   let seed4 = 1917;
@@ -70635,7 +70635,7 @@ function bergenhus(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/grieggaten.js
-import * as THREE95 from "/vendor/three/three.module.js";
+import * as THREE95 from "../../vendor/three/three.module.js";
 var black8 = 2501680;
 var stone12 = 10852488;
 var ivory6 = 15657439;
@@ -71314,7 +71314,7 @@ function grieggaten(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/avenues.js
-import * as THREE96 from "/vendor/three/three.module.js";
+import * as THREE96 from "../../vendor/three/three.module.js";
 var tau7 = Math.PI * 2;
 var xyz = (x, y, z) => new THREE96.Vector3(x, y, z);
 var radial7 = (a, r, h) => xyz(Math.cos(a) * r, h, Math.sin(a) * r);
@@ -71759,7 +71759,7 @@ function avenues(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/lakeside.js
-import * as THREE97 from "/vendor/three/three.module.js";
+import * as THREE97 from "../../vendor/three/three.module.js";
 function lakeside(ctx) {
   let seed4 = 121296;
   const rand = () => (seed4 = Math.imul(1664525, seed4) + 1013904223 >>> 0) / 4294967296;
@@ -72151,7 +72151,7 @@ function lakeside(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/jakob.js
-import * as THREE98 from "/vendor/three/three.module.js";
+import * as THREE98 from "../../vendor/three/three.module.js";
 function jakob(ctx) {
   let seed4 = 658332;
   const random = () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -72501,7 +72501,7 @@ function jakob(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/centrum/honeybee.js
-import * as THREE99 from "/vendor/three/three.module.js";
+import * as THREE99 from "../../vendor/three/three.module.js";
 function honeybee(ctx) {
   ctx.claim(900920412);
   const X2 = -248.7, Z2 = 185.75, H = ctx.ground(X2, Z2) + 0.015;
@@ -72819,10 +72819,10 @@ function centralDistrict({ data, ctx, bridgeVertices, add }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/district.js
-import * as THREE113 from "/vendor/three/three.module.js";
+import * as THREE113 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/paving.js
-import * as THREE101 from "/vendor/three/three.module.js";
+import * as THREE101 from "../../vendor/three/three.module.js";
 var c = 0.805 / Math.hypot(0.805, 0.593);
 var s = 0.593 / Math.hypot(0.805, 0.593);
 function slateTexture() {
@@ -73257,7 +73257,7 @@ function paving3(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/monument.js
-import * as THREE102 from "/vendor/three/three.module.js";
+import * as THREE102 from "../../vendor/three/three.module.js";
 var tau8 = 2 * Math.PI;
 var v3 = (a) => new THREE102.Vector3(...a);
 function foundry() {
@@ -74334,7 +74334,7 @@ function pool(group) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/lamps.js
-import * as THREE103 from "/vendor/three/three.module.js";
+import * as THREE103 from "../../vendor/three/three.module.js";
 function lamps({ root }) {
   const finish = (name, color7, metalness, roughness, options) => new THREE103.MeshStandardMaterial({ name, color: color7, metalness, roughness, vertexColors: true, ...options });
   const zinc7 = finish("Spun aluminium", 11383730, 0.69, 0.3);
@@ -74521,7 +74521,7 @@ function lamps({ root }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/furniture.js
-import * as THREE104 from "/vendor/three/three.module.js";
+import * as THREE104 from "../../vendor/three/three.module.js";
 var TAU7 = 2 * Math.PI;
 var vec2 = (x, y, z) => new THREE104.Vector3(x, y, z);
 var white17 = 15329241;
@@ -74988,7 +74988,7 @@ function furniture(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/canopies.js
-import * as THREE105 from "/vendor/three/three.module.js";
+import * as THREE105 from "../../vendor/three/three.module.js";
 var runs = [
   {
     wall: [[-22.99, -29.48], [-23.67, -10.86], [-24.32, 9.41]],
@@ -75331,7 +75331,7 @@ function canopies({ root, ground, block }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/facades.js
-import * as THREE106 from "/vendor/three/three.module.js";
+import * as THREE106 from "../../vendor/three/three.module.js";
 function stream(seed4) {
   return () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
 }
@@ -75712,7 +75712,7 @@ function facades({ root }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/storefronts.js
-import * as THREE107 from "/vendor/three/three.module.js";
+import * as THREE107 from "../../vendor/three/three.module.js";
 var shops = {
   // sign, type of display, fascia, lettering, typography, window casing
   coffee: ["ESPRESSO HOUSE", "coffee", "#25372e", "#fff8dc", "700 serif", "#333c36"],
@@ -76368,7 +76368,7 @@ function storefronts(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/north.js
-import * as THREE108 from "/vendor/three/three.module.js";
+import * as THREE108 from "../../vendor/three/three.module.js";
 function northAtlas(random) {
   const canvas3 = document.createElement("canvas");
   canvas3.width = canvas3.height = 2048;
@@ -77047,7 +77047,7 @@ function north2(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/south.js
-import * as THREE109 from "/vendor/three/three.module.js";
+import * as THREE109 from "../../vendor/three/three.module.js";
 function atlas7(random) {
   const cv = document.createElement("canvas");
   cv.width = cv.height = 2048;
@@ -77676,7 +77676,7 @@ function south4({ root, ground }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/pavilion.js
-import * as THREE110 from "/vendor/three/three.module.js";
+import * as THREE110 from "../../vendor/three/three.module.js";
 function surface7(w, h, paint14) {
   const c3 = document.createElement("canvas");
   c3.width = w;
@@ -78073,7 +78073,7 @@ function pavilion({ root, ground, block }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/chestnut.js
-import * as THREE111 from "/vendor/three/three.module.js";
+import * as THREE111 from "../../vendor/three/three.module.js";
 var tau9 = 2 * Math.PI;
 var vec3 = (x, y, z) => new THREE111.Vector3(x, y, z);
 var polar = (a, r, y) => vec3(Math.cos(a) * r, y, Math.sin(a) * r);
@@ -78414,7 +78414,7 @@ function chestnut({ root, ground, block }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/square/puddles.js
-import * as THREE112 from "/vendor/three/three.module.js";
+import * as THREE112 from "../../vendor/three/three.module.js";
 function contactField(solids) {
   const scale = 16, width = 64 * scale, height = 208 * scale;
   const data = new Uint8Array(width * height);
@@ -78761,7 +78761,7 @@ function room(c3, k, lit) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/portalen.js
-import * as THREE114 from "/vendor/three/three.module.js";
+import * as THREE114 from "../../vendor/three/three.module.js";
 function buenJamb(points, side) {
   const length4 = Math.hypot(6.79, 18.09);
   const dist = ([x, , z]) => side * (6.79 * (z - 1220.26) - 18.09 * (x + 161.74)) / length4 - 2.5;
@@ -79362,7 +79362,7 @@ function portalen(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/forum.js
-import * as THREE115 from "/vendor/three/three.module.js";
+import * as THREE115 from "../../vendor/three/three.module.js";
 var FORUM = 110145090;
 var SQ = Math.SQRT1_2;
 var portal = (x, z) => [-216.55 - (x + z) * SQ, 765.65 + (x - z) * SQ];
@@ -80375,7 +80375,7 @@ function forum(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/solheim.js
-import * as THREE116 from "/vendor/three/three.module.js";
+import * as THREE116 from "../../vendor/three/three.module.js";
 function makeTextures6(rng) {
   const canvas3 = (w, h) => {
     const cv = document.createElement("canvas");
@@ -81333,7 +81333,7 @@ function solheim2(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/stops.js
-import * as THREE117 from "/vendor/three/three.module.js";
+import * as THREE117 from "../../vendor/three/three.module.js";
 var stopsData2 = [
   // OSM platform, x, z, yaw, platform level, grade, back edge, identifier, terminus
   [86115007, -169.697, 982.876, -1.3585, 13.509, 0.02084, 4.2, "1", "Bergen lufthavn"],
@@ -81767,7 +81767,7 @@ function stops3(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/tracks.js
-import * as THREE118 from "/vendor/three/three.module.js";
+import * as THREE118 from "../../vendor/three/three.module.js";
 var V16 = (x, y, z) => new THREE118.Vector3(x, y, z);
 var up6 = V16(0, 1, 0);
 var rgb3 = (c3) => new THREE118.Color(c3);
@@ -82358,7 +82358,7 @@ function tracks(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/signals.js
-import * as THREE119 from "/vendor/three/three.module.js";
+import * as THREE119 from "../../vendor/three/three.module.js";
 function signAtlas2() {
   const cn = document.createElement("canvas");
   cn.width = 2048;
@@ -82999,7 +82999,7 @@ function signals(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/bjornsons.js
-import * as THREE120 from "/vendor/three/three.module.js";
+import * as THREE120 from "../../vendor/three/three.module.js";
 var signs = {
   spar: ["SPAR", "#d8232a", "#ffffff"],
   bunn: ["BUNNPRIS", "#19438d", "#ffe533"],
@@ -83765,7 +83765,7 @@ function bjornsons(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/health.js
-import * as THREE121 from "/vendor/three/three.module.js";
+import * as THREE121 from "../../vendor/three/three.module.js";
 function health(ctx) {
   let seed4 = 42105;
   const random = () => (seed4 = Math.imul(seed4, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -84427,7 +84427,7 @@ function health(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/trees.js
-import * as THREE122 from "/vendor/three/three.module.js";
+import * as THREE122 from "../../vendor/three/three.module.js";
 var tau10 = Math.PI * 2;
 var xyz2 = (x, y, z) => new THREE122.Vector3(x, y, z);
 var radial8 = (a, r, h) => xyz2(Math.cos(a) * r, h, Math.sin(a) * r);
@@ -84821,10 +84821,10 @@ function trees(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/native/grove.js
-import * as THREE124 from "/vendor/three/three.module.js";
+import * as THREE124 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/native/arbor.js
-import * as THREE123 from "/vendor/three/three.module.js";
+import * as THREE123 from "../../vendor/three/three.module.js";
 var TILE = 256;
 var COLUMNS = 4;
 var ROWS = 10;
@@ -86908,7 +86908,7 @@ function createGrove(root, stands2, bark3) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/plazas.js
-import * as THREE125 from "/vendor/three/three.module.js";
+import * as THREE125 from "../../vendor/three/three.module.js";
 var TAU8 = 2 * Math.PI;
 var vec4 = (x, y, z) => new THREE125.Vector3(x, y, z);
 var white18 = 15329241;
@@ -87611,7 +87611,7 @@ function plazas(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/kronstad.js
-import * as THREE126 from "/vendor/three/three.module.js";
+import * as THREE126 from "../../vendor/three/three.module.js";
 function kronstad(ctx) {
   const curtainWall=curtain(ctx.root);
   const xRing = ctx.byId.get(507893944).rings[0];
@@ -88192,7 +88192,7 @@ function kronstad(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/campus.js
-import * as THREE127 from "/vendor/three/three.module.js";
+import * as THREE127 from "../../vendor/three/three.module.js";
 function campus(ctx) {
   const { ground, byId, root } = ctx;
   let seed4 = 99421;
@@ -88711,7 +88711,7 @@ function campus(ctx) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/danmarksplass/lodges.js
-import * as THREE128 from "/vendor/three/three.module.js";
+import * as THREE128 from "../../vendor/three/three.module.js";
 function glazing8(rng) {
   const canvas3 = document.createElement("canvas");
   canvas3.width = canvas3.height = 2048;
@@ -89630,7 +89630,7 @@ async function createDistrict({ scene, progress, ground, roofAt, treeData, carDa
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/bergen/woodland.js
-import * as THREE130 from "/vendor/three/three.module.js";
+import * as THREE130 from "../../vendor/three/three.module.js";
 function woodland4(pine5) {
   const c3 = document.createElement("canvas");
   c3.width = 512;
@@ -89798,10 +89798,10 @@ function woodland4(pine5) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/trees.js
-import * as THREE132 from "/vendor/three/three.module.js";
+import * as THREE132 from "../../vendor/three/three.module.js";
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/canopies.js
-import * as THREE131 from "/vendor/three/three.module.js";
+import * as THREE131 from "../../vendor/three/three.module.js";
 function makeCanopy(spruce) {
   const p = [], n = [], uv = [], c3 = [], i = [];
   const V17 = (x, y, z) => new THREE131.Vector3(x, y, z);
@@ -90241,7 +90241,7 @@ function createTrees({ scene, data }) {
 }
 
 // ../../../../../../Dropbox/Projects/bergen/bergen-modern/public/streets.js
-import * as THREE133 from "/vendor/three/three.module.js";
+import * as THREE133 from "../../vendor/three/three.module.js";
 var CAR_COLOURS = ["#e9e9e6", "#1d1f22", "#a9adb2", "#5b6068", "#1f3554", "#8e1f1f", "#2f4a3a", "#c9bfa8"];
 var CAR = { length: 4.4, width: 1.8, height: 1.45 };
 var CELL = 10;

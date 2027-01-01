@@ -1,15 +1,9 @@
 import {build} from 'esbuild'
 import fs from 'node:fs'
-import {resolve} from 'node:path'
 import {tracks,radioTracks} from '../src/playlist.js'
 
 const options={write:false,format:'iife',bundle:true,minify:true}
-const {outputFiles:[{text}]}=await build({...options,entryPoints:['src/app.js'],
- // The imported city uses the host's root-relative Three.js URL.
- plugins:[{name:'host-three',setup(b){
-  b.onResolve({filter:/^\/vendor\/three\/three\.module\.js$/},()=>({path:resolve('vendor/three/three.module.js')}))
- }}]
-})
+const {outputFiles:[{text}]}=await build({...options,entryPoints:['src/app.js']})
 const city='public/bergen-preview'
 const atlas=await build({...options,entryPoints:[city+'/trees/atlas.js']})
 let html=fs.readFileSync('index.html','utf8')
