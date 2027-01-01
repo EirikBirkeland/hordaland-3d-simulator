@@ -1,6 +1,8 @@
-# Hordaland · Norwegian waters
+# Hordaland · 3D exploration simulator
 
-An interactive coastal and underwater viewer and a reusable 3D library for the Norwegian coast and offshore waters. Open **dist/Hordaland.html** directly in a current WebGL 2 browser with DecompressionStream support. All models, chart data, images, music and code needed by the viewer are inside the file. Only the links to references need the internet.
+Explore the roads, islands and fjords of western Norway in your browser. Ride a motorcycle onto the ferry at Duesund and follow the coastal roads south to Bergen. Fly a jet over Øygarden, or dive into the fjords and use the field guide to identify the marine life you encounter.
+
+To explore the detailed Bergen preview, run `npm start` from the project folder and [start at Danmarksplass](http://127.0.0.1:4873/?bergen=1&coast=danmarksplass) in a browser with WebGL 2 and `DecompressionStream` support. The preview loads city assets from the local server and is separate from the standalone HTML build.
 
 ## Project layout
 
