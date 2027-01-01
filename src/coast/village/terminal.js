@@ -4,7 +4,7 @@ import {busShelter} from './bus-shelter.js'
 // The mapped quay building has two staggered footprints. Both ridges
 // run parallel to the slip, with the green door facing the vehicle lanes.
 const landing=2.34
-const blue=0x4c7088, trim=0xe6e4da, iron=0x354044, rail=0x345570
+const blue=0x507994, trim=0xe6e4da, iron=0x354044, rail=0x345570
 
 function block(v,frame,u,f,w,d,top){
   const {x,z,yaw}=frame.local(u,0,f)
@@ -64,6 +64,28 @@ function hut(v,id,yaw,a,b,floor,eave){
   for(const side of [-1,1]){
     const end=g.local(side*a,0,0,side*Math.PI/2)
     end.tri([-b,eave,0],[b,eave,0],[0,ridge,0],end.finish(wood,[0,3.2,0],[2,0,0])(blue))
+    // Return the painted lap siding around the gable, shortening
+    // the last boards with the roof pitch. Leave the door reveal clear.
+    const wall=g.local(0,0,side*b,side===1?0:Math.PI)
+    const lines=wall.near(78),rake=end.near(78)
+    const count=Math.round((eave-floor)/.146)
+    for(let j=1;j<(ridge-floor)/((eave-floor)/count);j++){
+      const h=floor+j*(eave-floor)/count
+      const w=b-.04-Math.max(0,h-eave)/pitch
+      if(w>.03)rake.box(0,h,.007,2*w,.016,.017,0x35586f)
+      if(h>=eave)continue
+      if(id===50&&side>0){
+        lines.box((-a-.99)/2,h,.007,a-1.1,.016,.017,0x35586f)
+        lines.box((a+.05)/2,h,.007,a-.16,.016,.017,0x35586f)
+      }else lines.box(0,h,.007,2*a-.21,.016,.017,0x35586f)
+    }
+    wall.box(0,floor+.052,.016,2*a-.18,.104,.04,0x3b6178)
+    end.box(0,floor+.052,.016,2*b-.18,.104,.04,0x3b6178)
+    const pipe=side*(a-.19),top=eave-.245
+    lines.rod([pipe,top,.30],[pipe,top-.21,.08],.043,iron,8)
+    lines.rod([pipe,top-.21,.08],[pipe,floor+.04,.08],.043,iron,8)
+    lines.rod([pipe,floor+.04,.08],[pipe,floor-.04,.17],.043,iron,8)
+    for(const h of [floor+.25,top-.35])lines.box(pipe,h,.055,.105,.039,.14,0x647786)
     const y=ridge-run*pitch/2+.033,z=side*run/2
     const roof=g.finish(tiles,[3.5,0,0],[0,-1.5*pitch,side*1.5])(0x46494d)
     g.box(0,y,z,2*a+.59,.118,span+.04,roof,0,side*angle)
@@ -85,13 +107,15 @@ function entrance(v,g){
   n.rod([-.375,1.54,.164],[-.239,1.54,.164],.017,0xbdbeb5)
   n.box(-.68,2.48,.085,.083,.214,.13,iron)
   n.box(-.68,2.51,.146,.071,.115,.046,0xece0b4)
-  for(const [x,y] of [[-3.2,1.8],[-2.82,1.84]]){
-    n.box(x,y,.012,.184,.277,.018,0xd6d8d1,0,0,x<-3?.33:0)
-  }
+  for(const x of [-.48,.48])n.box(x,1.62,.097,.064,2.14,.068,0xf6f4e9)
+  for(let k=-4;k<=4;k++)n.box(k*.094,1.63,.098,.012,2.018,.009,0x192d26)
+  n.box(0,2.766,.092,1.23,.057,.24,0x515756)
+  n.box(0,.614,.094,1.082,.062,.22,0xabb0ad)
   // Three treads descend to the left from the raised doorway.
   for(let i=0;i<4;i++){
     const x=i?-.46-.286*i:0,w=i?.28:1.21,y=.58-.145*i
     g.box(x,y-.04,.51,w,.08,1.01,0x69665c)
+    for(let j=0;j<5;j++)n.box(x,y+.002,.114+j*.198,w,.012,.185,0x938471)
     const step=g.local(x,y,.51)
     v.ctx.decks.push({x:step.x,z:step.z,w,d:1.01,yaw:g.yaw,y:step.y})
     for(const z of [.094,.95])g.box(x,(y-.08)/2,z,.082,y-.08,.081,rail)

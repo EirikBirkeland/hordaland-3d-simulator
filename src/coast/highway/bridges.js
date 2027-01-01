@@ -162,6 +162,8 @@ function span(g,road,start,end,height){
  if(brand)brandanger(g,rows,piers,road.w/2)
  if(leversundArch)leversund(g,rows,piers,road.w)
  // The local crossing into Matre carries a footway along its left edge.
+ const matre=hypot(mid.x-15306,mid.z+7236)<18
+ const railPost=matre?0x3289ad:post
  const walk=(road.refs?.[start]??road.ref)==='5444'&&long?1.48:0
  const count=max(1,round((length-.42)/1.9))
  const near=g.near(170)
@@ -202,17 +204,17 @@ function span(g,road,start,end,height){
    if(austfjord?.parapet)continue
    if(!sidewalk)for(let i=1;i<beam.length;i++){
     const [x,h]=beam[i-1],[u,k]=beam[i]
-    strip(rail-.12+x,h,rail-.12+u,k,[0x69767a,0x9ba6a9,0xc1cbcd][(i-1)%3])
+    strip(rail-.12+x,h,rail-.12+u,k,(matre?[0x2e849d,0x409cb7,0x56afcf]:[0x69767a,0x9ba6a9,0xc1cbcd])[(i-1)%3])
    }
-   g.rod(point(a,rail,1.11),point(b,rail,1.11),.057,0xa4afb3,8)
-   if(!austfjord?.lowerPanel)g.rod(point(a,rail,.326),point(b,rail,.326),.034,post)
+   g.rod(point(a,rail,1.11),point(b,rail,1.11),.057,matre?0x49afcb:0xa4afb3,8)
+   if(!austfjord?.lowerPanel)g.rod(point(a,rail,.326),point(b,rail,.326),.034,railPost)
    for(let i=max(0,Math.floor((a.s-.21)*count/(length-.42)));i<=count;i++){
     const s=.21+(length-.42)*i/count
     if(s>=b.s)break
     if(s<a.s)continue
     const t=(s-a.s)/ds,p=point(a,rail,0),q=point(b,rail,0)
     const fit=g.local(p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1]),p[2]+t*(q[2]-p[2]),yaw)
-    fit.box(0,.63,0,.104,.96,.094,post)
+    fit.box(0,.63,0,.104,.96,.094,railPost)
     const detail=fit.near(115)
     detail.box(0,.17,0,.206,.04,.224,steel)
     if(!sidewalk){
@@ -226,7 +228,7 @@ function span(g,road,start,end,height){
    if(sidewalk){
     for(let s=Math.ceil(a.s/.14)*.14;s<b.s;s+=.14){
      const t=(s-a.s)/ds,p=point(a,rail,0),q=point(b,rail,0)
-     near.box(p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])+.72,p[2]+t*(q[2]-p[2]),.025,.78,.025,post,yaw)
+     near.box(p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])+.72,p[2]+t*(q[2]-p[2]),.025,.78,.025,railPost,yaw)
     }
    }
   }

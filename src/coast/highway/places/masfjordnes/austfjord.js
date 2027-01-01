@@ -14,10 +14,28 @@ const roofs=[0x454849,0x9a4c36,0x444748,0x52514c,0x733f36,0x383e41]
 // A few adjoining garages are trimmed to clear the eaves.
 // Sills, storeys without a mapped count, finishes and yards are estimates.
 const lots=[
- [920038326,-170.1,1184.8,11.4,8.9,1.471,'home',0,12.3],
+ // Outlying parcels between the road and the shore, plus the upper
+ // terrace behind Sandnesstykket. Benches from Kartverket NHM DTM.
+ [920039258,-264.4,1238.8,12.4,9.9,.66,'home',1,7.1],
+ [920038244,-272.2,1266.4,11.9,8.9,-.818,'cabin',0,11.1],
+ [920039969,-275.8,1376.9,17.6,11,1.377,'home',0,11.7],
+ [920039144,-319,1408.7,10.3,7.6,-.206,'garage',1,5.6],
+ [920039076,-315.7,1423.2,14.3,11.9,-1.436,'home',2,6.8],
+ [920039004,-325.6,1460.9,13,8.9,-1.441,'home',2,6.5],
+ [920036520,-315.6,1475.4,9.1,7.9,-1.439,'garage',2,6.6],
+ [920039191,-328.8,1494.7,21,12.4,-1.47,'home',2,7.7],
+ [920039962,-303.6,1511.8,17.1,9.4,-1.325,'home',2,14.5],
+ [920039896,-291.8,1526.1,9.1,7.8,.971,'garage',1,14.5],
+ [920039939,-164.5,1493.8,14.4,11.5,1.491,'home',0,42.2],
+ [920038285,-167.1,1520.6,15.5,8.2,1.47,'home',0,44],
+ // Ways 920039936, 920039937, 920039932, 920039933 and 920039934.
+ [920039932,-167.9,1564.8,32.7,10.95,-1.732,'terrace',2,48.5],
+ [920038326,-170.1,1184.8,11.53,8.98,1.471,'home',1,12.3],
  [920038322,-209.7,1189.8,9.3,9,-0.097,'cabin',1,6.9],
- [920038232,-225.4,1224.3,12.3,10.7,1.555,'home',0,11.2],
- [920038234,-218.6,1256.6,16.5,15.2,0.165,'home',1,16.4],
+ [920038232,-225.5,1224.4,12.48,10.91,1.555,'home',0,11.2],
+ // L-shaped plan. The cross wing occupies only the eastern half.
+ [920038234,-217.96,1260.55,18.79,9.38,.165,'home',1,16.4],
+ [920038234,-214.8,1251.19,8.03,9.4,1.736,'wing',1,16.4],
  [920039530,-232.5,1315,14.1,7.8,1.024,'cabin',0,19.4],
  [920038240,-214.6,1318.6,6.9,5.1,1.875,'garage',0,20.9],
  [920038279,-147.8,1338.2,5.2,4.7,-3.012,'garage',1,33.6],
@@ -25,26 +43,26 @@ const lots=[
  [920038280,-158.8,1343.6,10.7,8.4,-3.077,'cabin',1,32],
  [920039538,-238.2,1350.9,10.6,7.6,1.478,'cabin',0,20],
  [920038277,-179,1372.4,7.7,7.6,-3.052,'cabin',1,28.7],
- [920038278,-222.4,1394.1,6.5,4,2.601,'garage',-1,25.6],
- [920039537,-230.4,1399.1,11.2,7.9,2.556,'cabin',-1,26.3],
+ [920038278,-222.4,1394.1,6.5,4,2.601,'garage',1,25.6],
+ [920039537,-230.4,1399.1,11.34,8,2.556,'cabin',0,26.3],
  [920038290,-166.9,1431.5,14.7,10.1,-3.112,'home',1,37],
  [920038291,-180.1,1442.5,6.2,5.6,-1.427,'garage',0,34.2],
  [920036783,-201.3,1440.3,18.2,8.5,-1.754,'home',0,28.2],
  [920039472,-195.2,1469,8.3,6.7,-3.244,'garage',1,34.9],
  [920039757,-247.1,1465,7.8,5,2.937,'shed',-1,19],
  [920039900,-262.8,1466.9,9.2,6.2,-0.105,'garage',1,18.1],
- [920036756,-199.9,1490.3,15.2,8.7,-1.669,'home',0,33.1],
+ [920036756,-199.9,1490.3,15.34,8.84,-1.669,'home',0,33.1],
  [920039994,-266.8,1480.8,15.2,12.2,1.571,'home',0,17.8],
  [920039902,-269,1499.9,10,8,0.701,'garage',0,17.8],
  [920039935,-251.9,1512.8,15.9,9.7,1.285,'office',0,19.6],
  [920038283,-202.7,1522.7,14.7,7.6,-1.674,'home',0,33.9],
  [920038281,-198.5,1533.7,4.4,5.2,-1.667,'garage',0,35.6],
  [920039311,-259.4,1530.4,17.8,10.6,1.277,'office',0,18.8],
- [920039355,-215,1545.1,12.6,9.5,-3.226,'home',1,31.7],
- [920039358,-216,1558.1,12.5,9.5,-3.223,'home',1,32.5],
- [920039386,-217,1571.1,12.6,9.4,-3.218,'home',1,33.4],
- [920039391,-218.1,1583.8,12.6,9.4,-3.218,'home',1,35],
- [920039594,-219,1596.7,12.5,9.4,-3.224,'home',1,36.3],
+ [920039355,-215,1545.1,13,9.8,-3.226,'home',1,31.7],
+ [920039358,-216,1558.1,13,9.8,-3.223,'home',1,32.5],
+ [920039386,-217,1571.1,13,9.8,-3.218,'home',1,33.4],
+ [920039391,-218.1,1583.8,13,9.8,-3.218,'home',1,35],
+ [920039594,-219,1596.7,13,9.8,-3.224,'home',1,36.3],
  [920038284,-207,1599.4,8.4,5.5,-1.665,'garage',0,39.5],
  [920038286,-267.9,1597.9,10.9,8.8,2.913,'home',-1,18.4],
  [920038287,-225.3,1648.8,16.8,7.9,-1.624,'home',0,38.3],
@@ -232,32 +250,183 @@ export function gradeFarm(x,z,h){
  return h
 }
 
+// Five west-facing gables at Sandnesstykket. Each outline steps in on
+// the uphill side. The south corner under the gable opens to the deck.
+// Colours and glazing follow Vegbilder FV570 S3D1, May 2025, 7835–7905.
+const hillside={
+ 920039355:0x60715d,920039358:0x63745e,
+ 920039386:0xe5ba69,920039391:0xeac775,920039594:0x983036
+}
+function light(face,x,y,w,h,trim=cream){
+ panel(face,x,y-h/2-.065,w+.13,h+.13,.035,trim)
+ panel(face,x,y-h/2,w,h,.056,glass(0x405461),[.56,.59,1.22,1.13])
+ face.near(200).box(x,y-h/2-.06,.092,w+.17,.056,.155,trim)
+}
+function hillsideHome(b,id,color,height){
+ const trim=id===920039594?color:0xe4c891
+ const front=b.local(6.5,0,0,PI/2)
+ const h=5.12,deck=2.54,rise=1.65
+ const main=b.local(1,0,0)
+ gable(main,11,9.8,h,rise,color,0x393e41)
+ // The low rear projection occupies just the northern 5.5 metres.
+ const rear=b.local(-4.5,0,2.15,-PI/2)
+ rear.box(0,1.85,1,5.5,5.04,2,rear.finish(wood,[0,3.3,0],[3,0,0])(color))
+ rear.box(0,4.39,1,5.76,.18,2.4,iron,0,.035)
+ panel(rear,-2.15,0,9.8,h,0,rear.finish(wood,[0,3.3,0],[3,0,0])(color))
+ light(rear.near(350),-4.85,3.9,1.45,1.16)
+ for(const s of both){
+  const side=main.local(s<0?-.7:0,0,s*4.9,s<0?PI:0)
+  const w=s<0?9.6:11
+  panel(side,0,0,w,deck,0,stone(0xe0dfcc))
+  panel(side,0,deck,w,h-deck,0,side.finish(wood,[0,3.4,0],[3,0,0])(color))
+  for(const u of [-3.3,2.75])light(side.near(350),u,4.37,1.22,.54,trim)
+ }
+ const boards=front.finish(wood,[0,3.2,0],[3,0,0])(color)
+ front.tri([-4.9,h,.014],[4.9,h,.014],[0,h+rise,.014],boards)
+ panel(front,-1.9,0,6,deck,0,front.finish(wood,[3,0,0],[0,3,0])(color))
+ panel(front,-1.9,deck,6,h-deck,0,boards)
+ for(const [u,w] of [[-4.04,.94],[-2.43,1.98]])light(front,u,4.16,w,1.56,trim)
+ light(front,-.31,4.69,1.79,.49,trim)
+ const green=id===920039355||id===920039358
+ if(green)light(front,-3.04,1.57,1.09,1.14)
+ else for(const u of [-3.88,-2.34])light(front,u,1.48,1.37,1.31)
+ light(front,-.31,2.02,1.79,.5)
+ for(const u of [-4.76,-1.37,1.02])panel(front.near(350),u,deck,.12,h-deck,.027,trim)
+ const alcove=front.local(3,0,-1.4),mid=front.near(350)
+ panel(alcove,0,0,3.8,h,0,boards,[.73,.68,.5,.43])
+ panel(front.local(1.1,0,-.7,PI/2),0,0,1.4,h,0,color)
+ for(const y of [0,deck]){
+  panel(alcove,-.55,y,1.1,2.23,.026,trim)
+  panel(alcove,-.55,y,.94,2.15,.049,color)
+  light(alcove,-.55,y+1.56,.73,.87)
+  light(alcove,.79,y+1.51,1.04,1.01)
+ }
+ front.box(3,deck-.095,0,3.85,.19,2.83,0x7e6850)
+ mid.box(4.76,h/2,-.05,.14,h,.14,color)
+ for(const u of [1.23,4.76]){
+  const foot=min(0,ground(front,height,u,1.27)-.19)
+  mid.box(u,(foot+deck)/2,1.27,.14,deck-foot,.14,color)
+ }
+ for(const [rail,len] of [[front.local(3,deck,1.39),3.8],
+  [front.local(1.14,deck,0,-PI/2),2.8],[front.local(4.86,deck,0,PI/2),2.8]]){
+  rail.near(350).box(0,1,0,len+.13,.085,.144,color)
+  rail.near(350).box(0,.12,0,len,.09,.112,color)
+  const n=Math.round(len/.25),detail=rail.near(200)
+  for(let j=0;j<n;j++)detail.box(len*((j+.5)/n-.5),.5,.058,.184,1.01,.066,color)
+ }
+ for(const s of both){
+  mid.box(s*2.65,h+rise*.46,.49,5.67,.112,.078,trim,0,0,-s*atan2(rise,4.9))
+ }
+ main.near(350).box(-1,h+rise+.17,.48,.53,1.37,.54,iron)
+}
+
+// Three related long elevations above the rock cutting. All have a
+// light ground storey. The red house and its white neighbour share
+// the paired rows of three picture windows below the south eaves.
+function longFront(face,id,w,h,color){
+ const red=id===920036783,long=id===920038283
+ const y=h/2,trim=red?0x724238:cream,mid=face.near(350)
+ const boards=face.finish(wood,[3.51,0,0],[0,3,0])
+ panel(face,0,0,w,y,0,stone(0xe7e6da))
+ panel(face,0,y,w,y,0,boards(color))
+ const x=long?0:-w*.33,len=long?w-.5:3.98,depth=long?1.58:1.26
+ const rail=face.local(x,y,depth)
+ face.box(x,y-.09,depth*.5,len,.18,depth,0x92806b)
+ for(const [part,width] of [[rail,len],[rail.local(-len/2,0,-depth/2,-PI/2),depth],[rail.local(len/2,0,-depth/2,PI/2),depth]]){
+  const n=long?9:5
+  for(let j=0;j<n;j++)part.near(350).box(0,.087+.93*j/(n-1),0,width+.09,long?.056:.135,.081,color)
+  const posts=ceil(width/1.82)
+  for(let i=0;i<=posts;i++)part.near(350).box(width*(i/posts-.5),.45,-.068,.087,1.1,.087,color)
+ }
+ for(let i=0;i<ceil(len/.62);i++)mid.box(x-len/2+.22+.62*i,y-.22,depth*.51,.11,.15,depth,oak)
+ if(long){
+  for(const u of [-5.81,-1.46,1.42,2.79,5.12]){
+   light(face,u,y+1.54,1.13,1.43)
+   light(mid,u,1.36,1.12,1.09)
+  }
+  for(const u of [-5.5,.2,5.5])mid.box(u,y/2,depth-.087,.14,y,.14,color)
+ }else{
+  const width=w*.109,centre=w*.249
+  panel(face,centre,y,width*3.17,1.07,.012,face.finish(wood,[0,3,0],[3,0,0])(color))
+  for(let j=-1;j<=1;j++)for(const k of [0,1])
+   light(face,centre+j*width*1.07,k*y+(k?1.72:1.43),width-.1,k?1.47:1.31,k?cream:trim)
+  for(const u of [x-.56,-w*.132])for(const k of [0,1])light(face,u,k*y+1.47,1.07,1.22,k?cream:trim)
+  light(face,x+.72,y+1.2,.93,2.04)
+ }
+ panel(face,-.34,0,1.31,2.23,.023,cream)
+ panel(face,-.34,0,1.13,2.11,.047,red?0x884533:spruce)
+ light(face,-.34,1.52,.82,.86)
+ if(!long)mid.box(-.34,2.37,.49,1.83,.085,1.04,0xbebbb4,0,.07)
+}
+
+function upperTerrace(b,w,d){
+ // Approximate shared roof behind the five detached houses, with
+ // party-wall intervals measured from the successive OSM outlines.
+ gable(b,w,d,5.31,2.32,cream,0x504943)
+ for(const s of both){
+  const end=b.local(s*w/2,0,0,s*PI/2)
+  panel(end,0,0,d,5.31,0,end.finish(wood,[0,3,0],[3,0,0])(cream))
+  const face=b.local(0,0,s*d/2,s<0?PI:0)
+  panel(face,0,0,w,5.31,0,face.finish(wood,[0,3,0],[3,0,0])(cream))
+  let edge=-w/2
+  for(const width of [6.5,6.42,5.7,7.04,7.04]){
+   const bay=face.local((edge+width/2)*s,0,0)
+   edge+=width
+   light(bay,0,4.06,2.59,1.42)
+   light(bay,-.85,1.42,2.12,1.32)
+   panel(bay,1.25,0,1.06,2.18,.031,spruce)
+   panel(bay.near(350),-width/2+.07,0,.14,5.3,.016,0xbab8af)
+  }
+ }
+}
+
 function house({g,height},[id,x,z,w,d,yaw,kind,end]){
  const farm=kind==='barn',shop=kind==='workshop'
  const utility=farm||shop||kind==='garage'||kind==='shed'
- const office=kind==='office',row=x>-221&&x< -213&&z>1542&&z<1599
- const levels=office||kind==='home'&&(id===920038286||id===920038485||w>=14&&!row)?2:1
- const pitch=office?3.17:2.86
- const h=utility?(shop?4.64:farm?3.78:2.83):pitch*levels+.27
- const rise=min(d*(shop?.17:utility?.25:.33),3.85)
- const color=office?0xd9d6c7:farm?0x994237:shop?0x6d7779:kind==='nursery'?0xbc843e:
-  utility?0x824a38:row?0xe5dfcd:paint[id%paint.length]
- const roof=office||row?0x954535:utility?0x454849:roofs[id%roofs.length]
- const trim=office||row?0x43595c:cream
  const b=foundation(g.local(x,0,z,yaw),height,w,d)
+ if(hillside[id])return hillsideHome(b,id,hillside[id],height)
+ if(kind==='terrace')return upperTerrace(b,w,d)
+ const office=kind==='office',nursery=kind==='nursery'
+ const lowerOffice=id===920039935||id===920039311
+ const long=id===920036783||id===920036756||id===920038283
+ const creamCabin=id===920039537||id===920038278
+ const greyHouse=id===920038326
+ const levels=office&&!lowerOffice||kind==='home'&&(greyHouse||id===920038286||id===920038485||w>=14)?2:1
+ const pitch=office?(lowerOffice?2.88:3.17):long||greyHouse?2.63:2.86
+ const h=utility?(shop?4.64:farm?3.78:2.83):pitch*levels+.27
+ const rise=long?1.58:creamCabin?d*.17:min(d*(shop?.17:utility?.25:.33),3.85)
+ const color=long?(id===920036783?0x99342f:cream):creamCabin?0xddd6c1:greyHouse?0x737d80:
+  lowerOffice||nursery?0xc68940:office?0xd9d6c7:farm?0x994237:shop?0x6d7779:utility?0x824a38:paint[id%paint.length]
+ const roof=nursery?0x596451:long||lowerOffice||creamCabin||greyHouse?0x414345:
+  office?0x954535:utility?0x454849:roofs[id%roofs.length]
+ const trim=creamCabin?0x80362c:lowerOffice?0x784835:office?0x43595c:cream
  gable(b,w,d,h,rise,color,roof)
- if(!utility&&!office){
+ if(!utility&&!office&&!nursery&&kind!=='wing'){
   b.near(350).box(w*.23,h+rise+.19,.37,.58,1.52,.64,0x665850)
   b.near(200).box(w*.23,h+rise+.99,.37,.72,.114,.76,iron)
  }
  for(const i of [0,1,2,-1]){
   const side=abs(i)===1,L=side?d:w,front=i===end
   const face=b.local(0,0,0,i*PI/2).local(0,0,(side?w:d)/2)
+  if(long&&front){
+   longFront(face,id,w,h,color)
+   continue
+  }
   const mid=face.near(350),fine=face.near(90)
   const boards=shop?face.finish(zinc,[3,0,0],[0,3,0]):
    id%2||utility?face.finish(wood,[3,0,0],[0,3,0]):face.finish(wood,[0,3.5,0],[3,0,0])
   panel(face,0,0,L,h,0,boards(color),[.78,.79,.99,.95])
   for(const s of both)panel(mid,s*(L/2-.082),0,.154,h,.018,trim)
+  if(kind==='wing'&&i===-1)continue
+  if(greyHouse&&i===0){
+   panel(face,0,0,L,pitch,.016,stone(0xe0ded1))
+   for(const u of [-3.18,0,3.18])light(face,u,4.08,1.58,1.35)
+   continue
+  }
+  if(creamCabin&&!utility&&i===-1){
+   light(face,.46,1.56,.88,2.03,trim)
+   continue
+  }
   if(side&&rise>1.69){
    if(farm){
     panel(mid,0,h+.13,.78,.79,.038,iron)

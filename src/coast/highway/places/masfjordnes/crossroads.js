@@ -1,9 +1,9 @@
-import {wood,tiles,concrete,glass} from '../../../village/finishes.js'
+import {wood,tiles,zinc,concrete,glass} from '../../../village/finishes.js'
 import {parcel} from './town.js'
 import {cottage,sash} from './cottage.js'
 
-const {PI,ceil,hypot,atan2}=Math
-const pair=[-1,1],cream=0xf3eee0,iron=0x363d3e,slate=0x515556,green=0x496054
+const {PI,ceil,hypot,atan2,cos,sin}=Math
+const pair=[-1,1],cream=0xf5f3e9,iron=0x363d3e,slate=0x656763,white=0xebece5
 const stone=color=>({layer:concrete,color})
 
 // Nested wings keep the same absolute floor as the house they join.
@@ -16,208 +16,222 @@ function wing(g,height,id,x,z,turn,options){
 }
 
 function steps(g,height,width,run){
- const tip=g.local(0,0,run),rise=g.y-height(tip.x,tip.z)
+ const tip=g.local(0,0,run),rise=Math.max(.03,g.y-height(tip.x,tip.z))
  const n=Math.max(1,ceil(rise/.18)),m=g.near(300)
  for(let i=0;i<n;i++){
-  const y=-i*rise/n,base=Math.min(-rise,-.1)-.48
+  const y=-i*rise/n,base=-rise-.48
   m.box(0,(y+base)/2,run*(i+.5)/n,width,y-base,run/n,stone(0xa49e92))
  }
 }
 
-// Small porch with a wind screen, looking down over the road.
+// Plain casements on the homes differ from the older six-light windows.
+function casement(g,x,y,w,h,n=1,transom=false){
+ const m=g.near(300),a=x-w/2,b=x+w/2,l=y-h/2,t=y+h/2
+ g.quad([a,l,.058],[b,l,.058],[b,t,.058],[a,t,.058],glass(0x405661),[.65,.57,1.13,1.18])
+ for(let i=0;i<=n;i++)m.box(a+i*w/n,y,.075,.074,h+.08,.069,cream)
+ for(const v of [l,t])m.box(x,v,.077,w+.15,.084,.08,cream)
+ if(transom)m.box(x,y+h*.22,.09,w,.052,.05,cream)
+ g.near(90).box(x,l-.044,.101,w+.23,.054,.18,cream,0,.13)
+}
+
+function entrance(g,height,x,color,n=1,run=.41){
+ const d=g.local(x,0,0),m=d.near(300)
+ d.box(0,1.045,.044,1.05,2.09,.075,color)
+ m.box(0,2.14,.06,1.24,.105,.12,cream)
+ for(const s of pair)m.box(.56*s,1.05,.059,.092,2.1,.115,cream)
+ if(n)for(let i=0;i<n;i++)m.box(.28*(i-(n-1)/2),1.39,.093,n===1?.72:.165,1.13,.026,glass(0x435460))
+ d.near(90).box(-.404,.973,.137,.14,.043,.089,iron)
+ steps(d,height,1.24,run)
+}
+
+// The road reaches the grey lower floor through a gap in the garden wall.
 function uphill(g,height){
- const b=cottage(g,height,677827300,{levels:2,wall:0xe8e5d7,roof:0x994b39,
-  trim:cream,pitch:.77,front:-1,floor:8.16})
- const p=b.local(0,0,-4.315,PI),m=p.near(300),f=p.near(90)
- const depth=1.43,span=1.18
- p.box(0,-.135,depth/2,2.53,.2,depth,stone(0x98978b))
- p.box(0,2.51,.73,2.79,.156,1.77,slate,0,.166)
+ const b=cottage(g,height,677827300,{levels:2,wall:0xe5e3d4,roof:slate,
+  trim:cream,pitch:.65,eave:7.52,windows:false,door:null,flue:false,floor:8.16})
+ const road=b.local(0,0,-4.315,PI),rear=b.local(0,0,4.315)
+ b.box(0,1.19,0,10.985,2.38,8.668,stone(0x969791))
+ b.near(300).box(0,2.39,0,11.04,.108,8.72,cream)
  for(const s of pair){
-  m.box(s*span,1.157,1.34,.124,2.43,.124,cream)
-  const foot=p.local(s*span,0,1.34),low=height(foot.x,foot.z)-foot.y-.25
-  m.box(s*span,low/2,1.34,.204,-low,.204,stone(0x888579))
-  if(s>0)continue
-  m.box(s*span,.62,.73,.082,1.31,depth,green)
-  m.box(s*span,1.89,.63,.048,1.19,1.22,glass(0x677c80))
-  for(const z of [.05,.63,1.22])f.box(s*span,1.87,z,.089,1.24,.05,cream)
-  for(const y of [1.28,1.82,2.39])f.box(s*span,y,.63,.1,.06,1.27,cream)
+  casement(road,s*3.15,1.46,1.63,1.16,3)
+  const end=b.local(s*5.475,0,0,s*PI/2)
+  for(const y of [3.92,6.44]){
+   casement(road,s*2.84,y,s<0?1.35:2.21,1.18,s<0?2:3)
+   casement(end,2.08*s,y,1.26,1.2,2)
+   casement(end,-2.08*s,y,1.26,1.2,2)
+   casement(rear,2.84*s,y,1.73,1.22,3)
+  }
  }
- m.box(0,2.34,1.602,2.79,.18,.085,cream)
- const stair=p.local(1.265,-.035,.707,PI/2)
- steps(stair,height,1.19,3.7)
- const foot=stair.local(0,0,3.7),dy=height(foot.x,foot.z)-foot.y
+ entrance(road.local(0,0,.021),height,0,0x737448,1,2.19)
+ b.box(1.85,10.57,0,.53,1.32,.57,iron)
+ b.near(300).box(1.85,11.2,0,.66,.11,.71,iron)
+ const gate=road.local(0,0,2.25)
+ const m=gate.local(0,height(gate.x,gate.z)-gate.y,0).near(300),f=m.near(90)
  for(const s of pair){
-  const r=stair.near(300).local(.59*s,0,0)
-  r.rod([0,.93,0],[0,dy+.93,3.7],.043,green)
-  for(const t of [0,.5,1])r.box(0,dy*t+.404,t*3.7,.076,1.09,.076,cream)
+  for(let j=0;j<5;j++){
+   const wall=m.local(s*(1.46+j*.86),0,0)
+   const top=height(wall.x,wall.z)-wall.y+.69
+   wall.box(0,top-1.03,0,.86,2.06,.29,stone(0x85857a))
+  }
+  m.box(s*.97,.15,0,.17,1.74,.17,stone(0x777970))
+  for(let i=1;i<=7;i++)f.box(s*.127*i,.49,0,.021,.81,.023,iron)
  }
- m.box(0,.91,1.34,2.38,.084,.109,green)
- for(let i=-6;i<=6;i++)f.box(.17*i,.434,1.34,.061,.865,.061,cream)
+ for(const y of [.12,.84])m.box(0,y,0,1.89,.041,.043,iron)
 }
 
-// The dyer's residence shares its east wall with the works. The short
-// projecting porch on the opposite end is offset towards the hillside.
+// White rendered basement and weatherboard upper floor of the family home.
 function residence(g,height){
- const wall=0xebb953,floor=4.32
- const b=cottage(g,height,677827301,{w:11.4,d:8.93,levels:2,wall,pitch:.79,
-  eave:5.57,roof:slate,door:null,windows:false,floor})
- const road=b.local(0,0,-4.465,PI),rear=b.local(0,0,4.465)
- for(const x of [-4.27,-1.45,1.45,4.27]){
-  sash(road,x,4.07,1.09,1.56,cream)
-  if(x<4)sash(road,x,1.4,1.09,1.4,cream)
-  for(const y of [1.46,4.09])sash(rear,x,y,1.22,1.41)
- }
- const door=road.local(4.27,0,0)
- door.box(0,1.06,.043,1.21,2.12,.08,cream)
- door.near(300).box(0,1.025,.09,1.04,2.05,.066,green)
- sash(door.local(0,0,.08),0,1.52,.69,.57)
- for(const s of pair)door.near(90).box(.213*s,.615,.142,.351,.817,.052,0x3a5043)
- steps(door,height,1.37,.48)
- const west=b.local(-5.7,0,0,-PI/2)
- for(const x of [-2.07,2.07])sash(west,x,4.04,1.05,1.5)
- sash(west,-2.07,1.41,1.04,1.38)
- sash(west,0,6.8,1.16,1.25)
- const porch=wing(g,height,677827301,-5.56,2.09,0,{w:2.64,d:3.02,
-  floor,eave:2.67,pitch:.62,wall,roof:slate})
- sash(porch.local(-1.32,0,0,-PI/2),0,1.45,1.74,1.19)
- // Narrow return under the taller roof bridges the unequal gables.
- const joint=b.local(6.27,0,-.42)
- joint.box(0,2.33,0,1.25,4.66,6.74,joint.finish(wood,[0,3.83,0],[4,0,0])(wall))
- joint.box(0,4.71,0,1.41,.18,7.06,slate)
- joint.box(0,-.3,0,1.25,.6,6.75,stone(0x8a8176))
- sash(joint.local(0,0,-3.37,PI),0,1.34,.61,1.15)
+ const floor=4.32
+ const b=wing(g,height,677827301,-.028,.006,0,{w:11.36,d:8.93,levels:2,wall:white,
+  pitch:.711,eave:6.35,roof:slate,flue:true,floor})
+ b.box(0,1.37,0,11.41,2.74,8.97,stone(0xebeae2))
+ const road=b.local(0,0,-4.485,PI),rear=b.local(0,0,4.465)
+ for(const x of [-3.79,-1.8,.37])sash(road,x,1.41,.9,1.31,cream)
+ casement(road,3.04,1.38,1.71,1.59,2,true)
+ entrance(road,height,-5.02,cream,0)
+ entrance(road,height,4.77,cream,3)
+ for(const x of [-4.14,-2.42])casement(road,x,4.17,1.21,1.59)
+ casement(road,.7,4.17,2.31,1.59)
+ casement(road,4.06,4.17,2.03,1.59)
+ casement(road,1.54,5.83,.85,.39,2)
+ for(const x of [-4.27,-1.45,1.45,4.27])sash(rear,x,4.15,1.22,1.41)
+ const west=b.local(-5.68,0,0,-PI/2)
+ for(const x of [-1.72,1.72])casement(west,x,7.15,.86,1.16,2,true)
+ casement(west,-1.78,4.17,1.08,1.51,2,true)
+ // The offset entrance is reached from the pavement by the west gable.
+ const porch=wing(g,height,677827301,-6.16,2.09,PI/2,{w:3.02,d:1.46,
+  floor,eave:5.04,pitch:.36,wall:white,roof:slate})
+ const landing=porch.local(1.51,2.77,0,PI/2)
+ landing.box(0,-.086,.38,1.51,.172,.8,stone(0x888580))
+ landing.box(0,1.04,.034,1.01,2.08,.075,cream)
+ steps(landing.local(0,0,.75),height,1.49,4.27)
 }
 
+// The circular brick stack rises behind the east gable. The two lips
+// at its head and the narrowing barrel remain visible across the fjord.
 function chimney(g){
- // Tapered brickwork with a corbelled head. The flue is no longer in use.
- const m=g.near(300),f=g.near(90)
- for(let i=0;i<4;i++){
-  const face=g.local(0,0,0,i*PI/2),brick=face.near(90)
-  const corner=(s,y,z=.78-.025*(y-3))=>[s*z,y,z]
-  face.quad(corner(-1,3),corner(1,3),corner(1,13),corner(-1,13),
-   stone(0xa3573c),[.7,.93,.66,.57])
-  for(let j=0;j<58;j++){
-   const y=5.85+.12*j,r=.78-.025*(y-3)+.006
-   brick.quad([-r,y,r],[r,y,r],[r,y+.011,r],[-r,y+.011,r],0x764333)
-   for(let x=-r+.16+.16*(j%2);x<r-.06;x+=.32)
-    brick.quad([x,y+.011,r],[x+.012,y+.011,r],[x+.012,y+.12,r-.003],[x,y+.12,r-.003],0x763e2e)
-  }
+ const count=16
+ function shell(b,y,Y,r,R,paint){
+  const p=(i,a,v)=>[a*sin(2*PI*i/count),v,a*cos(2*PI*i/count)]
+  for(let i=0;i<count;i++)
+   b.quad(p(i,r,y),p(i+1,r,y),p(i+1,R,Y),p(i,R,Y),paint,[.83,.87,1,.98])
  }
- for(const y of [7.51,10.21,12.69]){
-  const d=1.6-.05*(y-3)
-  m.box(0,y,0,d,.065,d,iron)
+ shell(g,0,12.76,.88,.491,stone(0x96543e))
+ shell(g,12.76,12.98,.491,.596,0x834934)
+ g.rod([0,12.98,0],[0,13.22,0],.6,0x97593f,count)
+ g.rod([0,13.22,0],[0,13.307,0],.636,0x574338,count)
+ g.near(300).disc(0,13.31,0,.415,.415,0x201f1c)
+ for(let j=0;j<77;j++){
+  const y=3.27+j*.123,r=.88-.389*y/12.76+.006
+  shell(g.near(90),y,y+.012,r,r,0x735045)
  }
- g.box(0,13.012,0,1.164,.171,1.164,0x7b4031)
- g.box(0,13.176,0,1.28,.16,1.28,0x8d4731)
- m.box(0,13.304,0,1.32,.101,1.32,stone(0x68564c))
- f.box(0,13.361,0,.83,.02,.83,0x302827)
 }
 
-// Kvamsdals fargeri. The lane cuts across the east end, so the wall
-// and roof both turn through two oblique bays instead of squaring off.
+// The loft stops at the small step in the road wall. Only the lower
+// open-sided shelter follows the two diagonal segments of the bend.
 function works(g,height){
- const {x,z,yaw}=parcel(920037738),floor=4.41
- const b=g.local(x,floor,z,yaw),m=b.near(300),fine=b.near(90)
- const front=[[-8.43,-3.64],[2.47,-3.64],[2.5,-3.29],[4.52,-3.29],[6.4,-2.33],[8.46,-.8]]
- const line=[...front,[8.46,0],[8.46,3.64],[-8.43,3.64],[-8.43,0],front[0]]
- const peak=6.48,roof=z=>peak-.66*Math.abs(z),base=2.38
- const wall=0xeeeada
- for(let i=1;i<line.length;i++){
-  const [x,z]=line[i-1],[X,Z]=line[i],a=roof(z),c=roof(Z)
-  const run=hypot(X-x,Z-z),angle=atan2(z-Z,X-x)
-  const side=b.local((x+X)/2,0,(z+Z)/2,angle+PI)
-  const boards=side.finish(wood,[0,3.68,0],[3.92,0,0])(wall)
-  b.quad([x,-.85,z],[X,-.85,Z],[X,base,Z],[x,base,z],
-   stone(0xc9c1ad),[.42,.4,.96,.93])
-  b.quad([x,base,z],[X,base,Z],[X,c,Z],[x,a,z],boards,[.98,.99,.73,.73])
-  side.near(300).box(0,base,.035,run,.113,.095,cream)
-  if(i===1||i===8){
-   for(const u of (i===1?[-4.28,-2.13,0,2.13,4.28]:[-6,-3,0,3,6])){
-    if(i===1&&u===-2.13){
-     const door=side.local(u,0,0)
-     door.box(0,1.094,.045,1.58,2.188,.09,cream)
-     for(const s of pair)door.near(300).box(.357*s,1.04,.108,.696,2.08,.07,green)
-     door.near(90).box(0,.926,.17,.42,.05,.061,iron)
-     steps(door,height,1.71,.3)
-    }else sash(side,u,1.35,1.07,1.44)
-    sash(side,u,3.24,.91,.86,green)
-   }
-  }else if(i>=3&&i<=7&&run>1){
-   sash(side,0,1.41,Math.min(1.2,run-.55),1.24)
-   if(i>4)sash(side,0,3.41,.76,.88,green)
+ const id=920037738,floor=4.41,{x,z,yaw}=parcel(id),ochre=0xb47847
+ const b=g.local(x,floor,z,yaw)
+ // Continue over the short connection to the taller house.
+ const loft=wing(g,height,id,-3.59,0,0,{w:12.16,d:7.28,floor,
+  wall:ochre,eave:5.29,pitch:.47,roof:0x714135})
+ loft.box(0,1.347,0,12.19,2.694,7.32,stone(white))
+ const road=b.local(0,0,-3.66,PI),end=b.local(2.49,0,0,PI/2)
+ for(const u of [-.84,2.16,5.12,7.72]){
+  sash(road,u,4.15,1.08,1.61)
+  if(u<0)casement(road,u,1.49,1.37,1.44,3,true)
+  else sash(road,u,1.49,1.01,1.38)
+  sash(b.local(0,0,3.64),-u,4.15,1.02,1.57)
+ }
+ sash(end,0,4.44,1.11,1.61)
+ const fine=b.near(90)
+ fine.rod([2.41,2.68,-3.68],[1.16,.036,-3.7],.051,cream)
+ // Sloping sheet roof, half-height boards and the open strip beneath
+ // the fascia. A timber gate occupies the first part of the end wall.
+ const plan=[[2.47,-3.278],[4.53,-3.308],[6.4,-2.333],[8.46,-.801],[8.47,3.647],[2.47,3.647]]
+ const h=u=>3.25-.137*(u-2.47)
+ const roof=b.finish(zinc,[0,0,3.72],[4.3,0,0])(0x4f5453)
+ const pt=([u,v],top=0)=>[u,h(u)+top,v]
+ for(let i=1;i<plan.length;i++){
+  const p=plan[i-1],q=plan[i],[u,v]=p,[U,V]=q
+  const d=hypot(U-u,V-v),side=b.local((u+U)/2,0,(v+V)/2,atan2(v-V,U-u)+PI)
+  const board=side.finish(wood,[3.58,0,0],[0,3.8,0])(white)
+  if(i>1){
+   b.tri(pt(plan[0],.18),pt(q,.18),pt(p,.18),roof)
+   b.tri(pt(plan[0]),pt(p),pt(q),iron)
   }
+  b.quad(pt(p),pt(q),pt(q,.18),pt(p,.18),cream)
+  b.box(u,h(u)/2-.33,v,.116,h(u)+.66,.116,cream)
+  if(i===4){
+   const gate=side.local(.95,0,0)
+   side.box(-1.28,.83,0,1.94,3.22,.105,board)
+   for(let j=-8;j<=8;j++)gate.near(300).box(.141*j,.981,0,.095,1.962,.059,cream)
+   for(const y of [.24,1.66])gate.near(300).box(0,y,-.042,2.4,.104,.074,cream)
+   gate.near(300).box(0,.947,-.061,2.72,.113,.054,cream,0,0,-.552)
+  }else if(i===5){
+   b.quad([u,-.77,v],[U,-.77,V],pt(q),pt(p),board)
+  }else side.box(0,.44,0,d,2.28,.093,board)
  }
- const sky=b.finish(tiles,[4.3,0,0],[0,0,3.47])(slate)
- for(const side of [front,[[-8.43,3.64],[8.46,3.64]]]){
-  const s=Math.sign(side[0][1])
-  const eaves=side.map(([u,v],i)=>[i===0?u-.14:i===side.length-1?u+.22:u,v+s*.154])
-  for(let i=1;i<eaves.length;i++){
-   const [x,z]=eaves[i-1],[X,Z]=eaves[i],h=roof(z),H=roof(Z)
-   b.quad([x,peak+.16,0],[x,h+.16,z],[X,H+.16,Z],[X,peak+.16,0],sky)
-   b.quad([x,peak,0],[X,peak,0],[X,H,Z],[x,h,z],0x928f84)
-   b.quad([x,h,z],[X,H,Z],[X,H+.16,Z],[x,h+.16,z],cream)
-   m.rod([x,h,z+.034*s],[X,H,Z+.034*s],.056,iron)
-  }
-  for(const [x,z] of [eaves[0],eaves.at(-1)])
-   b.quad([x,peak,0],[x,roof(z),z],[x,roof(z)+.16,z],[x,peak+.16,0],cream)
- }
- b.box(0,peak+.177,0,17.34,.105,.234,iron)
- chimney(b.local(2.78,0,-2.16))
- for(const x of [-8.24,2.25]){
-  fine.rod([x,4,-3.81],[x,3.65,-3.73],.051,iron)
-  fine.rod([x,3.65,-3.73],[x,.04,-3.73],.051,iron)
- }
+ chimney(b.local(3.34,0,3.03))
 }
 
+// Twin stacks straddle the street dormer. The broad road projection has
+// a low hipped roof. The full transverse gable looks out over the quay.
 function flats(g,height){
- const id=677827302,floor=3.94,wall=0xdddacc,trim=0xf3efde,roof=0x464c50
- const b=wing(g,height,id,0,-.16,0,{w:14.56,d:8.4,levels:2,
-  pitch:.67,wall,roof,trim,floor,door:-.52,flue:true})
- const road=b.local(0,0,4.2),sea=b.local(0,0,-4.2,PI)
- for(const y of [1.45,4.12]){
-  for(const x of [-5.84,-3.12,1.34])sash(road,x,y,1.17,1.45)
-  for(const s of pair){
-   const end=b.local(s*7.28,0,0,s*PI/2)
-   for(const x of [-2.26,.16,2.78])sash(end,x,y,1.13,1.38)
-   sash(sea,5.2*s,y,2.17,1.43)
-  }
- }
- sash(road,-.52,4.12,.94,1.42)
+ const id=677827302,floor=3.94,roof=0x585c58
+ const b=wing(g,height,id,0,-.166,0,{w:14.56,d:8.39,levels:1,
+  pitch:.736,eave:3.46,wall:white,roof,floor,door:-.52})
+ const road=b.local(0,0,4.195),sea=b.local(0,0,-4.195,PI)
+ for(const x of [-5.84,-3.12,1.34])sash(road,x,1.63,1.17,1.38)
  for(const s of pair){
-  const vent=b.local(s*7.28,6.72,0,s*PI/2).near(300)
-  vent.box(0,0,.047,.73,.83,.091,cream)
-  vent.box(0,0,.106,.58,.7,.058,iron)
-  for(let j=-3;j<=3;j++)vent.near(90).box(0,.092*j,.146,.57,.047,.104,green,0,.34)
+  const end=b.local(s*7.28,0,0,s*PI/2)
+  for(const x of [-1,1])sash(end,x,4.42,.95,1.34)
+  casement(end,0,5.88,.43,.39)
+  casement(end,-s*2.26,1.62,1.12,1.13,2)
+  sash(sea,5.2*s,1.64,2.17,1.43)
+  const stack=b.local(s*1.71,6.52,0)
+  stack.box(0,.37,0,.56,1.57,.58,stone(0x79726a))
+  stack.near(300).box(0,1.16,0,.72,.132,.74,iron)
+  stack.near(90).box(0,1.247,0,.38,.052,.41,0x25241f)
  }
  steps(road.local(-.52,0,.27),height,1.63,.61)
- road.near(300).box(-.52,2.52,.39,2.07,.158,1.1,green,0,.14)
- // Two cross gables, one at the street end and one centred over the quay.
- for(const s of pair){
-  const w=s>0?4.65:5.63,x=s>0?4.68:.23
-  const bay=wing(g,height,id,x,s*4.08,PI/2,{w:3.86,d:w,levels:2,
-   eave:5.12,pitch:.61,wall,trim,roof,floor})
-  const face=bay.local(-s*1.93,0,0,-s*PI/2)
-  for(const t of pair)for(const y of [1.39,3.94])sash(face,t*w*.222,y,1.29,1.36)
-  sash(face,0,5.63,.74,.69,green)
-  if(s<0)for(const t of pair)sash(face,t*1.3,-.84,.94,.41,green)
- }
+ const bay=wing(g,height,id,.23,-4,PI/2,{w:4.03,d:5.636,eave:3.37,pitch:.961,wall:white,roof,floor})
+ const face=bay.local(2.015,0,0,PI/2)
+ for(const s of pair)for(const y of [1.52,4.29])sash(face,1.14*s,y,1.21,1.29)
+ const dormer=wing(g,height,id,-.52,2.13,PI/2,{w:3.27,d:2.38,eave:5.01,pitch:.79,wall:white,roof,floor})
+ sash(dormer.local(-1.635,0,0,-PI/2),0,4.56,1.12,1.22)
+ const hip=road.local(4.68,0,0)
+ hip.box(0,1.02,.984,4.65,3.24,1.988,hip.finish(wood,[0,3.84,0],[4,0,0])(white))
+ const a=[-2.48,2.66,2.17],b1=[2.48,2.66,2.17],l=[-2.48,2.66,-.23],r=[2.48,2.66,-.23]
+ const top=[0,3.56,-.17],metal=hip.finish(tiles,[3.8,0,0],[0,0,4])(slate)
+ hip.tri(a,b1,top,metal)
+ hip.tri(l,a,top,metal)
+ hip.tri(b1,r,top,metal)
+ hip.quad(l,top,r,[0,2.63,-.23],metal)
+ for(const corner of [a,b1])hip.near(300).rod(corner,top,.062,slate)
+ hip.box(0,2.61,2.094,4.96,.13,.16,cream)
+ for(const s of pair)hip.box(2.4*s,2.61,.98,.16,.13,2.4,cream)
 }
 
-// Single garage bay and a smaller store offset behind its right jamb.
+// Ochre garage tucked into the slope. Its rusty sheet roof climbs from
+// the long eaves above the door to the ridge by the offset uphill bay.
 function garage(g,height){
- const id=920037736,finish={wall:0x993e31,roof:slate,floor:5.24,pitch:.53}
- const b=wing(g,height,id,-1.1,-.42,0,{w:4.94,d:4.05,...finish,eave:2.61})
- const rear=wing(g,height,id,2.47,.35,PI/2,{w:4.2,d:2.2,...finish,eave:2.22})
- sash(rear.local(0,0,1.1),0,1.31,1.37,.76)
- const door=b.local(-2.47,0,0,-PI/2),m=door.near(300),f=door.near(90)
- door.box(0,1.125,.045,3.23,2.25,.09,cream)
- for(const s of pair){
-  const x=s*.754
-  m.box(x,1.07,.111,1.49,2.14,.076,door.finish(wood,[3.22,0,0],[0,3,0])(0x804035))
-  for(const y of [.25,1.66])f.box(x,y,.164,1.42,.109,.062,0x623127)
-  f.box(x,.953,.167,1.84,.109,.06,0x623127,0,0,-s*.817)
-  f.box(s*.116,1.02,.226,.056,.22,.063,iron)
+ const {x,z,yaw}=parcel(920037736),b=g.local(x,5.24,z,yaw)
+ const boards=b.finish(wood,[0,3.74,0],[4,0,0])(0xad7041)
+ const roof=b.finish(zinc,[0,0,3.58],[4.1,0,0])(0x934938)
+ const h=u=>4.8-.55*Math.abs(u-.91)
+ for(const [lo,hi,v,V] of [[-3.57,.91,-2.45,1.61],[.91,1.37,-2.45,1.61],[1.37,3.57,-1.75,2.45]]){
+  const y=h(lo),Y=h(hi),d=V-v
+  for(const side of [v,V])
+   b.quad([lo,-.7,side],[hi,-.7,side],[hi,Y,side],[lo,y,side],boards)
+  for(const u of [lo,hi])if(u!==.91)
+   b.box(u,(h(u)-.69)/2,(v+V)/2,.043,h(u)+.69,d,boards)
+  const a=lo===-3.57?lo-.18:lo,c=hi===3.57?hi+.18:hi
+  b.quad([a,h(a),v-.16],[a,h(a),V+.16],[c,h(c),V+.16],[c,h(c),v-.16],roof)
+  for(const side of [v-.16,V+.16])b.near(300).rod([a,h(a),side],[c,h(c),side],.077,0x724939)
  }
+ const door=b.local(-3.57,0,-.42,-PI/2),m=door.near(300)
+ door.box(0,1.125,.045,3.23,2.25,.09,cream)
+ for(const s of pair)m.box(.754*s,1.07,.111,1.49,2.14,.076,boards)
  const end=door.local(0,0,1.25),rise=door.y-height(end.x,end.z)
  m.box(0,-rise/2-.075,.625,3.3,.15,hypot(1.25,rise),stone(0x949084),0,atan2(rise,1.25))
 }

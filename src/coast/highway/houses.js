@@ -1,3 +1,4 @@
+import {matreStructure,matreHomes} from './places/matre/town.js'
 import {depot} from './places/duesund/depot.js'
 import {duesundFarm} from './places/duesund/farm.js'
 import {getJSON} from '../../sites.js'
@@ -23,7 +24,6 @@ const fronts={
  920039134:['SPAR   Hosteland','#186039',3.87],
  368636723:['Joker   Haugsvær','#29613a',3.87],
  368636725:['Haugsvær Auto','#9e3325',3.87],
- 667557344:['Matre skule','#394f59',2.98],
  920046044:['Matkroken Dalsøyra','#8b2925',3.87,-1],
  920046257:['SPAR   Eivindvik','#186039',3.87,-1],
  677656981:['Gulen kommunehus','#354d5c',2.98],
@@ -96,19 +96,19 @@ function panel(g,x,y,z,w,h,c,tones){
  g.quad([a,y,z],[b,y,z],[b,y+h,z],[a,y+h,z],c,tones)
 }
 
-function build(g,{w,d,kind,levels,id,base,compact}){
+function build(g,{w,d,kind,levels,id,base,compact},profile){
  const hall=(kind==='warehouse'||kind==='industrial'||kind==='yes')&&d>17
  const utility=hall||['warehouse','industrial','garage','garages','barn','boathouse','service','shed'].includes(kind)
  const large=['office','civic','commercial','retail','school','kindergarten','apartments','hotel'].includes(kind)
  const shop=kind==='retail'
  const church=kind==='church',fire=id===920039284
- const flat=large||d>16&&!church
+ const flat=profile?false:large||d>16&&!church
  // Graphite gables by the Haugsvær and Matre pins.
  const graphite=id===920036771||id===920039447
- const roof=graphite?0x3d4247:utility?0x565857:slates[id%slates.length]
- const wall=church?0xeceae1:hall?(id%2?0x66747b:0xabb4b3):utility?(id%3?0x96382c:0x705445):large?(shop?0xdad8c6:0xb4b1a5):paint[id%paint.length]
+ const roof=profile?profile[1]:graphite?0x3d4247:utility?0x565857:slates[id%slates.length]
+ const wall=profile?profile[0]:church?0xeceae1:hall?(id%2?0x66747b:0xabb4b3):utility?(id%3?0x96382c:0x705445):large?(shop?0xdad8c6:0xb4b1a5):paint[id%paint.length]
  const trim=wall===0xe4decd||large?0x55534b:0xf0edde
- const count=levels||(utility||shop||w<10||kind==='cabin'?1:large||id%3===1?2:1)
+ const count=profile?profile[2]:levels||(utility||shop||w<10||kind==='cabin'?1:large||id%3===1?2:1)
  const floor=hall?min(11,5.5+w*.08):utility?min(5.1,2.35+w*.107):shop?5.1:large?3.21:2.78
  const h=count*floor,rise=flat?0:min(d*(utility?.235:.328),4)
  const close=g.near(230),mid=g.near(590)
@@ -259,7 +259,10 @@ export async function houses(ctx,roads,height){
   const frame=g.near(2400).local(x,y,z,site.yaw)
   if(duesundFarm(frame,site,height,g)){site.compact=true;objects.push(site);continue}
   if(bespoke.has(id)){objects.push(site);continue}
-  build(frame,site)
+  if(matreStructure(frame,site,height)){objects.push(site);continue}
+  const profile=matreHomes.get(id)
+  if(profile)site.compact=false
+  build(frame,site,profile)
   if(fronts[id]){
    const sign=nameboard(ctx,site)
    if(sign)signs.push(sign)

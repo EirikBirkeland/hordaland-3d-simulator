@@ -1,20 +1,24 @@
 import * as T from '../../../vendor/three/three.module.js'
 import {concrete,wood} from './finishes.js'
 
-const blue=0x174e76,iron=0x43535a,trim=0xb9b6a9
+const blue=0x337698,iron=0x43535a,trim=0xb9b6a9
 const half=1.65,depth=1.05
 
 // The closed three-bay back is visible from Fv570. The entrance faces the bus.
 function shelterFrame(v,g){
-  const panes=[]
+  const clear=[],frost=[]
   function wall(w,r,posts){
     const a=w.local(-r,0,0),b=w.local(r,0,0)
-    panes.push(a.x,.08,a.z,b.x,.08,b.z,b.x,2.23,b.z,
-      a.x,.08,a.z,b.x,2.23,b.z,a.x,2.23,a.z)
+    for(const [pane,l,h] of [[frost,.08,1.51],[clear,1.51,2.23]]){
+      pane.push(a.x,l,a.z,b.x,l,b.z,b.x,h,b.z,a.x,l,a.z,b.x,h,b.z,a.x,h,a.z)
+    }
     for(const y of [.08,.78,1.51,2.24])w.box(0,y,0,2*r,.065,.056,blue)
     for(const x of posts){
       w.box(x,1.145,0,.078,2.29,.078,blue)
-      w.near(90).box(x,.043,0,.109,.086,.109,iron)
+      const n=w.near(90)
+      n.box(x,.043,0,.122,.086,.122,iron)
+      n.box(x,1.178,.058,.113,2.206,.049,n.finish(wood,[0,3,0],[1,0,0])(0xa8a9a1))
+      for(const h of [.22,.78,1.51,2.14])n.rod([x,h,.079],[x,h,.093],.015,0xe3e2d7,6)
     }
     v.ctx.blocks.push({x:w.x,z:w.z,w:r*2+.08,d:.085,yaw:w.yaw,bottom:g.y,top:g.y+2.29})
   }
@@ -24,18 +28,20 @@ function shelterFrame(v,g){
     wall(end,depth,[side*depth])
     end.tri([-depth,2.28,0],[depth,2.28,0],[0,3.16,0],0x655f54)
   }
-  // Village glass is opaque. Keep all three walls in one transparent
-  // mesh so the bus and passengers behind the blue bars remain visible.
-  const geo=new T.BufferGeometry()
-  geo.setAttribute('position',new T.Float32BufferAttribute(panes,3))
-  geo.computeVertexNormals()
-  const glass=new T.Mesh(geo,new T.MeshPhongMaterial({
-    color:0x9fb4b6,specular:0x758789,shininess:65,transparent:true,
-    opacity:.29,depthWrite:false,side:T.DoubleSide,forceSinglePass:true
-  }))
-  glass.name='Duesund · bus shelter glazing'
-  glass.position.y=g.y
-  v.ctx.coast.add(glass)
+  // Separate the hazy lower lights from the clear clerestory. No
+  // overlapping planes, even looking through the corner of the shelter.
+  for(const [points,color,opacity] of [[clear,0x889c9d,.24],[frost,0xbabbb1,.7]]){
+    const geo=new T.BufferGeometry()
+    geo.setAttribute('position',new T.Float32BufferAttribute(points,3))
+    geo.computeVertexNormals()
+    const glass=new T.Mesh(geo,new T.MeshPhongMaterial({
+      color,specular:0x758789,shininess:45,transparent:true,
+      opacity,depthWrite:false,side:T.DoubleSide,forceSinglePass:true
+    }))
+    glass.name='Duesund · bus shelter glazing'
+    glass.position.y=g.y
+    v.ctx.coast.add(glass)
+  }
 }
 
 function roof(g){
@@ -48,15 +54,18 @@ function roof(g){
     g.box(0,y,side*run/2,3.7,.085,length,timber(0xa29d92),0,pitch)
     // Raised strips over the joints of the silvered roof boards.
     const n=g.near(125)
-    for(let i=-11;i<=11;i++){
-      n.box(i*3.7/24,y+.038,side*(run/2+.031),.033,.023,length,trim,0,pitch)
+    const grey=[0x999a91,0xcccac2,0xaaa99d,0xbdbfbb,0x989992,0xb3bab9,0xd0cfc7]
+    for(let i=0;i<24;i++){
+      const u=(i-11.5)*3.7/24
+      n.box(u,y+.045,side*(run/2+.036),.152,.034,length+.035,timber(grey[(i*5+side+1)%7]),0,pitch)
+      n.box(u-.056,y+.061,side*(run/2+.049),.034,.027,length+.036,trim,0,pitch)
     }
     for(const x of [-1.87,1.87]){
       g.box(x,y-.012,side*run/2,.07,.165,length+.14,trim,0,pitch)
     }
-    g.box(0,2.263,side*1.11,3.7,.174,.095,0x777469)
+    g.box(0,2.263,side*1.11,3.7,.174,.095,timber(0xa7a79f))
   }
-  g.box(0,3.265,0,3.81,.077,.126,0x89877f)
+  g.box(0,3.308,0,3.81,.086,.154,0xa9aba3)
 }
 
 function fittings(v,g){

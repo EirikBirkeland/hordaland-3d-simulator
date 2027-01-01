@@ -61,10 +61,10 @@ function hardware(g,yard){
  for(const [x,z] of [[-49,18],[-24,-9],[25,22],[-68,21]]){
   const a=g.local(x,yard(x,z),z)
   a.box(0,.1,0,.43,.4,.43,slab)
-  a.rod([0,.1,0],[0,6.77,0],.073,steel,8)
-  a.rod([0,6.66,0],[0,6.89,-1.08],.046,steel)
-  a.box(0,6.86,-1.06,.38,.16,.76,0x646965)
-  a.box(0,6.778,-1.06,.33,.059,.68,white)
+  a.rod([0,.1,0],[0,5.02,0],.073,steel,8)
+  a.rod([0,4.72,0],[0,4.93,0],.19,0x575e5b,10)
+  a.rod([0,4.94,0],[0,5.102,0],.38,white,14)
+  a.rod([0,5.1,0],[0,5.17,0],.285,steel,14)
  }
  const container=g.local(29.7,36.99,-6.35,Math.PI/2)
  container.box(0,-.67,0,6.1,1.34,2.5,slab)
@@ -84,20 +84,24 @@ function hardware(g,yard){
  }
 }
 
-function rail(g,yard){
- // Broad W section above a retaining wall at the downhill lot edge.
- const shape=[[-.07,.46],[0,.526],[0,.58],[-.07,.64],[0,.696],[0,.755],[-.07,.809]]
- const z=23.72
- for(let i=0;i<=16;i++){
-  const x=-17.6+i*3.04, y=yard(x,z)
-  g.box(x,y+.25,z-.168,.094,1.16,.115,steel)
+function rail(g,yard,terrain){
+ const z=23.72,stones=[0x86817a,0x746d63,0x777671,0x96918b,0x696967]
+ for(let i=0;i<=24;i++){
+  const x=-17.6+i*2.03,y=yard(x,z)
+  g.box(x,y+.546,z,.066,1.134,.068,steel)
   if(!i)continue
-  const a=x-3.04,b=yard(a,z)
-  for(let j=1;j<shape.length;j++){
-   const p=(X,Y,k)=>[X,Y+shape[k][1],z+shape[k][0]]
-   g.quad(p(a,b,j-1),p(x,y,j-1),p(x,y,j),p(a,b,j),[0x83898a,0xb3b7b5,0x959da0][j%3])
+  const a=x-2.03,b=yard(a,z)
+  for(const h of [.18,.51,.83,1.075])g.rod([a,b+h,z],[x,y+h,z],h>1?.039:.012,steel,5)
+  for(let j=1;j<8;j++)g.near(110).box(x-j*.253,y+(b-y)*j/8+.627,z,.014,.91,.014,steel)
+ }
+ const m=g.near(310)
+ for(let j=0;j<10;j++){
+  for(let x=-19.96;x<34.96;){
+   const span=Math.min(34.99-x,.65+.85*(.5+.5*Math.sin(j*31+x*73)))
+   const u=x+span/2,top=yard(u,24)-.012-j*.36
+   if(top>terrain(u,24.1))m.box(u,top-.174,24.02,span-.018,.344,.093+.124*Math.abs(Math.sin(x)),stones[(Math.floor((x+20)*7)+j)%5],0,0,.018*Math.cos(x))
+   x+=span
   }
-  if(i%4===0)g.near(160).box(x,y+.785,z+.024,.108,.115,.062,white)
  }
 }
 
@@ -148,7 +152,7 @@ export function build({g,height}){
  shop(lot.local(0,37.16,0))
  offices(lot.local(0,38.04,0))
  west(lot)
- rail(lot,yard)
+ rail(lot,yard,terrain)
  eviny(lot,yard)
  hardware(lot,yard)
  // This is a road-only scene, outside the ferry terminal collision grid.

@@ -1,5 +1,6 @@
 import {concrete} from '../../../village/finishes.js'
 import {cars} from '../../../village/cars.js'
+import {parcel} from './town.js'
 import {laneLevel} from './civic-land.js'
 
 const stone=color=>({layer:concrete,color}),steel=0x929998,iron=0x484e50
@@ -133,25 +134,55 @@ function barrier(g,height){
  }
 }
 
-// A second path serves the recessed door beyond the end of the rail.
-function sidePath(b,height){
- const mid=b.near(300),fine=b.near(90)
- function p(x,z){
-  const t=b.local(x,0,z)
-  return [x,height(t.x,t.z)+.048,z]
+// Galvanised spiral fire escape on the roadside dormer. The landing
+// crosses the break in the tile skirt at u=17.86 on the south wing.
+function escapeStair(b,height){
+ const pole=b.local(18.4,0,-4.89,Math.PI)
+ const low=height(pole.x,pole.z)+.045,top=7.32+3.844
+ const m=pole.near(300),f=pole.near(90),n=22,r=1.02
+ const rise=(top-low)/n,turn=2*Math.PI/n
+ const at=(i,d,y)=>[Math.cos(turn*i)*d,y,-Math.sin(turn*i)*d]
+ const steel=0x929ea0
+ pole.box(0,low-.171,0,2.29,.343,2.25,paving)
+ pole.rod([0,low-.11,0],[0,top+1,0],.085,steel,8)
+ // Full-width top platform and guard with vertical pickets.
+ pole.box(.54,top-.061,-.672,1.122,.122,1.365,steel)
+ for(const s of [-1,1]){
+  for(let i=0;i<10;i++)(i%3?f:m).box(.54+s*.539,top+.5,-1.286+i*.14,.033,1.028,.033,steel)
+  m.box(.54+.539*s,top+1,-.653,.047,.049,1.334,steel)
  }
- for(let i=0;i<8;i++){
-  const z=-3.09-.515*i
-  mid.quad(p(17,z),p(18.72,z),p(18.72,z-.515),p(17,z-.515),i%2?paving:stone(0xa7a59c))
-  for(const x of [17,18.72])fine.rod(p(x,z),p(x,z-.515),.052,face,4)
+ for(let i=0;i<n;i++){
+  const y=low+(i+1)*rise
+  const a=at(i,r,y),c=at(i+1,r,y)
+  m.quad(at(i,.068,y),a,c,at(i+1,.068,y),steel)
+  m.quad(a,c,at(i+1,r,y-.073),at(i,r,y-.073),0x677478)
+  m.rod(at(i,r,y-.057),at(i,r,y+1),.017,steel,4)
+  m.rod(at(i,r,y+1-rise),at(i+1,r,y+1),.025,iron,5)
+  for(const t of [.33,.66])f.rod(at(i+t,r,y),at(i+t,r,y+1+(t-1)*rise),.012,steel,4)
+  f.rod(at(i,.096,y-.023),at(i,r,y-.023),.029,0x687579,4)
+ }
+}
+
+// Low louvred vent with a ribbed metal cap next to the circular tower.
+function vent(b,height){
+ const p=b.local(8.68,0,-6.72),g=p.near(300).local(0,height(p.x,p.z),0)
+ g.box(0,.025,0,1.68,.57,2.12,face)
+ g.box(0,.365,0,1.622,.177,2.057,steel)
+ for(const s of [-1,1]){
+  g.box(.447*s,.597,0,1.017,.062,2.269,iron,0,0,-s*.418)
+  g.tri([-.871,.407,s*1.048],[.871,.407,s*1.048],[0,.795,s*1.048],steel)
+  for(let i=0;i<3;i++)g.near(90).box(0,.314+.051*i,s*1.045,1.519,.017,.062,iron)
+  for(let i=0;i<18;i++)g.near(90).box(.447*s,.633,-1.066+i*.125,1.013,.031,.026,0x666e71,0,0,-s*.418)
  }
 }
 
 export function forecourt({g,height}){
  parking(g,height)
- const b=g.local(-106.31,0,1059.87,-.962)
+ const site=parcel(677827292)
+ const b=g.local(site.x,0,site.z,site.yaw)
  terrace(b)
  northSteps(b)
- sidePath(b,height)
+ escapeStair(b,height)
+ vent(b,height)
  barrier(g,height)
 }

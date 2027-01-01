@@ -4,6 +4,7 @@ const white=0xf8f6ea,black=0x252729,aluminium=0xafb7b6,red=0xd1212b
 const stone={layer:concrete,color:0x92918a}
 // Raised sans lettering. Coordinates are in cap-height units.
 const glyph={
+ '(':'69 89 42 72 34 45 42 19 69 02',')':'31 89 58 72 66 45 58 19 31 02',
  S:'82 71 73 81 27 81 18 72 18 54 27 45 73 45 82 36 82 19 73 10 27 10 18 19',
  P:'19 10 19 81 70 81 82 70 82 55 70 44 19 44',
  A:'12 10 43 81 56 81 87 10|26 37 73 37',R:'19 10 19 81 70 81 82 70 82 55 70 44 19 44|54 44 84 10',
@@ -99,14 +100,14 @@ function trolley(g){
  g.rod([-.31,.916,.43],[.31,.916,.43],.033,red)
 }
 export function shop(g){
- const face=0x343232
+ const face=0x40474a,frame=0x292f31,steel=aluminium
  g.box(0,-.65,-.305,45.55,1.3,25.11,stone)
  g.box(0,2.29,-.305,45.55,4.58,25.11,g.finish(wood,[3,0,0],[0,3,0])(face))
- gable(g.local(0,0,-.305),45.55,25.11,4.58,2.83,face,0x864432)
+ gable(g.local(0,0,-.305),45.55,25.11,4.58,2.83,face,0x77594e)
  for(const s of [-1,1]){
   const end=g.local(s*22.78,0,-.305,s*Math.PI/2)
   end.box(0,2.27,0,25.1,4.54,.036,end.finish(wood,[3,0,0],[0,3,0])(face))
-  sign(end.local(0,5.43,.103),1.18)
+  if(s===1)sign(end.local(0,5.43,.103),1.18)
   if(s===1){
    end.box(-5,1.8,.06,4.7,3.6,.08,0x858480)
    for(let i=1;i<8;i++)end.near(140).box(-5,i*.449,.107,4.7,.027,.017,black)
@@ -114,32 +115,65 @@ export function shop(g){
   }else windows(end,0,1.61,.04,16,2.09,8)
  }
  const f=g.local(0,0,12.25)
- windows(f,-18.3,1.61,0,6.1,2.01,4)
- for(const x of [1.67,9.74,17.81])windows(f,x,1.61,0,6.56,2.01,4)
- for(const x of [-14.3,-2.23,5.7,13.77,21.66]){
-  f.box(x,2.13,.1,.19,4.28,.19,black)
-  f.box(x,2.96,.24,.34,.16,.23,aluminium)
-  f.box(x,2.89,.25,.3,.06,.17,white)
+ // Road-facing shopfront, Fv570. Brick base and five recessed
+ // display lights on the west, two banks of wall boards on the east.
+ const close=f.near(135)
+ f.box(-18.05,.474,.04,9.4,.948,.11,0x85554b)
+ for(let j=1;j<11;j++)close.box(-18.05,j*.086,.101,9.38,.01,.014,0xb18e7c)
+ for(const [x,n] of [[-20.91,2],[-17.48,2],[-14.99,1]]){
+  windows(f,x,1.911,.024,n*1.37,1.74,n,frame)
+  close.box(x,2.88,.118,n*1.37+.16,.102,.26,frame)
  }
- const e=f.local(-9.77,0,.65)
- e.box(0,2.27,-.327,8.14,4.54,.69,e.finish(wood,[2.62,0,0],[0,3,0])(0x242424))
- sign(e.local(0,3.78,.11),1.13)
- e.box(0,2.84,.22,8.38,.18,.69,black)
- windows(e,0,1.38,0,5.2,2.57,4,aluminium)
+ for(let i=0;i<96;i++){
+  const x=-5.48+i*.291
+  close.box(x,2.21,.023,.039,4.39,.057,0x343b3c)
+ }
+ for(const x of [-3.6,.32]){
+  f.box(x,1.99,.107,3.43,2.22,.145,0xb42032)
+  for(const dx of [-1.07,0,1.07]){
+   close.box(x+dx,1.9,.19,.932,1.36,.038,0xfff1d3)
+   close.box(x+dx,2.42,.217,.85,.12,.027,red)
+   close.box(x+dx-.15,1.79,.22,.47,.56,.028,dx===0?0xbc5b3c:0xe3af56)
+   close.box(x+dx+.18,1.51,.243,.33,.22,.024,red)
+  }
+ }
+ f.box(4.42,1.9,.094,2.82,2.36,.164,0xd9cdb2)
+ for(const x of [-19.01,-5.57,-1.66,6.35,14.12,21.66]){
+  f.rod([x,.125,.165],[x,4.33,.165],.068,frame,8)
+  f.rod([x,4.12,.165],[x,4.34,.45],.071,frame,8)
+  f.box(x+.41,3.89,.19,.32,.148,.28,black)
+  f.box(x+.41,3.81,.25,.27,.048,.17,white)
+ }
+ const e=f.local(-9.77,0,.94)
+ e.box(0,2.22,-.47,8.14,4.44,1.02,e.finish(wood,[2.62,0,0],[0,3,0])(0x30373a))
+ e.tri([-4.07,4.44,.041],[4.07,4.44,.041],[0,6.72,.041],0x30373a)
+ // The valley edge terminates on the main slope. A rectangular
+ // projecting roof would leave its corners poking out of both sides.
+ for(const side of [-1,1]){
+  const x=side*4.44,z=.79,low=4.34,high=6.84
+  const cover=e.finish(tiles,[side*2.64,-1.49,0],[0,0,3])(0x77594e)
+  const a=[0,high,z],b=[x,low,z],c=[x,low,-1.42],d=[0,high,-11.46]
+  if(side>0)e.quad(a,b,c,d,cover)
+  else e.quad(d,c,b,a,cover)
+  e.box(x/2,5.51,z,Math.hypot(x,high-low)+.12,.24,.18,frame,0,0,-side*Math.atan2(high-low,4.44))
+  e.box(x/2,5.61,z+.088,5.13,.064,.05,0x74716d,0,0,-side*Math.atan2(high-low,4.44))
+  e.box(x/2,5.45,.324,5.1,.12,.89,frame,0,0,-side*Math.atan2(high-low,4.44))
+  e.box(side*3.763,1.59,.212,.27,3.18,.311,red)
+  e.box(side*3.763,.16,.22,.32,.32,.34,steel)
+ }
+ e.rod([0,6.868,.86],[0,6.868,-11.46],.089,0x65483d,8)
+ e.box(0,6.21,.102,.24,.18,.15,white)
+ sign(e.local(0,4.59,.15),.89)
+ letters(e,'9-20(18)',0,3.672,.144,.472,.1,0xf9edd5)
+ e.box(0,3.107,.206,7.83,.39,.324,red)
+ windows(e,0,1.439,.072,7.07,2.82,6,frame)
  const m=e.near(165)
- m.box(0,1.11,.16,5.14,.07,.024,white)
- for(const s of [-1,1]){
-  m.box(s*1.94,1.69,.155,1.01,.48,.027,0x1a583c)
-  letters(m,s<0?'9-20':'9-18',s*1.94,1.69,.184,.222)
-  m.box(s*.65,1.35,.151,.39,.39,.035,red)
-  m.box(s*.65,1.35,.18,.28,.038,.035,white)
+ for(const side of [-1,1]){
+  for(let j=0;j<10;j++)m.box(side*(.19+j*.343),1.08,.235,.165,.04,.014,white)
+  m.box(side*.14,1.22,.248,.049,.8,.059,steel)
+  plants(e.local(2.444*side,0,.97))
  }
- for(const [y,c] of [[2.26,red],[1.76,0x1381ba]])m.box(-3.32,y,.08,1.18,.38,.13,c)
- letters(m,'POST',-3.32,2.26,.16,.232)
- letters(m,'NORD',-3.32,1.76,.16,.232)
- for(const s of [0,1])m.box(3.33,2.09,.13,s?.22:.73,s?.73:.22,.13,0x58b75d)
- for(const x of [-15.94,-5.18,-1.58])plants(f.local(x,0,1.08))
- for(let i=0;i<3;i++)trolley(f.near(80).local(-19.7+i*.67,0,.77,.03))
+ for(let i=0;i<3;i++)trolley(f.near(80).local(8.4+i*.67,0,.77,.03))
  // Posten collection box at node 9673678663.
  const post=f.local(-3.31,0,1.09)
  post.box(0,.58,0,.12,1.16,.125,aluminium)

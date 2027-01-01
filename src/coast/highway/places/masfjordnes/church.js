@@ -4,8 +4,11 @@ import {yard} from './yard.js'
 const white=0xeae9e3,trim=0xf9f8f2,slate=0x686b70,iron=0x343a3a
 const stone=color=>({layer:concrete,color}),sides=[-1,1]
 const paint=g=>g.finish(wood,[0,4.56,0],[4,0,4])(white)
-const west=-12.06,east=7.96,naveR=5.755,eaves=5.54,pitch=.77
-const towerR=1.98,shoulder=eaves+(naveR-towerR)*pitch
+// Kartverket NHM roof planes rise about 1 m per metre of run. Heights
+// refer to the underside of the slate, except at the folded ridge cap.
+const west=-12.06,east=7.96,naveR=5.755,eaves=4.72,pitch=1
+const towerR=2.09,shoulder=eaves+(naveR-towerR)*pitch
+const thickness=.206,annexRise=.3
 
 // The long windows each have four sashes of six panes. Keep the broad
 // cross from the road, then add the smaller glazing bars up close.
@@ -44,15 +47,16 @@ function siding(g,w,h,slope=0){
 
 // Staggered lappskifer. One diamond per stone, with a lighter worn tip.
 // A single textured slab supplies the long-distance roof and the joints.
-function slates(b,l,edge,peak,angle,s){
+function slates(b,l,edge,peak,angle,s,nave){
  const f=b.near(90),cos=Math.cos(angle),sin=Math.sin(angle)
  const n=Math.ceil(l/.37),step=l/n,rows=Math.ceil(edge/(cos*.23)),rise=edge/cos/rows
  const colors=[0x777c84,0x71747b,0x656970,0x62656a,0x676b71,0x797d85,0x696d75]
- const p=(x,d)=>[x,peak+.219/cos-d*sin,s*d*cos]
+ const p=(x,d)=>[x,peak+(thickness+.013)/cos-d*sin,s*d*cos]
  for(let j=1;j<rows;j++){
   const offset=(j%2)*.5
   for(let i=1;i<n-(j%2);i++){
    const x=-l/2+(i+offset)*step,d=j*rise
+   if(nave&&x+step/2<-l/2+2*towerR&&(d+rise)*cos<towerR)continue
    const color=colors[(i*3+j*5+i*j%13)%colors.length]
    f.quad(p(x,d-rise*.96),p(x+step*.49,d),p(x,d+rise*.96),p(x-step*.49,d),color,[.63,.9,1.19,.87])
   }
@@ -61,8 +65,9 @@ function slates(b,l,edge,peak,angle,s){
 
 function gable(g,x1,x2,r,eave,grade,base,nave=false){
  const l=x2-x1,b=g.local((x1+x2)/2,0,0),m=b.near(300)
- const finish=paint(b),edge=r+.255,angle=Math.atan(grade),peak=eave+r*grade
- const length=edge/Math.cos(angle),low=peak-grade*edge
+ const finish=paint(b),edge=r+(x1===east ? .197 : .255),angle=Math.atan(grade),peak=eave+r*grade
+ const cos=Math.cos(angle),length=edge/cos,low=peak-grade*edge
+ const rise=thickness/cos,cap=peak+rise,dx=nave?.111:0,width=l+(nave?.198:.36)
  b.box(0,-1.4,0,l+.025,2.8,2*r+.026,stone(base))
  b.box(0,eave/2,0,l,eave,2*r,finish)
  m.box(0,.038,0,l+.135,.113,2*r+.14,trim)
@@ -78,17 +83,19 @@ function gable(g,x1,x2,r,eave,grade,base,nave=false){
    siding(wall.local(0,eave,0),2*r,(belfry?shoulder:peak)-eave,grade)
   }
   // The west gable runs straight into the belfry with no rake across it.
-  const dx=nave?.111:0,width=l+(nave?.198:.36)
-  const cover=b.finish(tiles,[5.8,0,0],[0,0,s*2.86*Math.cos(angle)])(slate)
-  b.box(dx,peak-grade*edge/2+.103/Math.cos(angle),s*edge/2,width,.206,length+.04,cover,0,s*angle)
-  slates(b.local(dx,0,0),width,edge,peak,angle,s)
+  const cover=b.finish(tiles,[5.8,0,0],[0,0,s*2.86*cos])(slate)
+  b.box(dx,peak-grade*edge/2+rise/2,s*edge/2,width,thickness,length+.04,cover,0,s*angle)
+  slates(b.local(dx,0,0),width,edge,peak,angle,s,nave)
+  // Fold the dark ridge over each course, ending at the belfry.
+  const stop=nave?2*towerR:0
+  b.box(dx+stop/2,cap+.031-grade*.062,s*.062,width-stop,.047,.145/cos,iron,0,s*angle)
   m.box(0,low+.015,s*edge,l+.396,.167,.126,white)
   m.box(0,low-.075,s*(r+.1),l+.046,.078,.29,0xcccac2)
   m.rod([-l/2-.18,low+.072,s*(edge+.098)],[l/2+.18,low+.072,s*(edge+.098)],.069,iron)
   for(const t of sides){
    m.box(end,eave/2,t*r,.15,eave,.148,trim)
    const cut=belfry?towerR:0,span=edge-cut
-   m.box(end+s*(belfry?.055:.2),low+.098+grade*span/2,t*(edge+cut)/2,.103,.207,span/Math.cos(angle)+.085,trim,0,t*angle)
+   m.box(end+s*(belfry?.055:.2),low+rise/2+grade*span/2,t*(edge+cut)/2,.103,.207,span/cos+.085,trim,0,t*angle)
   }
   // Downpipes are tucked just outside the corner boards.
   for(const t of sides){
@@ -97,29 +104,33 @@ function gable(g,x1,x2,r,eave,grade,base,nave=false){
    m.rod([x,low-.32,s*(r+.12)],[x,-.13,s*(r+.12)],.055,white)
   }
  }
- b.box(nave?towerR:0,peak+.249,0,l+.415-(nave?2*towerR:0),.096,.18,iron)
 }
 
 // The belfry is closed white clapboard on all four sides. A small
 // shutter in the north face sits above a black vent in the slate roof.
 function tower(g){
- const b=g.local(west+towerR,0,0),r=towerR,top=11.38
+ const b=g.local(west+towerR,0,0),r=towerR,top=11.52
  const m=b.near(300),f=b.near(90)
  b.box(0,(top+shoulder)/2,0,2*r,top-shoulder,2*r,paint(b))
- b.box(0,top-.08,0,4.19,.16,4.19,trim)
- b.box(0,top+.03,0,4.4,.091,4.4,iron)
- const profile=[[2.2,top+.06],[1.49,top+.99],[.68,top+2.31],[.081,top+3.52]]
+ b.box(0,top-.08,0,2*r+.23,.16,2*r+.23,trim)
+ b.box(0,top+.03,0,2*r+.44,.091,2*r+.44,iron)
+ const profile=[[r+.22,top+.06],[1.66,top+.91],[.84,top+2.35],[.082,top+4.11]]
  for(let i=0;i<4;i++){
   const a=b.local(0,0,0,i*Math.PI/2),m=a.near(300)
-  const copper=a.finish(zinc,[4.4,0,0],[0,3.42,0])(0x39454d)
+  const copper=a.finish(zinc,[4.16,0,0],[0,4.11,0])(0x41494d)
   siding(a.local(0,shoulder,r),2*r,top-shoulder)
   m.box(r-.05,(shoulder+top)/2,r-.047,.19,top-shoulder,.191,trim)
+  if(i%2===0){
+   const junction=shoulder+thickness*Math.hypot(1,pitch)
+   m.box(0,junction+.055,r+.038,2*r+.092,.159,.091,iron)
+   m.box(0,junction-.046,r+.104,2*r+.108,.048,.23,iron,0,Math.atan(pitch))
+  }
   for(let j=1;j<profile.length;j++){
    const [w,y]=profile[j-1],[v,h]=profile[j]
    a.quad([-w,y,w],[w,y,w],[v,h,v],[-v,h,v],copper,[.82,.92,1,.95])
    m.rod([-w,y,w],[-v,h,v],.03,0x536068,4)
    for(let k=-3;k<=3;k++){
-    const x=k*.48
+    const x=k*.52
     if(Math.abs(x)>=w)continue
     const mid=Math.max(v,Math.abs(x))
     const end=h-(mid-v)*(h-y)/(w-v)
@@ -127,21 +138,23 @@ function tower(g){
    }
   }
  }
- const hatch=b.local(-.72,9.54,-r,Math.PI)
- m.box(-.72,9.54,-r-.032,.707,.929,.023,0x9f9d94)
+ const hatch=b.local(-.72,9.68,-r,Math.PI)
+ hatch.near(300).box(0,0,.032,.707,.929,.023,0x9f9d94)
  for(let i=0;i<5;i++)hatch.near(90).box(0,.176*(i-2),.055,.664,.168,.04,white)
  for(const y of [-.24,.25])hatch.near(90).box(-.262,y,.082,.175,.035,.025,iron)
- const vent=b.local(.44,shoulder-.31,-r-.795)
- vent.box(0,0,0,.51,.083,.53,iron,0,-Math.atan(pitch))
- for(let i=-1;i<=1;i++)vent.near(90).box(i*.126,.042,-.036,.023,.036,.5,0x94948f,0,-Math.atan(pitch))
- for(const t of [-1,1])vent.near(90).box(0,.053+.115*t,-.048+.145*t,.53,.041,.031,0x94948f)
+ const slope=Math.atan(pitch),cos=Math.cos(slope),sin=Math.sin(slope)
+ const vent=b.local(.44,shoulder-.795*pitch+(thickness+.056)/cos,-r-.795)
+ vent.box(0,0,0,.59,.095,.62,iron,0,-slope)
+ for(let i=-1;i<=1;i++)vent.near(90).box(i*.14,.06*cos,-.06*sin,.023,.036,.58,0x94948f,0,-slope)
+ for(const t of sides)vent.near(90).box(0,.064*cos+.27*t*sin,-.064*sin+.27*t*cos,.59,.041,.031,0x94948f)
  // Tapered socket, ball and a little pierced weather vane.
- b.rod([0,14.87,0],[0,15.64,0],.083,iron)
- b.rod([0,15.60,0],[0,16.68,0],.026,iron)
- m.rod([0,15.59,0],[0,15.74,0],.119,iron,8)
- for(const y of [16.14,16.48])f.rod([0,y,0],[0,y+.052,0],.063,0xa29665)
- m.rod([-.26,16.21,0],[.29,16.21,0],.029,iron)
- f.tri([.13,16.21,0],[.31,16.21,0],[.31,16.39,0],iron)
+ const tip=profile[profile.length-1][1]
+ b.rod([0,tip-.04,0],[0,tip+.79,0],.095,iron)
+ b.rod([0,tip+.74,0],[0,tip+2.11,0],.032,iron)
+ m.rod([0,tip+.72,0],[0,tip+.89,0],.132,iron,8)
+ for(const y of [tip+1.42,tip+1.83])f.rod([0,y,0],[0,y+.052,0],.063,0xa29665)
+ m.rod([-.3,tip+1.55,0],[.33,tip+1.55,0],.029,iron)
+ f.tri([.13,tip+1.55,0],[.33,tip+1.55,0],[.33,tip+1.75,0],iron)
 }
 
 function entry(g,ground,x,r,main){
@@ -165,7 +178,7 @@ function entry(g,ground,x,r,main){
  }
  f.rod([.044,1.082,.232],[.156,1.082,.232],.02,0x988160)
  // External lamp and a small glazed parish notice case.
- const lamp=a.local(main?1.073:1.18,2.5,0).near(300)
+ const lamp=a.local(main?0:-1.18,main?2.81:2.31,0).near(300)
  lamp.rod([0,0,0],[0,0,.308],.035,iron)
  lamp.rod([0,.02,.308],[0,-.097,.308],.077,iron)
  lamp.rod([0,-.097,.308],[0,-.144,.308],.167,0x596162,8)
@@ -229,21 +242,24 @@ export function church({g,height}){
  const b=g.near(1500).local(26.082,height(26.082,973.33)+.94,973.33,-.493)
  const ground=(x,z)=>height(b.x+b.c*x+b.s*z,b.z-b.s*x+b.c*z)-b.y
  gable(b,west,east,naveR,eaves,pitch,0x696760,true)
- gable(b.local(0,0,-.04),-15.17,west,2.4,4.67,.93,0x85837c)
- gable(b.local(0,0,.065),east,15.17,4.265,3.33,.785,0xa6a49b)
+ gable(b.local(0,0,-.04),-15.17,west,2.4,4.17,.94,0x85837c)
+ // Lidén places the sacristy and parish hall level with the chancel,
+ // two steps above the nave. Keep the lower stair on the existing path.
+ const annex=b.local(0,annexRise,0)
+ gable(annex.local(0,0,.065),east,15.17,4.265,2.68,1.01,0xa6a49b)
  tower(b)
  foundation(b,ground)
  for(const s of sides){
   const yaw=s<0?Math.PI:0
-  for(const x of [-9.37,-4.48,.41,5.3])windowBay(b.local(x,2.69,s*naveR,yaw),1.27,2.54,6)
+  for(const x of [-9.37,-4.48,.41,5.3])windowBay(b.local(x,2.53,s*naveR,yaw),1.31,2.67,6)
   windowBay(b.local(west,4.14,s*4.06,-Math.PI/2),1.17,1.23)
-  windowBay(b.local(15.17,1.88,s*1.63+.065,Math.PI/2),1.28,1.28)
+  windowBay(annex.local(15.17,1.58,s*1.63+.065,Math.PI/2),1.28,1.28)
  }
  windowBay(b.local(-15.17,4.43,-.04,-Math.PI/2),1.29,1.3)
  windowBay(b.local(-15.17,.99,-.04,-Math.PI/2),1.29,1.3)
- windowBay(b.local(11.52,1.766,-4.2,Math.PI),1.27,1.24)
- for(const x of [9.32,11.6,13.85])windowBay(b.local(x,1.76,4.33),1.28,1.24)
+ windowBay(annex.local(11.52,1.466,-4.2,Math.PI),1.27,1.24)
+ for(const x of [9.32,11.6,13.85])windowBay(annex.local(x,1.46,4.33),1.28,1.24)
  entry(b,ground,-13.62,2.44,true)
- entry(b,ground,8.96,4.2,false)
+ entry(annex,(x,z)=>ground(x,z)-annexRise,8.96,4.2,false)
  yard(b,ground)
 }

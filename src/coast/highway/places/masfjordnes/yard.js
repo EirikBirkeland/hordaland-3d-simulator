@@ -1,11 +1,11 @@
-import {glass,concrete,wood} from '../../../village/finishes.js'
+import {concrete,wood,tiles} from '../../../village/finishes.js'
 
 const white=0xe6e5da,slate=0x535960,iron=0x424a4b
 const stone=color=>({layer:concrete,color}),sides=[-1,1]
 
-// Stone along the road and the west edge. Timber rails top a low
-// plinth on the uphill boundaries. Sample the grade on each course.
-function fence(g,ground,start,end,rails,random){
+// The white boards continue right around the yard, including above the
+// dry stone retaining walls on Fv570 and the west approach.
+function fence(g,ground,start,end,uphill,random){
  const [x,z]=start,dx=end[0]-x,dz=end[1]-z,len=Math.hypot(dx,dz)
  const b=g.local(x,0,z,-Math.atan2(dz,dx)),m=b.near(300)
  const level=d=>ground(x+d*dx/len,z+d*dz/len)
@@ -13,13 +13,18 @@ function fence(g,ground,start,end,rails,random){
  for(let i=0;i<n;i++){
   const u=step*i,y=level(u),h=level(u+step),pitch=Math.atan2(h-y,step)
   const length=Math.hypot(step,h-y)
-  b.box(u+step/2,(y+h)/2+(rails?-.115:.19),0,length+.02,rails?.58:1.14,rails?.4:.63,stone(rails?0x85857b:0x575652),0,0,pitch)
-  if(rails){
-   m.box(u,y+.44,0,.137,1.2,.137,white)
-   for(const y0 of [.42,.91])m.box(u+step/2,(y+h)/2+y0,0,length+.021,.119,.091,white,0,0,pitch)
+  b.box(u+step/2,(y+h)/2+(uphill?-.115:.19),0,length+.02,uphill?.58:1.14,uphill?.4:.63,stone(uphill?0x85857b:0x575652),0,0,pitch)
+  const base=uphill?.17:.86,top=base+.831,v=u+step
+  m.box(u,y+base+.367,0,.104,.911,.104,white)
+  // Double-sided boards follow the posts, with a thin continuous cap.
+  for(const lift of [.063,.304,.545]){
+   const l=y+base+lift,r=h+base+lift
+   m.quad([u,l,.061],[v,r,.061],[v,r+.17,.061],[u,l+.17,.061],white)
   }
+  m.quad([u,y+top,.091],[v,h+top,.091],[v,h+top,-.083],[u,y+top,-.083],white)
+  m.quad([u,y+top-.035,.091],[v,h+top-.035,.091],[v,h+top,.091],[u,y+top,.091],white)
  }
- if(rails)return
+ if(uphill)return
  const colors=[0x807b70,0x716e68,0x898785,0x666563,0x777772,0x8b877f]
  for(let row=0;row<3;row++){
   let i=0,y=row===0?-.06:row===1?.346:.733
@@ -154,33 +159,54 @@ function paths(g,ground){
   [.8,-32.2,-31.04],[8.62,-32.08,-31.17],[10.76,-31.71,-31.52]],grass)
 }
 
+// OSM way 608336480 passes under a white gabled gateway. The two
+// granite piers straddle the full width of the gravel at the lane seam.
 function gate(g,ground){
+ const y=ground(gateX,gateZ),b=g.local(gateX,y,gateZ),f=b.near(90)
+ const roof=b.finish(tiles,[3.6,0,0],[0,0,3.1])(slate)
+ const rise=.83,run=2.24,slope=Math.atan(rise/run)
  for(const s of sides){
-  const x=gateX+.15*s,z=gateZ+1.68*s,y=ground(x,z)
-  const post=g.local(x,y,z)
-  post.box(0,.565,0,.65,1.61,.65,stone(0x878580))
-  post.box(0,1.384,0,.75,.161,.75,stone(0x636362))
-  post.box(0,.132,0,.771,.336,.771,stone(0x747471))
-  const leaf=post.local(0,0,-s*.37,.127*s)
-  for(const h of [.25,1])leaf.box(.65,h,0,1.32,.053,.064,iron)
-  for(let i=0;i<10;i++){
-   const h=1.03+.094*Math.cos(i*Math.PI/9)
-   leaf.box(.14*i,.155+h/2,0,.031,h,.031,iron)
+  const x=.15*s,z=1.68*s,base=ground(gateX+x,gateZ+z)-y-.26
+  b.box(x,(2.32+base)/2,z,1.39,2.32-base,.66,stone(0x777976))
+  b.box(x,2.3,z,1.53,.128,.76,stone(0x99988e))
+  b.box(x,2.413,z,1.89,.145,.25,white)
+  b.box(0,2.4+rise/2,s*run/2,2.22,.141,Math.hypot(run,rise)+.07,roof,0,s*slope)
+  b.tri([s*.918,2.39,-s*run],[s*.918,3.22,0],[s*.918,2.39,s*run],white)
+  b.box(s*.925,2.36,0,.125,.135,4.27,white)
+  for(const side of sides)f.box(s*1.104,2.773,side*run/2,.059,.132,Math.hypot(run,rise)+.075,white,0,side*slope)
+ }
+ b.box(0,3.293,0,2.3,.113,.17,iron)
+}
+
+// Sight lines from the May 2025 road panoramas put the tall, tapered
+// monument on the grass at the fork of ways 608336295 and 608336277.
+function obelisk(g,ground){
+ const x=-62.93,z=-14.31,b=g.local(x,ground(x,z),z,-.1),f=b.near(90)
+ b.box(0,-.025,0,3.06,.85,2.79,stone(0x686762))
+ b.box(0,.428,0,3.12,.099,2.85,stone(0x858479))
+ const granite=stone(0x949591)
+ for(let i=0;i<4;i++){
+  const side=b.local(0,0,0,i*Math.PI/2)
+  side.quad([-.291,.47,.291],[.291,.47,.291],[.19,5.14,.19],[-.19,5.14,.19],granite,[.79,.79,1,1])
+  side.tri([-.19,5.14,.19],[.19,5.14,.19],[0,5.22,0],granite)
+ }
+ for(const s of sides){
+  for(const t of sides)b.box(1.39*s,.737,1.25*t,.137,.54,.137,granite)
+  for(const [a,d] of [[1.39,0],[0,1.25]]){
+   const mid=[1.39*s-a*s,.766,1.25*s-d*s]
+   for(const t of sides)f.rod(mid,[mid[0]+a*t,.953,mid[2]+d*t],.014,iron,4)
   }
-  const f=leaf.near(90)
-  for(const h of [.25,1])f.rod([0,h-.082,0],[0,h+.082,0],.048,iron)
-  f.box(.63,.631,0,1.45,.036,.041,iron,0,0,.535)
  }
 }
 
-// Lidén records one war memorial at the gate and three other stones
-// outside it. Silhouettes, plaques and exact positions are interpretive.
+// Lidén records four memorials. Keep faces anonymous. The narrow stones
+// stand by the gate, with one on the inner lawn and a low one outside.
 function memorials(g,ground){
+ obelisk(g,ground)
  const stones=[
-  [-31.31,-7.91,-.51, .45,2.47,.21,0x848685],
-  [-36.14,-8.29,-.46, .68,1.23,.32,0x686a68],
-  [-36.98,-2.06, 2.83,.49,2.11,.25,0x828078],
-  [-39.3,-3.05, 3.02,.37,2.61,.22,0x716d69]
+  [-27.39,-7.64,-.51,.33,2.31,.21,0x848685],
+  [-35.44,-7.19,-.46,.41,2.86,.28,0x837e73],
+  [-35.58,-2.09, 2.83,.67,1.22,.32,0x646761]
  ]
  for(const [x,z,yaw,w,h,d,c] of stones){
   const b=g.local(x,ground(x,z),z,yaw),f=b.near(90)
@@ -188,7 +214,7 @@ function memorials(g,ground){
   b.box(0,.225,0,2*w+.21,.095,2*d+.22,stone(0x79796f))
   slab(b,[[w,.19],[w*.78,h*.88],[.15*w,h],[-.72*w,h*.925],[-w,.19]],d,stone(c))
   b.box(0,.57*h+.073,d+.017,w*1.07,.316*h,.045,0x514936)
-  flowers(f.local(0,.042,d+.063),1.54*w,0xe7dfc7)
+  flowers(f.local(0,.042,d+.063),1.54*w,h>2.5?0xb74d5c:0xe7dfc7)
   for(const u of sides)for(const v of sides){
    const X=.436*w*u,Y=.57*h+.073+.126*h*v
    f.quad([X-.014,Y-.014,d+.044],[X+.014,Y-.014,d+.044],
@@ -198,38 +224,52 @@ function memorials(g,ground){
 }
 
 function mortuary(g,ground){
- // OSM 920037728 west of the nave. Keep the opening towards the path.
- const x=-19.896,z=8.072,y=ground(x,5.62)+.124
+ // OSM 920037728. Kartverket DOM rises from ~14.7 m at the low
+ // eave to 15.9 m at the bank. The open path in front sits at 12.2 m.
+ const x=-19.896,z=8.072,y=ground(x,5.62)+.117
  const a=g.local(x,y,z,-.04),f=a.near(90)
- const door=a.finish(wood,[0,0,2.6],[2.6,0,0])(0x78583d)
- a.box(0,1.01,0,9.93,3.26,4.914,stone(0xb8b4a9))
- a.box(0,2.65,0,10.39,.224,5.51,slate)
- a.box(0,2.78,0,10.26,.14,5.38,0x6b7954)
- a.box(0,1.16,-2.49,2.74,2.36,.135,stone(0x7c7970))
- a.box(0,-.134,-2.648,2.89,.268,.53,stone(0x958e80))
- f.box(0,2.42,-2.63,3.15,.088,.536,slate)
+ const wall=a.finish(wood,[0,3.1,0],[3.2,0,0])(white)
+ const door=a.finish(wood,[2.64,0,0],[0,2.6,0])(0xd9d9cf)
+ const roof=a.finish(tiles,[4.21,0,0],[0,0,3.25])(0x746f64)
+ const pitch=.237,rise=v=>2.94+pitch*v
+ a.box(0,.867,0,9.93,2.974,4.914,stone(0xa09d93))
+ a.box(0,1.241,-2.456,9.92,2.228,.074,wall)
+ const rear=rise(2.457)
+ a.quad([-4.965,2.354,2.457],[4.965,2.354,2.457],
+  [4.965,rear,2.457],[-4.965,rear,2.457],stone(0x98968b))
  for(const s of sides){
-  a.box(s*.608,1.13,-2.554,1.19,2.26,.114,door)
-  a.box(s*3.17,1.65,-2.487,1.86,.644,.105,0x6b6e66)
-  a.box(s*3.17,1.65,-2.54,1.71,.51,.067,glass(0x424c4f))
-  f.box(s*3.17,1.65,-2.59,.066,.54,.054,white)
-  f.box(s*3.17,1.33,-2.59,1.95,.078,.199,stone(0x929189))
-  f.box(s*.119,1.03,-2.639,.043,.37,.082,0xb9995d)
-  f.box(s*.608,.11,-2.62,1.175,.18,.032,0x686b66)
-  f.box(s*1.253,1.134,-2.62,.091,2.28,.116,0x4a3f36)
-  f.box(s*4.785,1.17,-2.507,.092,2.82,.092,iron)
-  // Bank the turf up against the flanks below the sod roof.
+  const u=s*4.965
+  a.tri([u,2.354,-2.457],[u,rise(2.457),2.457],[u,2.354,2.457],stone(0xa09d93))
+  a.box(u,rise(0),0,.092,.184,5.61,white,0,-Math.atan(pitch))
+ }
+ a.box(0,3.034,0,10.34,.204,5.65,roof,0,-Math.atan(pitch))
+ a.box(0,rise(-2.72),-2.73,10.38,.166,.115,white)
+ a.box(0,rise(2.72),2.73,10.38,.16,.115,slate)
+ f.rod([-5.18,2.31,-2.83],[5.18,2.31,-2.83],.065,iron)
+ // Single small hood visible on the western half of the sloping roof.
+ a.box(-2.03,rise(.44)+.327,.44,.31,.435,.32,iron)
+ a.box(-2.03,rise(.44)+.55,.44,.48,.077,.47,0x9a9c98)
+ a.box(0,1.124,-2.509,2.685,2.255,.081,stone(0x76786f))
+ a.box(0,-.133,-2.676,2.89,.266,.54,stone(0x958e80))
+ for(const s of sides){
+  a.box(s*.624,1.098,-2.567,1.228,2.196,.106,door)
+  f.box(s*.119,1.03,-2.655,.043,.37,.082,iron)
+  f.box(s*.624,.096,-2.625,1.216,.148,.023,0x858681)
+  f.box(s*1.284,1.13,-2.615,.089,2.26,.106,white)
+  f.rod([s*4.802,2.31,-2.83],[s*4.802,2.07,-2.558],.047,iron)
+  f.rod([s*4.802,2.07,-2.558],[s*4.802,-.35,-2.558],.047,iron)
+  // Carry the earth high against the flanks and the back wall.
   const point=(u,v,h)=>{
    const X=x+s*u*Math.cos(.04)-v*Math.sin(.04),Z=z+s*u*Math.sin(.04)+v*Math.cos(.04)
    return [s*u,h??ground(X,Z)-y-.065,v]
   }
   const rings=[
    [point(4.94,-2.36),point(5.18,-2.36)],
-   [point(4.94,-1.45,.29),point(5.72,-1.61)],
-   [point(4.94,.28,1.04),point(6.18,-.08)],
-   [point(4.94,2.42,1.72),point(6.37,2.56)],
-   [point(3.64,2.42,1.84),point(4.08,3.53)],
-   [point(0,2.42,1.98),point(0,3.6)]
+   [point(4.94,-1.45,.61),point(5.72,-1.61)],
+   [point(4.94,.28,1.91),point(6.18,-.08)],
+   [point(4.94,2.42,2.79),point(6.37,2.56)],
+   [point(3.64,2.42,3.02),point(4.08,3.53)],
+   [point(0,2.42,3.09),point(0,3.6)]
   ]
   for(let i=1;i<rings.length;i++){
    const verts=[rings[i-1][0],rings[i][0],rings[i][1],rings[i-1][1]]
@@ -244,7 +284,7 @@ export function yard(g,ground){
  const random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)
  // Turn the northeastern wall along the lip of the bank, keeping the
  // steep cut down to the ferry parking area clear of railings and graves.
- const nw=[-39.07,-51.4],ne=[14.4,-39.1],se=[18.19,7.53],sw=[-32.7,10.08]
+ const nw=[-39.07,-51.4],ne=[16.36,-39.1],se=[16.96,7.53],sw=[-32.7,10.08]
  fence(g,ground,nw,[2,-50.9],false,random)
  fence(g,ground,[2,-50.9],[8.9,-39.1],false,random)
  fence(g,ground,[8.9,-39.1],ne,false,random)

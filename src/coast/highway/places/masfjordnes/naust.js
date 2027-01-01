@@ -33,13 +33,36 @@ function gates(f,w,h,color,trim,open=false){
  }
 }
 
-function shed(g,id,y,h,rise,color,roof,trim,open=false){
+// Let the last riser meet the earth even where the bank drops away from
+// the threshold. Keep a full-width top tread for the double barn door.
+function steps(f,height,width){
+ const level=(x,z)=>{
+  const p=f.local(x,0,z)
+  return height(p.x,p.z)-p.y
+ }
+ let n=1
+ while(n<5&&level(0,.49+.33*(n-1))<-.17*(n+1))n++
+ const rise=Math.max(.06,Math.min(.17,-level(0,.49+.33*(n-1))/(n+1)))
+ for(let i=0;i<n;i++){
+  const far=.5+.33*i,top=-(i+1)*rise,depth=i?.33:.5
+  const bottom=Math.min(top-.25,level(-width/2,far)-.24,level(width/2,far)-.24)
+  f.near(300).box(0,(top+bottom)/2,far-depth/2,width,top-bottom,depth,masonry(0x9b978f))
+ }
+}
+
+function shed(g,height,id,y,h,rise,color,roof,trim,open=false){
  const {x,z,w,d,yaw}=parcel(id),b=g.local(x,y,z,yaw),a=w/2,r=d/2
- const m=b.near(300),peak=h+rise,angle=atan2(rise,r),run=r+.25
+ const m=b.near(300),peak=h+rise,angle=atan2(rise,r),run=r+(id===920037978?.15:.25)
  const span=run/cos(angle),eave=peak-span*sin(angle),mid=(peak+eave)/2
  const barn=id===920039437
- const footing=id===920037980?2.32:1.62
- if(!barn)b.box(0,-footing/2,0,w+.034,footing,d+.034,masonry(0x888881))
+ if(!barn){
+  let footing=.43
+  for(const [u,v] of [[-a,-r],[-a,r],[a,r],[a,-r],[-a,0],[a,0],[0,r],[0,-r]]){
+   const p=b.local(u,0,v)
+   footing=Math.max(footing,y-height(p.x,p.z)+.36)
+  }
+  b.box(0,-footing/2,0,w+.034,footing,d+.034,masonry(0x888881))
+ }
  for(const s of both){
   const end=b.local(s*a,0,0,s*PI/2),side=b.local(0,0,s*r,s<0?PI:0)
   const siding=boards(end)(color)
@@ -65,11 +88,7 @@ function shed(g,id,y,h,rise,color,roof,trim,open=false){
   panel(back,u,1.075,.045,barn?2.76:1.18,2.15,trim)
   panel(back,u,1.037,.069,barn?2.52:.97,2.074,boards(back)(barn?0x724336:0x504842))
   back.near(90).box(barn?.13:u+.338,1.08,.107,.107,.036,.089,galv)
-  const steps=barn?3:id===920037980?2:1
-  for(let i=0;i<steps;i++){
-   const top=-(i+1)*(barn?.143:steps===2?.128:.105)
-   back.near(300).box(u,top-.412,.281+.34*i,barn?3.15:1.39,.824,i?.348:.561,masonry(0x9b978f))
-  }
+  steps(back.local(u,0,0),height,barn?3.15:1.39)
   if(!barn)windows(back.near(300),1.01,1.47,0,1,.83,2,trim)
  }
  return {b,front,back,a,r}
@@ -105,9 +124,10 @@ function slip(f,height,w,run){
  }
  const [a,b,c,d]=prev
  f.quad(b,d,c,a,stone)
- for(const s of both){
-  f.near(300).box(s*w*.316,-drop/2+.036,run/2,.152,.094,length,0x6a6051,0,angle)
- }
+ // End the runners just short of the door leaves at the top of the slip.
+ const inset=.18
+ for(const s of both)f.near(300).box(s*w*.316,-drop/2+.036-inset*sin(angle)/2,
+  run/2+inset*cos(angle)/2,.152,.094,length-inset,0x6a6051,0,angle)
  for(let i=1;i<run*1.42;i++){
   const t=i/(run*1.42)
   f.near(90).box(0,-drop*t+.088,t*run,w*.777,.058,.135,pine,0,angle)
@@ -130,16 +150,17 @@ function landing(f,height,run,variant){
   const u=-.45,z=stern-4.31*end
   m.box(u,.147,z,.139,.345,.149,tar)
   m.box(u,.291,z,.145,.073,.34,galv)
-  f.near(90).rod([u,.26,z],[x+(end?.303:.722),(end?.745:.53)-f.y,z+(end?-.01:-.12)],.021,0x685948,4)
+  f.near(90).rod([u,.26,z],[x+(end?.42:.76),(end?.745:.53)-f.y,z+(end?-.01:-.12)],.021,0x685948,4)
  }
  const ladder=f.near(90).local(-.731,0,stern-1.77)
+ const rungs=Math.ceil((f.y+.42)/.294)
  for(const s of both){
   const z=s*.224
-  ladder.rod([0,-1.87,z],[0,.479,z],.029,galv,4)
+  ladder.rod([0,-.294*rungs-.09,z],[0,.479,z],.029,galv,4)
   ladder.rod([0,.479,z],[.322,.479,z],.029,galv,4)
   ladder.rod([.322,.479,z],[.322,0,z],.029,galv,4)
  }
- for(let i=1;i<=6;i++)ladder.rod([0,-.294*i,-.224],[0,-.294*i,.224],.023,galv,4)
+ for(let i=1;i<=rungs;i++)ladder.rod([0,-.294*i,-.224],[0,-.294*i,.224],.023,galv,4)
 }
 
 function ring(g,x,y){
@@ -154,28 +175,32 @@ function ring(g,x,y){
 }
 
 function inlet(g,height){
- // On the north bank the long wall faces the cove.
- const {b,r,front,back}=shed(g,920037978,2.18,3.59,1.88,0xe4deca,0x93473a,0xf4f1e8)
+ // Kartverket 1 m DOM cross sections put the two roof crests at about
+ // 6.94 and 6.39 m. The long shed has a much lower eave over its slip.
+ const {b,r,front,back}=shed(g,height,920037978,2.10,2.15,2.57,0xe4deca,0x93473a,0xf4f1e8)
  const south=b.local(0,0,r)
- gates(south.local(-2.13,0,0),3.42,2.68,0x516465,0x415254)
+ gates(south.local(-2.13,0,0),3.42,1.70,0x516465,0x415254)
  slip(south.local(-2.13,0,0),height,3.43,7.59)
- windows(south.near(300),1.49,1.69,0,1.81,1.13,3,lime)
- ring(south,3.02,1.59)
- panel(south,4.06,1.093,.062,1.01,2.186,boards(south)(0x4a605c))
+ windows(south.near(300),1.49,1.17,0,1.81,.86,3,lime)
+ ring(south,3.02,1.21)
+ panel(south,4.06,.92,.062,1.01,1.84,boards(south)(0x4a605c))
  landing(south.local(4.06,0,0),height,10.62,1)
  const north=b.local(0,0,-r,PI)
- panel(north,-2.67,1.061,.049,1.02,2.122,boards(north)(0x4a605c))
- north.near(300).box(-2.67,-.258,.25,1.27,.337,.5,masonry(0x95908a))
- windows(north.near(300),1.64,1.69,0,1.81,1.13,3,lime)
- for(const end of [front,back])windows(end.near(300),0,3.79,0,1.25,.99,2,lime)
- const small=shed(g,920037980,1.44,2.83,1.83,0x945032,0x595756,0xc7bda9)
+ panel(north,-2.67,.92,.049,1.02,1.84,boards(north)(0x4a605c))
+ steps(north.local(-2.67,0,0),height,1.27)
+ windows(north.near(300),1.64,1.17,0,1.81,.86,3,lime)
+ for(const end of [front,back])windows(end.near(300),0,2.99,0,1.25,.99,2,lime)
+ const small=shed(g,height,920037980,1.44,3.23,1.60,0x945032,0x595756,0xc7bda9)
  gates(small.front.local(.41,0,0),2.87,2.28,0x693a28,0xc7bda9)
  slip(small.front.local(.41,0,0),height,2.94,6.88)
  windows(small.front.near(300),0,3.056,0,.77,.68,1,lime)
 }
 
 function barn(g,height){
- const {b,front,a,r}=shed(g,920039437,2.25,4.27,2.22,0x8c3e32,0x464445,0xe3d8c1)
+ // The western barn sits on the low rock shelf. The DOM gives a 39°
+ // pitch with a crest near 6.74 m, well below the municipal building.
+ const sill=parcel(920039437).level+.24
+ const {b,front,a,r}=shed(g,height,920039437,sill,2.32,2.785,0x8c3e32,0x464445,0xe3d8c1)
  // The bank falls away under the western end. Tie the piles back to
  // the stone footing with three deep beams beneath the floor.
  b.box(a*.4,-1.34,0,a*1.21,2.54,2*r,masonry(0x7d7971))
@@ -186,15 +211,15 @@ function barn(g,height){
   b.near(300).rod([-a+.22,-1.56,z],[-a*.64,-.413,z],.102,pine,4)
  }
  const f=front.near(300)
- for(const x of [-1.99,1.99])windows(f,x,1.89,0,1.1,.866,2,lime)
- for(const x of [-3.34,-.24,2.86])windows(b.near(300),x,2.14,r,.886,.94,2,lime)
- panel(front,0,4.18,.039,1.95,2.17,lime)
- panel(front,0,4.18,.067,1.74,2,boards(front)(0x65392e))
- panel(f,0,4.18,.085,.027,2,tar)
- for(const x of [-.651,.651])for(const y of [3.41,4.95])panel(f,x,y,.101,.49,.067,iron)
- f.box(0,5.48,.611,.196,.236,1.58,tar)
- f.rod([0,5.49,1.314],[0,5.066,1.314],.025,iron)
- f.rod([-.069,5.066,1.314],[.069,5.066,1.314],.119,tar,8)
+ for(const x of [-1.99,1.99])windows(f,x,1.32,0,1.1,.866,2,lime)
+ for(const x of [-3.34,-.24,2.86])windows(b.near(300),x,1.29,r,.886,.94,2,lime)
+ panel(front,0,3.08,.039,1.76,1.91,lime)
+ panel(front,0,3.08,.067,1.58,1.75,boards(front)(0x65392e))
+ panel(f,0,3.08,.085,.027,1.75,tar)
+ for(const x of [-.57,.57])for(const y of [2.45,3.71])panel(f,x,y,.101,.44,.067,iron)
+ f.box(0,4.32,.611,.196,.236,1.58,tar)
+ f.rod([0,4.33,1.314],[0,3.91,1.314],.025,iron)
+ f.rod([-.069,3.91,1.314],[.069,3.91,1.314],.119,tar,8)
 }
 
 function row(g,height){
@@ -207,17 +232,19 @@ function row(g,height){
  ]
  for(const [id,y,paint,door,roof,run] of sites){
   const open=id===920039989
-  const {front}=shed(g,id,y,3.364,2.36,paint,roof,lime,open)
+  const {front,a,r}=shed(g,height,id,y,3.364,2.36,paint,roof,lime,open)
   gates(front,3.48,2.65,door,lime,open)
   windows(front.near(300),0,3.923,0,1.51,1.11,2,lime)
   slip(front,height,3.33,run)
   if(open){
-   const m=front.near(300)
-   panel(front,0,1.45,-10.54,7,2.9,boards(front)(0x43392f))
-   m.quad([-3.49,.012,0],[-3.49,.012,-10.51],[3.49,.012,-10.51],[3.49,.012,0],deck(m),[.7,.17,.17,.7])
-   m.box(0,2.96,-5.15,7,.124,10.27,0x503e31)
+   const m=front.near(300),depth=2*a-.07
+   panel(front,0,1.45,-depth,2*r,2.9,boards(front)(0x43392f))
+   m.quad([-r,.012,0],[-r,.012,-depth],[r,.012,-depth],[r,.012,0],deck(m),[.7,.17,.17,.7])
+   m.box(0,2.96,-a,2*r,.124,2*a-.03,0x503e31)
+   // Recess the door jambs to meet the first overhead beam.
+   for(const s of both)m.box(s*1.817,1.37,-.115,.154,2.74,.238,boards(m)(pine))
    for(const z of [-.18,-2.56,-4.94,-7.32]){
-    m.box(0,2.818,z,7,.202,.179,pine)
+    m.box(0,2.818,z,2*r,.202,.179,pine)
     if(z===-.18)continue
     m.box(0,.139,z,2.082,.276,.233,tar)
     for(const s of both)m.box(s*.522,.395,z,.61,.281,.181,pine,0,0,s*.415)

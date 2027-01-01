@@ -1,3 +1,4 @@
+import {matreOpen} from './places/matre/flow.js'
 import * as T from '../../../vendor/three/three.module.js'
 import {getJSON} from '../../sites.js'
 import {upland} from '../terrain/horizon.js'
@@ -125,7 +126,7 @@ export async function highway(ctx){
  for(let k=0;k<xyz.length;k++)base[k]=xyz[k]*.01
  const prior=estuaries(base,indices,data)
  const survey=bergenTerrain(prior,{pos662,idx662,tiles:south.tiles,remove:south.remove,
-  horizon:data.hills.horizon,offset:prior.idx.length-idx661.length},bergen)
+  horizon:data.hills.horizon,offset:prior.offset??prior.idx.length-idx661.length},bergen)
  const rim=ctx.coast.getObjectByName('Duesund · Masfjorden ridges').geometry
  const extended=austfjordTerrain(survey,connector,{pos663,idx663,tiles:fv.tiles,remove:fv.remove,
   offset:survey.idx.length-idx662.length,rim})
@@ -191,6 +192,7 @@ export async function highway(ctx){
  parts.push(settlements,osteroyLakes(ctx,height),sotraLakes(ctx,height))
  const trees=forest(ctx,mesh,allRoads,village.objects,(x,y,z)=>ctx.bergen?.contains(x,z)||use(x,y,z)||verges.cleared(x,z)||
   settlements.cleared(x,z)||
+  (x>14930&&x<16020&&z< -6820&&z> -7835&&matreOpen(x,z))||
   (x>1000&&x<2200&&z>3700&&z<6500&&southCleared(x,z))||
   (x>1000&&x<10200&&z>3700&&z<16200&&hamletClear(x,z))||
   (x>16385&&x<16483&&z> -3697&&z< -3498)||

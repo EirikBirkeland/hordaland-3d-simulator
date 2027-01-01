@@ -1,4 +1,5 @@
-import {wood,zinc,concrete,glass} from '../../../village/finishes.js'
+import * as T from '../../../../../vendor/three/three.module.js'
+import {wood,concrete} from '../../../village/finishes.js'
 import {approachSignal} from '../../../boats/crossing.js'
 import {southRamp,spanHeight,forecourt,queueEntry,pierRoad,serviceLoop,moleRoad} from './slip.js'
 import {service} from './service.js'
@@ -139,16 +140,17 @@ function linkspan(ctx,g,height){
  for(const z of [-5,-18])pile(ctx,g.local(7.5,0,z),height,true)
 }
 
-function lamp(ctx,g){
- block(ctx,g,.34,.34,g.y,g.y+7.6)
- const m=g.near(300)
- g.box(0,.14,0,.5,.28,.5,cast)
- g.rod([0,.28,0],[0,7.6,0],.084,steel,8)
- m.rod([0,.28,0],[0,1.42,0],.113,iron,8)
- g.box(0,7.48,0,1.49,.09,.1,iron)
- for(const s of [-1,1]){
-  g.box(.49*s,7.5,.15,.53,.4,.17,iron,.33*s,.71)
-  m.box(.51*s,7.43,.222,.45,.31,.046,0xeee7cc,.33*s,.71)
+// NVDB ferry lighting points, a single head on the queue bend and
+// two back-to-back pairs on the secondary quay. Heights above datum.
+function lamp(ctx,g,top,twin){
+ const f=g.near(650),h=top-f.y
+ block(ctx,f,.19,.19,f.y-.18,top+.08)
+ f.rod([0,-.22,0],[0,h,0],.072,steel,8)
+ f.near(300).rod([0,-.22,0],[0,1.61,0],.103,steel,8)
+ for(const k of twin?[-1,1]:[1]){
+  f.rod([0,h-.05,0],[k*.42,h,0],.039,steel)
+  f.box(.55*k,h,0,.62,.132,.25,0xb5babc,0,0,k*.099)
+  f.near(300).box(.58*k,h-.068,0,.47,.029,.21,0xeee7cc,0,0,k*.099)
  }
 }
 
@@ -193,69 +195,93 @@ function ledge(ctx,g,s){
  g.rod([x,2.52,-2.78],[x,2.62,-2.78],.26,gold,10)
  for(let i=-1;i<=2;i++)m.box(s*1.68,2.54,i*1.51,.065,1.08,.065,iron)
  for(const y of [2.54,3.08])m.box(s*1.68,y,.755,.064,.06,4.59,steel)
- if(s===1){
-  lamp(ctx,g.local(.78,2,.55,Math.PI))
-  lifebuoy(m.local(1.54,2.76,1.68,-Math.PI/2))
+ if(s===-1){
+  lifebuoy(m.local(-1.54,2.76,1.68,Math.PI/2))
  }
  else{
   block(ctx,g,1.55,.76,top,top+1.49)
   g.box(0,2.71,0,1.55,1.42,.76,steel)
   g.box(0,3.45,0,1.64,.083,.83,iron)
   for(const k of [-1,1]){
-   m.box(.378*k,2.75,-.39,.716,1.24,.054,0x778580)
-   for(let i=0;i<5;i++)n.box(.378*k,3.01+.059*i,-.439,.55,.027,.05,iron)
+   m.box(.378*k,2.75,.39,.716,1.24,.054,0x778580)
+   for(let i=0;i<5;i++)n.box(.378*k,3.01+.059*i,.439,.55,.027,.05,iron)
   }
  }
 }
 
-// On the seaward verge, keep the waiting room open towards the lanes.
-function hut(ctx,g,open){
- const m=g.near(300),n=g.near(95),a=open?1.84:2.4,b=open ? .96 : 1.37
- const red=0x994439,panels=g.finish(wood,[2.86,0,0],[0,2.4,0])(red)
- const roof=g.finish(zinc,[2.96,0,0],[0,0,2.1])(0x434c50)
- m.shadow(0,.008,0,2*a+1.07,2*b+.92,.4)
- g.box(0,-.146,0,2*a+1.5,.292,2*b+1.03,cast)
- deck(ctx,g,2*a+1.5,2*b+1.03,g.y,.292)
- if(open){
-  block(ctx,g.local(0,0,-b),2*a,.12,g.y,g.y+2.42)
-  block(ctx,g.local(0,0,-.587),3.16,.55,g.y,g.y+.49)
-  for(const side of [-1,1])block(ctx,g.local(a*side,0,0),.12,b*2,g.y,g.y+2.42)
- }else block(ctx,g,2*a,2*b,g.y,g.y+2.84)
- g.box(0,1.21,-b,2*a,2.42,.12,panels)
- for(const s of [-1,1]){
-  const end=g.local(a*s,0,0,s*Math.PI/2)
-  end.box(0,1.21,0,2*b,2.42,.11,end.finish(wood,[2.7,0,0],[0,2.4,0])(red))
-  end.tri([-b,2.41,.055],[b,2.41,.055],[0,2.42+b*.49,.055],red)
-  for(const k of [-1,1])g.box(a*s,1.2,b*k,.161,2.4,.167,paint)
-  const pitch=s*Math.atan(.49),r=b+.3,y=2.45+.49*(b-r*.5)
-  g.box(0,y,s*r*.5,2*a+.57,.137,r/Math.cos(pitch)+.04,roof,0,pitch)
-  for(const k of [-1,1])m.box(k*(a+.295),y,s*r*.5,.061,.185,r/Math.cos(pitch),paint,0,pitch)
-  m.rod([-a-.31,2.26,s*(r+.06)],[a+.31,2.26,s*(r+.06)],.055,steel)
-  m.rod([a-.16,2.26,s*(r+.06)],[a-.16,2.01,s*(b+.13)],.047,steel)
-  m.rod([a-.16,2.01,s*(b+.13)],[a-.16,.08,s*(b+.13)],.047,steel)
- }
- g.box(0,2.54+b*.49,0,2*a+.65,.078,.19,iron)
- if(open){
-  g.box(0,2.26,b,2*a,.17,.155,paint)
-  for(const x of [-1.22,1.22])m.box(x,.21,-.587,.091,.42,.5,iron)
-  for(let i=0;i<5;i++)m.box(0,.455,-.807+i*.112,3.16,.071,.098,0xb6865a)
-  // Paper timetables in a glazed notice case.
-  m.box(0,1.42,-b+.12,1.62,1.13,.12,iron)
-  m.box(0,1.42,-b+.19,1.53,1.03,.04,0x34617c)
-  for(const u of [-.47,0,.47]){
-   m.box(u,1.35,-b+.224,.426,.758,.018,paint)
-   for(let i=0;i<10;i++)n.box(u,1.06+.064*i,-b+.239,.354,.016,.009,0x707e84)
+// NVDB 339497753, wooden shelter beside the secondary quay road.
+// The open side faces the loop. Looking through the other three walls,
+// the fjord should remain visible between the blue crossbars.
+function shelter(ctx,lot){
+ const f=lot.local(133.68,.052,901.04,.519)
+ const a=1.63,b=.91,blue=0x2c5971,trim=0xaaa496
+ const m=f.near(300),n=f.near(95)
+ const slab=f.local(0,0,.67)
+ slab.box(0,-.29,0,3.73,.58,3.72,cast)
+ deck(ctx,slab,3.73,3.72,f.y,.58)
+ m.shadow(0,.007,0,3.69,2.35,.35)
+ const panes=[],indices=[]
+ function wall(g,half,posts){
+  block(ctx,g,2*half+.1,.1,f.y,f.y+2.22)
+  const l=g.local(-half,0,0),r=g.local(half,0,0),i=panes.length/3
+  panes.push(l.x,.08,l.z,r.x,.08,r.z,r.x,2.19,r.z,l.x,2.19,l.z)
+  indices.push(i,i+1,i+2,i,i+2,i+3)
+  for(const y of [.08,.78,1.5,2.19])g.box(0,y,0,2*half,.061,.068,blue)
+  for(const x of posts){
+   g.box(x,1.13,0,.091,2.26,.091,blue)
+   g.near(95).box(x,.062,0,.106,.124,.106,iron)
   }
- }else{
-  g.box(0,1.21,b,2*a,2.42,.12,panels)
-  m.box(-1.34,1.09,b+.09,1.16,2.18,.085,paint)
-  m.box(-1.34,1.05,b+.157,.99,2.09,.064,0x484d49)
-  n.box(-.976,1.02,b+.213,.17,.035,.068,steel)
-  for(const side of [-1,1]){
-   const f=m.local(.717,1.47,b*side,side<0?Math.PI:0)
-   f.box(0,0,.094,2.1,1.19,.128,paint)
-   for(const k of [-1,1])f.box(.481*k,0,.163,.894,1.01,.038,glass(0x3a535d))
-   f.box(0,-.61,.16,2.27,.061,.225,steel)
+ }
+ wall(f.local(0,0,-b),a,[-a,-.54,.54,a])
+ for(const k of [-1,1]){
+  const end=f.local(k*a,0,0,k*Math.PI/2)
+  wall(end,b,[-k*b])
+  end.tri([-1.15,2.2,0],[1.15,2.2,0],[0,3.14,0],0x716655)
+  end.box(0,2.24,0,2.18,.144,.106,0x938e80)
+  const pitch=k*Math.atan2(.99,1.22),d=Math.hypot(1.22,.99)
+  const timber=f.finish(wood,[3.64,0,0],[0,-.99,1.22*k])
+  f.box(0,2.655,k*.61,3.64,.105,d+.05,timber(0x989081),0,pitch)
+  for(const x of [-1.84,1.84])m.box(x,2.65,k*.61,.073,.16,d+.15,trim,0,pitch)
+  for(let i=-11;i<=11;i++)n.box(i*.151,2.698,k*.646,.027,.023,d,trim,0,pitch)
+  f.box(0,2.2,k*1.1,3.68,.153,.083,trim)
+ }
+ f.box(0,3.2,0,3.78,.092,.14,0x777166)
+ // The left end has a narrow return beside the entrance.
+ wall(m.local(-1.34,0,b),.28,[.28])
+ if(ctx?.coast?.add){
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(panes,3))
+  geo.setIndex(indices)
+  geo.computeVertexNormals()
+  const pane=new T.Mesh(geo,new T.MeshPhongMaterial({
+   color:0x9fb4b6,specular:0x758789,shininess:65,transparent:true,
+   opacity:.28,depthWrite:false,side:T.DoubleSide,forceSinglePass:true
+  }))
+  pane.name='Masfjordnes · shelter glazing'
+  pane.position.y=f.y
+  ctx.coast.add(pane)
+ }
+ const bench=m.local(.23,0,-.56)
+ block(ctx,bench,2.32,.43,f.y,f.y+.47)
+ for(const x of [-.85,.85])bench.box(x,.22,0,.074,.44,.36,iron)
+ for(let i=0;i<4;i++)bench.box(0,.446,i*.109-.163,2.32,.05,.098,0x927458)
+}
+
+// The continuous steel barrier breaks at the working slip and the
+// shelter entrance. All sections sit outside the moving lanes.
+function vergeRail(ctx,lot,points){
+ const m=lot.near(390)
+ for(let i=1;i<points.length;i++){
+  const [x,z]=points[i-1],[u,v]=points[i],len=Math.hypot(u-x,v-z)
+  const f=m.local((x+u)/2,0,(z+v)/2,Math.atan2(z-v,u-x))
+  block(ctx,f,len,.18,lot.y-.1,lot.y+.72)
+  f.box(0,.575,0,len+.027,.255,.061,steel)
+  for(const h of [.49,.663])f.near(145).box(0,h,.05,len+.03,.065,.078,0xb9c2bf)
+  const count=Math.ceil(len/3.5)
+  for(let k=0;k<count;k++){
+   const t=(k+.5)/count-.5
+   f.box(t*len,.12,-.088,.12,1.12,.128,0x807b6e)
+   f.near(95).box(t*len,.575,.043,.043,.043,.034,iron)
   }
  }
 }
@@ -317,11 +343,8 @@ function paving(ctx,g){
  }
  stroke(q,[-.6,-3.39],[-.6,6.59],.38)
  for(const [i,z] of [-1.67,1.67,4.93].entries()){
-  number(q.local(-11,0,z),i)
-  for(const x of z>3?[-6]:[-6,-16]){
-   stroke(q,[x-1.57,z],[x+.58,z],.217)
-   q.tri([x+.55,.02,z-.55],[x+.55,.02,z+.55],[x+1.84,.02,z],paint)
-  }
+  number(q.local(-4.15,0,z),i)
+  for(let k=0;k<5;k++)stroke(q,[-1.92,z-1.34+k*.615],[-1.92,z-1.03+k*.615],.118)
   const length=z>3?12:18
   for(const k of [-1,1])q.near(95).box(-1-length/2,.004,z+k*.8,length,.006,.273,0x5b5f5c)
  }
@@ -355,25 +378,16 @@ function paving(ctx,g){
  }
 }
 
-function triangle(ctx,g){
+function grassIsland(g){
  const m=g.near(300)
- const corners=[[129,915.45],[151.7,903.4],[154.36,914.82]]
- for(let i=0;i<3;i++){
-  const [x,z]=corners[i],[u,v]=corners[(i+1)%3]
+ const corners=[[126.1,917.2],[127.05,915.78],[149.86,902.84],[151.33,902.63],
+  [153.83,904.41],[155.32,907.68],[155.8,911.26],[154.77,913.21],
+  [151.64,915.04],[130.4,919.83],[127.4,919.54],[126.24,918.62]]
+ for(let i=0;i<corners.length;i++){
+  const [x,z]=corners[i],[u,v]=corners[(i+1)%corners.length]
   g.tri([145,.19,912],[u,.081,v],[x,.081,z],0x849057,[1.08,.82,.91])
   g.quad([x,.081,z],[u,.081,v],[u,-.14,v],[x,-.14,z],cast)
   stroke(m,[x,z],[u,v],.19,cast)
- }
- lamp(ctx,g.local(147.1,.145,910.2,-1.8))
- block(ctx,g.local(137.73,0,914.14),3.3,.62,g.y,g.y+1.13)
- for(const x of [136.42,139.04]){
-  m.rod([x,.04,914.42],[x,1.13,914.42],.041,steel)
-  m.box(x,.52,914.14,.072,.065,.59,iron)
-  m.box(x,.3,913.92,.081,.49,.077,steel)
- }
- for(let j=0;j<3;j++){
-  m.box(137.73,.75+.158*j,914.34,3.3,.127,.058,0x795d45)
-  m.box(137.73,.584,913.92+.158*j,3.3,.058,.127,0x92745a)
  }
 }
 
@@ -409,24 +423,6 @@ function nameboard(ctx,g,label,ferry=false){
  }
 }
 
-// A low concrete path joins the shelter and service door. Tactile
-// ribs lead across the lowered kerb to the edge of the forecourt.
-function footway(ctx,g){
- const f=g.local(94.26,0,913.14,.055),n=f.near(95)
- f.box(0,-.09,0,13.54,.18,1.91,cast)
- deck(ctx,f,13.54,1.91,f.y,.18)
- for(let i=-3;i<=3;i++){
-  const x=i*1.93
-  f.near(260).box(x,.024,.886,1.916,.071,.139,0xbebeb0)
-  n.box(x+.954,.002,0,.018,.005,1.69,0x737569)
- }
- for(let i=0;i<8;i++){
-  const x=5.11+.189*i
-  n.box(x,.008,0,.176,.015,1.55,0xc3b378)
-  for(const k of [-1,1])n.box(x+k*.042,.021,0,.033,.014,1.53,0xd8c684)
- }
-}
-
 export function quay({ctx,g,height}){
  const site=g.near(1600)
  const slip=site.local(southRamp.x,0,southRamp.z,southRamp.yaw)
@@ -434,12 +430,15 @@ export function quay({ctx,g,height}){
  for(const s of [-1,1])ledge(ctx,slip.local(7.24*s,.08,10.1),s)
  const lot=site.local(0,apron,0)
  paving(ctx,lot)
- footway(ctx,lot)
- hut(ctx,lot.local(98,.14,910.63,.055),false)
- hut(ctx,lot.local(91,.14,911.4,.055),true)
- lamp(ctx,lot.local(85.3,-.05,913,.25))
+ shelter(ctx,lot)
+ vergeRail(ctx,lot,[[66,913.5],[76,913.44],[85,914.13],[99.85,913.88],[105.6,907.56],[109.1,905.6]])
+ vergeRail(ctx,lot,[[124.4,906.64],[126.35,907.09],[132.56,903.52]])
+ vergeRail(ctx,lot,[[136.03,901.64],[150.45,893.32],[157.11,888.91]])
+ lamp(ctx,lot.local(103.61,-.05,906.89,-.83),11.73,false)
+ lamp(ctx,lot.local(131.43,-.05,902.31,.519),11.64,true)
+ lamp(ctx,lot.local(165.31,-.036,889.16,.82),11.71,true)
  nameboard(ctx,lot.local(101.1,-.05,907.24,Math.PI-.16),'MASFJORDNES')
  nameboard(ctx,lot.local(80.8,-.05,912.1,-1.24),'DUESUND',true)
- triangle(ctx,lot)
+ grassIsland(lot)
  service(ctx,site,height)
 }

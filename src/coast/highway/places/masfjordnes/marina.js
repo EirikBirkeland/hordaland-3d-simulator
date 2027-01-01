@@ -5,7 +5,8 @@ const {PI,sin,cos,hypot,atan2}=Math
 const both=[-1,1],galv=0xa6afad,iron=0x394145,rubber=0x2c3132
 const paint=0xeae7d9,orange=0xd95727,float=0x2e495a
 const cast=color=>({layer:concrete,color})
-const gangwayX=-2.77,quayZ=-13,deckY=.496,outerZ=-33.41
+const pierX=-2.55,pierW=4.1,quayZ=-13,deckY=.496,outerZ=-33.41
+const turnX=pierX+pierW/2,run=5.55,first=turnX+run+.4,pitch=3.55
 
 // Narrow rings sweep through the vertical plane parallel to the quay.
 // A dark tread and a recessed bore keep the suspended tyres readable
@@ -71,11 +72,12 @@ export function quay(g){
   g.box(x,-2.08,z,w,3.28,d,cast(0x777872))
  }
  const planks=g.finish(wood,[3.5,0,0],[0,0,4.2])
- g.box(6.25,-.174,-11,74.5,.348,4,planks(0x998975))
- g.box(6.25,-.293,-12.97,74.6,.45,.22,0x75634d)
+ // The timber face stops short of the projecting boathouse shoulder.
+ g.box(2.35,-.174,-11,66.7,.348,4,planks(0x998975))
+ g.box(2.35,-.293,-12.97,66.8,.45,.22,0x75634d)
  // Piles reach below the fitted bed even where it drops to −3 m.
- for(let i=0;i<=18;i++){
-  const x=-30.75+i*74/18
+ for(let i=0;i<=16;i++){
+  const x=-30.75+i*66.2/16
   g.box(x,-.458,-11,.27,.303,3.96,0x605748)
   g.rod([x,-5.9,-12.65],[x,-.347,-12.65],.204,0x504b41,8)
   m.rod([x,-3.12,-12.65],[x,-1.73,-12.65],.215,0x373c34,8)
@@ -93,24 +95,57 @@ export function quay(g){
   }
  }
  for(const x of [-15.92,28.2])ladder(g.local(x,0,-13.083),10)
- rescue(g.local(gangwayX+1.72,0,-12.49))
+ rescue(g.local(turnX+.98,0,-12.49))
+ // Two galvanized rails along the open apron between the lodgings
+ // and the small shop. Leave the ladder mouth accessible.
+ for(const [a,b,count] of [[17.45,27.52,6],[28.88,35.43,4]]){
+  for(let i=0;i<=count;i++){
+   const x=a+(b-a)*i/count
+   m.box(x,.495,-12.81,.058,.99,.061,galv)
+   f.box(x,.018,-12.81,.138,.036,.135,iron)
+  }
+  for(const y of [.515,.972])m.box((a+b)/2,y,-12.81,b-a+.055,.051,.06,galv)
+ }
 }
 
-// The sloping walk joins the stationary quay and floating landing at
-// their upper surfaces. Its rail posts stay vertical on the incline.
+// Kartverket's surface model stays level for about 20 m out from
+// the quay. The drop to the pontoons is across the head of this pier.
+function fixedPier(g,height){
+ const mid=g.near(350),length=quayZ-outerZ
+ const woodDeck=g.finish(wood,[0,0,3.2],[3.6,0,0])
+ g.box(0,-.154,-length/2,pierW,.308,length,woodDeck(0x9b907e))
+ g.box(0,-.244,-length,pierW+.08,.376,.14,0x756753)
+ for(const s of both){
+  g.box(s*1.75,-.416,-length/2,.22,.276,length,0x584e40)
+  mid.box(s*pierW/2,-.196,-length/2,.094,.322,length,0x76644e)
+ }
+ for(let i=0;i<5;i++){
+  const z=-length+.38+i*4.6
+  g.box(0,-.603,z,pierW-.07,.235,.262,0x655848)
+  for(const s of both){
+   const x=s*1.73,p=g.local(x,0,z)
+   const bed=height?Math.min(-2.8,height(p.x,p.z)-p.y-.6):-9
+   g.rod([x,bed,z],[x,-.675,z],.197,0x534b3d,8)
+   mid.rod([x,-2.74,z],[x,-1.86,z],.206,0x383d34,8)
+   mid.rod([x,-1.84,z],[s*.58,-.677,z],.093,0x635745)
+  }
+ }
+}
+
+// Local -Z now points along the transverse arm.
 function gangway(g){
- const m=g.near(350),f=g.near(90),run=12.35,drop=2.17-deckY
+ const m=g.near(350),f=g.near(90),drop=2.17-deckY
  const slope=atan2(drop,run),len=hypot(drop,run)
- const boards=g.finish(wood,[0,.418,3.1],[3.6,0,0])(0xb1a089)
- const h=t=>deckY+(1-t)*drop,z=t=>quayZ-run*t
+ const boards=g.finish(wood,[0,3.1*sin(slope),3.1*cos(slope)],[3.6,0,0])(0xb1a089)
+ const h=t=>deckY+(1-t)*drop,z=t=>-run*t
  g.box(0,h(.5)-.082,z(.5),1.81,.16,len,boards,0,-slope)
  for(const s of both){
   const x=.904*s
   m.box(x,h(.5)-.024,z(.5),.106,.261,len,galv,0,-slope)
-  for(let j=0;j<=6;j++){
-   const t=j/6,u=(j+1)/6
+  for(let j=0;j<=3;j++){
+   const t=j/3,u=(j+1)/3
    m.box(x,h(t)+.541,z(t),.068,1.029,.068,galv)
-   if(j<6)f.rod([x,h(t)+.12,z(t)],[x,h(u)+1.03,z(u)],.023,galv,4)
+   if(j<3)f.rod([x,h(t)+.12,z(t)],[x,h(u)+1.03,z(u)],.023,galv,4)
   }
   for(const y of [.58,1.06])m.rod([x,h(0)+y,z(0)],[x,h(1)+y,z(1)],.042,galv)
   for(const t of [0,1])f.rod([x-.112,h(t),z(t)],[x+.112,h(t),z(t)],.078,iron,8)
@@ -154,41 +189,36 @@ function moored(g,L,variant,offset){
  const boat=g.local(offset,0,z)
  skiff(boat,L,variant)
  for(const s of both){
-  const x=1.24*s
+  const x=1.02*s
   cleat(g,x,outerZ+.14)
   const bow=[offset+L*.056*s,.793,outerZ-.785]
   m.rod([x,deckY+.096,outerZ+.14],bow,.018,0x8a7c68,4)
   const stern=[offset+L*.147*s,.548,z+.051]
-  m.rod([s*2.5,deckY+.095,outerZ-5.79],stern,.016,0x847b66,4)
+  m.rod([s*pitch/2,deckY+.095,outerZ-5.79],stern,.016,0x847b66,4)
   const side=offset+s*(L*.19+.073)
   m.rod([side,.161,z+.32*L],[side,.423,z+.32*L],.086,paint)
   f.rod([side,.423,z+.32*L],[side-.114*s,.55,z+.32*L],.015,iron,4)
  }
 }
 
-// L-shaped pontoon on the water datum. Leave the inshore face free for
-// arrivals, with the fishing boats in the six outer berths.
-export function marina(g){
- const m=g.near(350),landing=g.finish(wood,[0,0,3.16],[3.8,0,0])
- gangway(g.local(gangwayX,0,0))
- g.box(gangwayX,deckY-.152,-28.32,2.16,.304,5.94,landing(0xa39479))
- g.box(gangwayX,.025,-28.36,1.88,.43,5.78,float)
- const first=gangwayX-1.08,plank=g.finish(wood,[3.25,0,0],[0,0,2.4])
- for(const s of both){
-  m.box(gangwayX+s*1.067,.312,-28.32,.088,.184,5.94,galv)
-  m.box(first+15,.303,-32.35+s*1.049,30.55,.173,.091,galv)
- }
- const boats=[[5.41,1,-.36],[6.11,2,.27],[5.06,0,.17],[5.5,4,-.22],[6.35,5,-.43],[5.82,1,.29]]
+// Preserve the six outer berths and the open inshore face.
+export function marina(g,height){
+ const m=g.near(350),plank=g.finish(wood,[3.25,0,0],[0,0,2.4])
+ const boats=[[5.41,1,-.19],[6.11,2,.14],[5.06,0,.17],[5.5,4,-.19],[6.35,5,-.105],[5.82,1,.13]]
+ const last=first+boats.length*pitch,loEdge=first-1,hiEdge=last+.275
+ fixedPier(g.local(pierX,2.17,quayZ),height)
+ gangway(g.local(turnX,0,-32.35,-PI/2))
+ for(const s of both)m.box((loEdge+hiEdge)/2,.303,-32.35+s*1.049,hiEdge-loEdge,.173,.091,galv)
  for(let i=0;i<=boats.length;i++){
-  const x=first+i*5
+  const x=first+i*pitch
   finger(g.local(x,0,outerZ),i===0?-1:i===boats.length?1:0)
   if(i===boats.length)break
-  const lo=x-(i===0?.275:0),hi=x+5+(i===boats.length-1?.275:0)
+  const lo=i===0?loEdge:x,hi=i===boats.length-1?hiEdge:x+pitch
   g.box((lo+hi)/2,deckY-.157,-32.35,hi-lo-.006,.314,2.12,plank(i%2?0xab9a80:0xaf9f86))
-  g.box(x+2.5,.03,-32.35,4.93,.449,1.83,float)
-  moored(g.local(x+2.5,0,0),...boats[i])
+  g.box((lo+hi)/2,.03,-32.35,hi-lo-.11,.449,1.83,float)
+  moored(g.local(x+pitch/2,0,0),...boats[i])
   if(i>0)cleat(g,x,-31.45)
  }
- rescue(g.local(25.03,deckY,-31.62))
- ladder(g.local(first+30.275,deckY,-32.51,-PI/2),4)
+ rescue(g.local(last-1.12,deckY,-31.62))
+ ladder(g.local(hiEdge,deckY,-32.51,-PI/2),4)
 }

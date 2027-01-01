@@ -1,3 +1,4 @@
+import {valley} from './matre/flow.js'
 import {mountains} from './romarheim/terrain.js'
 import {stationGround} from './matre/terrain.js'
 // In these three estuaries the terrain grid samples the river bed at
@@ -29,9 +30,29 @@ export function estuaries(base,indices,data){
  const south=data.roads?.find(r=>r.id===661)
  if(south&&data.hills){
   // Remove replaced survey faces before local edge subdivision.
-  for(const k of data.hills.remove)indices[k+1]=indices[k+2]=indices[k]
+  // The extension skips a bend on the Matre cliff. Its straight edge
+  // bridges two old edges, leaving a triangular opening. Reuse one
+  // discarded face and the three original vertices for both meshes.
+  let seam,west,bend,east
+  const at=(id,x,z)=>abs(base[3*id]-x)<.02&&abs(base[3*id+2]-z)<.02
+  for(const k of data.hills.remove){
+   const b=indices[k+1],c=indices[k+2]
+   if(at(c,15934.3,-7052.2)&&at(b,15979.7,-7024.3)){
+    seam=k
+    bend=c
+    east=b
+   }
+   if(at(b,15934.3,-7052.2)&&at(c,15902.4,-7045.8))west=c
+   indices[k+1]=indices[k+2]=indices[k]
+  }
+  if(seam!==undefined&&west!==undefined)indices.set([west,east,bend],seam)
  }
- return mountains(riverbeds(base,indices,data),data.hills,south)
+ const joined=mountains(riverbeds(base,indices,data),data.hills,south)
+ if(!south||!data.hills)return joined
+ // The school headland crosses the join. Shape the same bank on
+ // both surveys, keeping the Romarheim start for later tile removal.
+ const offset=joined.idx.length-data.hills.idx661.length
+ return {...riverbeds(joined.pos,joined.idx,{tiles:joined.tiles,destinations:[valley]}),offset}
 }
 
 function riverbeds(base,indices,{tiles,destinations,roads}){
@@ -42,7 +63,8 @@ function riverbeds(base,indices,{tiles,destinations,roads}){
  const station=approach&&stationGround(approach)
  for(const pin of station?[...destinations,station]:destinations){
   const path=channels[pin.name]
-  const special=pin===station
+  const special=pin===station||pin===valley
+  const [xmin,xmax,zmin,zmax]=pin.bounds??[15535,15820,-7375,-6800]
   if(!path&&!special)continue
   const start=faces.length
   function point(id){
@@ -58,7 +80,7 @@ function riverbeds(base,indices,{tiles,destinations,roads}){
     const length=hypot(q[0]-p[0],q[2]-p[2])
     if(length<=max(.94,longest))continue
     const x=(p[0]+q[0])*.5,z=(p[2]+q[2])*.5
-    if(special?!station.split(x,z,length):bank(path,x-pin.x,z-pin.z)>length*.5+4)continue
+    if(special?!pin.split(x,z,length):bank(path,x-pin.x,z-pin.z)>length*.5+4)continue
     longest=length
     pair=[i,j,h,x,(p[1]+q[1])*.5,z]
    }
@@ -77,18 +99,21 @@ function riverbeds(base,indices,{tiles,destinations,roads}){
    else {indices[k]=a;indices[k+1]=b;indices[k+2]=c}
   }
   for(const [from,to,x,,z,r] of tiles){
-   if(hypot(x-pin.x,z-pin.z)>r+(special?station.radius:100))continue
+   if(hypot(x-pin.x,z-pin.z)>r+(special?pin.radius:100))continue
    for(let i=from;i<to;i+=3){
     const a=indices[i],b=indices[i+1],c=indices[i+2]
+    // Patches are disjoint, but can share a tile. A slot already
+    // split for a previous patch indexes the extra buffer, not base.
+    if(3*max(a,b,c)>=base.length)continue
     if(!special&&(abs(base[3*a]-pin.x)>130||abs(base[3*a+2]-pin.z)>130))continue
-    if(special&&(max(base[3*a],base[3*b],base[3*c])<15535||min(base[3*a],base[3*b],base[3*c])>15820||
-     max(base[3*a+2],base[3*b+2],base[3*c+2])< -7375||min(base[3*a+2],base[3*b+2],base[3*c+2])> -6800))continue
+    if(special&&(max(base[3*a],base[3*b],base[3*c])<xmin||min(base[3*a],base[3*b],base[3*c])>xmax||
+     max(base[3*a+2],base[3*b+2],base[3*c+2])<zmin||min(base[3*a+2],base[3*b+2],base[3*c+2])>zmax))continue
     split(a,b,c,i)
    }
   }
   for(const [id,[X,y,Z]] of vertices){
    if(special){
-    const h=station.grade(X,y,Z)
+    const h=pin.grade(X,y,Z)
     if(3*id<base.length)base[id*3+1]=h
     else extra[id*3+1-base.length]=h
     continue

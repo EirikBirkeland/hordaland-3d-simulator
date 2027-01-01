@@ -5,6 +5,7 @@ function view(id,name,x,y,z,X,Y,Z){
 }
 export const landmarks=[
  view('hosteland','Hosteland sentrum',-2158.35,38.65,-2784.37,-2139,40.5,-2793),
+ view('duesund-busskur','Duesund · Busskur',344.5,5.25,111.2,350,4.96,108),
  view('duesund','Duesund ferjekai',347.3,5.6,143,334.5,1.5,161),
  view('kjekallevagen','Kjekallevågen bru',6515,60,11302,6435,12,11508),
  view('masfjordnes','Masfjordnes',166,23,834,92,7,922),
@@ -15,6 +16,8 @@ export const landmarks=[
  view('kommunehuset','Masfjorden kommune',-86,10,1040,-106,9,1055),
  view('sandnes-gard','Sandnes gard',-94,7.7,1020,-57,14.5,1032),
  view('matre','Matre · E39',15634.8,8.98,-7281.4,15705,9.9,-7212),
+ view('matre-skule','Matre · Skule og idrettsanlegg',15546,112,-6913,15305,4,-7129),
+ view('matre-fossen','Matre · Fossane',15723,136,-7065,15891,129,-7008),
  view('matre-kraftverk','Matre kraftverk',15631,32,-7240,15695,11,-7287),
  view('matre-portaler','Matre · Kraftverksportalar',15710,12,-7213,15742,8,-7191),
  {...view('storevatnet','Storevatnet · Utsikt',15795,342,-3303,16419,342,-3670),aboveGround:1.7},

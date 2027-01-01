@@ -2,7 +2,7 @@ import {wood,zinc,concrete} from '../../../village/finishes.js'
 import {windows,letters,gable} from './shop.js'
 
 const chalk=0xe9e6d8,graphite=0x38393a,frame=0x2b3032,steel=0x939a9e,slab={layer:concrete,color:0x858480}
-const larch=[0xb38c62,0xb08b65,0xa98058,0xc09d77,0xb28b64]
+const larch=[0xad6347,0xaf694c,0xb56f52,0xbf7556,0xaa5c41]
 
 // The four-storey Fensfjordbygg has a long wing parallel to the road,
 // a wing sharing the grocery's rear wall and two projecting service cores.
@@ -16,7 +16,7 @@ function block(g,x0,x1,z0,z1,h){
   b.box(0,h+.14,side*(d/2-.07),w,.31,.18,frame)
  }
 }
-function facade(g,width,n,entry=false){
+function facade(g,width,n){
  const step=width/n,mid=g.near(180)
  const boards=g.finish(wood,[2.76,0,0],[0,3,0])
  for(let i=0;i<n;i++){
@@ -24,39 +24,58 @@ function facade(g,width,n,entry=false){
   const dark=(i===2||i===3||i===n-1)
   g.box(x,6.88,.057,step-.018,13.69,.124,dark?0x34393c:boards(larch[i%5]))
   for(let j=0;j<4;j++){
-   const door=entry&&i===6&&!j
    const y=j?2.01+j*3.31:1.78
-   const h=door?3.09:j?1.81:2.52
+   const h=j?1.81:2.52
    const w=j?step*(i%3===0?.61:.78):step-.18
-   windows(g,x,door?1.58:y,.13,w,h,w>2.32?2:1,frame)
+   windows(g,x,y,.13,w,h,w>2.32?2:1,frame)
    if(dark&&j)mid.box(x,y-1.28,.15,step-.036,.031,.055,0x62676c)
-   if(door){
-    mid.box(x,1.37,.314,w-.08,.066,.043,chalk)
-    mid.box(x-.16,1.28,.38,.055,1.06,.07,steel)
-    mid.box(x+.16,1.28,.38,.055,1.06,.07,steel)
-   }
   }
   if(!dark)for(let k=0;k<4;k++)mid.box(x+step*(k-1.5)/4,3.61,.14,.024,.78,.04,larch[(k+i)%5])
  }
  g.box(0,13.76,.12,width+.14,.155,.26,frame)
- if(entry){
-  const u=step*6.5-width/2
-  g.box(u,3.63,1.29,10.43,.24,2.6,frame)
-  g.box(u,3.54,1.29,10.1,.14,2.39,boards(0xbd986c))
-  g.box(u,3.88,2.47,10.43,.62,.29,graphite)
-  letters(g,'FENSFJORDBYGG',u,3.91,2.65,.52,.097)
-  for(const s of [-1,1]){
-   g.box(u+s*4.69,1.64,2.3,.15,3.97,.15,frame)
-   mid.box(u+s*1.41,3.46,1.74,.24,.045,.24,chalk)
+}
+
+// Fensfjordbygg, looking across the charging court. The two continuous
+// balcony slabs stop short of the full-height graphite stair bay.
+function frontage(g){
+ const timber=g.finish(wood,[2.5,0,0],[0,2.6,0]),m=g.near(220)
+ for(let i=0;i<6;i++){
+  const x=-17.3+i*5.52
+  g.box(x,10.24,.092,5.5,6.93,.158,timber(larch[i%5]))
+  for(const h of [8.44,11.94])windows(g,x,h,.18,3.76,2.79,3,frame)
+  if(i===1||i===3)g.box(x,3.45,.081,5.51,6.9,.144,timber(larch[i%5]))
+  windows(g,x,5,.167,3.48,1.67,2,frame)
+  windows(g,x,1.77,.17,3.32,1.78,2,frame)
+ }
+ for(const [y,right] of [[6.83,6.04],[10.31,13.47]]){
+  const w=right+20.76,x=right-w/2
+  g.box(x,y,.93,w,.34,1.98,chalk)
+  g.box(x,y-.19,.91,w-.02,.081,1.97,0x777371)
+  const n=Math.ceil(w/1.66)
+  for(let i=0;i<=n;i++)m.box(right-w*i/n,y+.659,1.827,.046,1.05,.05,frame)
+  for(const h of [.385,1.149]){
+   g.box(x,y+h,1.827,w,.052,.057,frame)
+   for(const edge of [right,-20.76])m.box(edge,y+h,1.034,.05,.05,1.63,frame)
   }
  }
+ g.box(0,13.78,.644,41.65,.54,1.4,chalk)
+ g.box(14.07,4.92,.106,12.93,3.54,.208,0x3f4547)
+ windows(g,17.83,1.56,.04,4.43,3.08,4,frame)
+ windows(g,17.83,5.063,.216,3.91,1.72,2,frame)
+ for(const h of [8.44,11.94])windows(g,17.83,h,.063,4.2,2.75,3,frame)
+ for(const side of [-1,1])m.box(17.83+side*.106,1.25,.22,.054,1.18,.072,steel)
+ g.box(11.474,5.352,.225,6.41,1.093,.085,frame)
+ letters(g,'FENSFJORDBYGG',11.474,5.36,.288,.434,.106)
+ g.tri([8.87,8,.066],[7.99,9.31,.066],[9.75,9.31,.066],0xa62b2b)
+ for(let i=0;i<5;i++)m.box(11.86,9.268-.27*i,.058,3.47-.104*i,.08,.104,0xc6c7bf)
 }
+
 export function offices(g){
  block(g,-63.44,-22.03,-37.57,-23.83,13.76)
  block(g,-22.03,-1.19,-37.57,-12.855,13.76)
  block(g,-18.42,-1.19,-44.24,-37.57,13.76)
  block(g,-30.36,-24.66,-45.64,-37.57,14.36)
- facade(g.local(-42.735,0,-23.83),41.41,13,true)
+ frontage(g.local(-42.735,0,-23.83))
  facade(g.local(-11.61,0,-12.855),20.84,7)
  facade(g.local(-63.44,0,-30.7,-Math.PI/2),13.74,4)
  facade(g.local(-1.19,0,-28.55,Math.PI/2),31.38,10)

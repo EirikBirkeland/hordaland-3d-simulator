@@ -28,6 +28,7 @@ reserve([[166.54,883.1],[196.87,859.62]],3.2)
 
 const church=parcel(381751140),office=parcel(677827292)
 function open(x,z,r){
+ if(Math.hypot(x-174.23,z-897.13)<2.5+r||Math.hypot(x-133.68,z-901.04)<2.35+r||Math.hypot(x+22.6,z-930.9)<2.1+r)return false
  if(occupied(x,z,Math.max(3,r))||laneClearance(x,z)<r||southApron(x,z))return false
  for(const s of strips){
   const a=x-s.x,b=z-s.z,t=Math.min(1,Math.max(0,(a*s.dx+b*s.dz)*s.inv))
@@ -80,6 +81,13 @@ export function planting(add,height){
    const u=x+(2*r()-1)*a,v=z+(2*r()-1)*b,y=height(u,v)
    if(y>1.3)place(i%3===0?'juniper':'fern',u,v,.55+r()*.87,y-.045)
   }
+ }
+ // Two crowns outside the grave rows, inside the yard exclusion.
+ for(const [u,v,h,i] of [[-34,-24,1.25,0],[-27,8,1,1]]){
+  const x=church.x+church.c*u+church.s*v,z=church.z-church.s*u+church.c*v
+  m.makeRotationY(church.yaw).scale(scale.set(.73,h,.69))
+  m.setPosition(x,height(x,z)-.15,z)
+  add('birch',i,m)
  }
  // The two slender birches root in the raised hedge on the street side
  // of the municipal offices. Keep their crowns above the walkway.

@@ -1,4 +1,4 @@
-import {concrete,zinc} from '../../../village/finishes.js'
+import {concrete,zinc,wood} from '../../../village/finishes.js'
 import {parcel} from './town.js'
 import {moleRoad,southRamp} from './slip.js'
 
@@ -19,9 +19,38 @@ function pad(g,height,{x,z,yaw,w,d}){
  return f
 }
 
-// BKK's mapped distribution cabinet and the bottle return on the east
-// side of the service road. Door details, finishes and bin form are inferred.
+// Red monopitch hut at the secondary landing, across the spur from
+// the concrete quay. Keep the high side and access facing the road.
+function pierHut(ctx,g,height){
+ const site={x:174.23,z:897.13,yaw:Math.PI+.61,w:3.04,d:2.48}
+ const f=pad(g,height,site),m=f.near(300),n=f.near(90)
+ const {w,d}=site,a=w/2,b=d/2,rise=.21,h=2.7
+ const red=0x904037,edge=0x672e27
+ const boards=frame=>frame.finish(wood,[0,2.58,0],[3.1,0,0])(red)
+ ctx?.blocks?.push({...site,bottom:f.y-.54,top:f.y+h+rise*b})
+ for(const k of [-1,1]){
+  const y=h+rise*k*b
+  f.box(0,y/2,k*b,w,y,.087,boards(f))
+  const end=f.local(k*a,0,0,k*Math.PI/2)
+  const z=b*k
+  end.quad([-b,0,0],[b,0,0],[b,h-rise*z,0],[-b,h+rise*z,0],boards(end))
+  for(const side of [-1,1])m.box(side*a,y/2,k*b,.116,y,.116,edge)
+  m.box(0,y-.058,k*(b+.056),w+.22,.119,.071,edge)
+ }
+ const pitch=-Math.atan(rise),depth=(d+.53)/Math.cos(pitch)
+ const roof=f.finish(zinc,[2.86,0,0],[0,rise*2.7,2.7])(0x545551)
+ f.box(0,h+.042,0,w+.47,.123,depth,roof,0,pitch)
+ for(const k of [-1,1])m.box(k*(a+.234),h+.014,0,.058,.145,depth,0x827c6e,0,pitch)
+ m.box(-.3,1.15,b+.065,1.24,2.3,.069,edge)
+ m.box(-.3,1.13,b+.11,1.095,2.22,.03,boards(m))
+ n.box(.13,1.05,b+.163,.13,.032,.088,steel)
+ m.box(a+.028,1.68,.44,.04,.39,.54,paint)
+}
+
 export function service(ctx,g,height){
+ pierHut(ctx,g,height)
+ // BKK's mapped distribution cabinet and the bottle return on the east
+ // side of the service road. Door details, finishes and bin form are inferred.
  // A short inferred gravel pull-in between the two mapped fixtures.
  const [[a,b],[u,v]]=moleRoad.slice(1).map(row=>row[1])
  const path=g.near(500),gravel={layer:concrete,color:0x9a917d}

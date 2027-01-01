@@ -1,7 +1,7 @@
-import {wood,tiles,zinc,glass,concrete} from '../../../village/finishes.js'
+import {wood,tiles,glass,concrete} from '../../../village/finishes.js'
 import {parcel} from './town.js'
 
-const white=0xeeeae0,trim=0xf8f6ee,metal=0x35393a,iron=0x282d2e,rust=0x754737
+const white=0xeeeae0,trim=0xf8f6ee,metal=0x35393a,iron=0x282d2e,rust=0x77493e
 const stone=color=>({layer:concrete,color})
 const siding=g=>g.finish(wood,[0,3.48,0],[4,0,4])(white)
 const sides=[-1,1],pi=Math.PI
@@ -12,14 +12,14 @@ function panel(g,x,y,z,w,h,color,tones){
 }
 
 // Dark casements against the clapboards. A few blinds part way down.
-function office(g,x,y,i,w=.95,h=1.59){
+function office(g,x,y,i,w=1.105,h=1.59){
  const b=g.local(x,y,0),m=b.near(300),f=b.near(90)
  panel(b,0,0,.041,w+.11,h+.12,metal)
  panel(b,0,0,.064,w-.036,h-.05,glass(panes[i%5]),[.52,.67,1.37,1.22])
  for(const s of sides)m.box(s*(w+.04)/2,0,.046,.076,h+.13,.135,metal)
  m.box(0,-h/2-.059,.078,w+.19,.08,.24,0x717779,0,.1)
  m.box(0,h/2+.026,.047,w+.14,.093,.137,metal)
- m.box(0,h*.24,.082,w,.051,.054,iron)
+
  if(i%4===1){
   const drop=i%3===1?.56:.26
   panel(f,0,h*(.5-drop/2)-.04,.071,w-.06,h*drop,0xb4b5a7,[.74,.7,.52,.59])
@@ -28,8 +28,8 @@ function office(g,x,y,i,w=.95,h=1.59){
  f.box(w*.42,-h*.09,.097,.022,.135,.035,0xb9bfc0)
 }
 
-function roof(g,w,d){
- const m=g.near(300),x=w/2+.52,z=d/2+.52,r=x-z,e=3.71,top=e+.53*z
+function roof(g,w,d,escape){
+ const m=g.near(300),x=w/2+.52,z=d/2+.52,r=x-z,e=3.71,top=e+.5*z
  g.box(0,e-.102,0,2*x,.2,2*z,0xbdbcb4)
  g.box(0,top,0,r*2+.11,.15,.22,0x60392f)
  const n=Math.ceil(2*r/.42)
@@ -40,12 +40,24 @@ function roof(g,w,d){
  for(const s of sides){
   const cover=g.finish(tiles,[3.84,0,0],[0,0,s*3.49])(rust)
   const hip=g.finish(tiles,[0,0,3.84],[s*3.49,0,0])(0x714433)
-  g.quad([-s*x,e,s*z],[s*x,e,s*z],[s*r,top,0],[-s*r,top,0],cover)
+  if(escape&&s<0){
+   // A notch in the tile skirt leads through to the upper landing.
+   const v=5.37,h=top-.5*v,L=escape-.71,R=escape+.71
+   g.quad([x,e,-z],[R,e,-z],[R,h,-v],[r+v,h,-v],cover)
+   g.quad([L,e,-z],[-x,e,-z],[-r-v,h,-v],[L,h,-v],cover)
+   g.quad([r+v,h,-v],[-r-v,h,-v],[-r,top,0],[r,top,0],cover)
+  }else g.quad([-s*x,e,s*z],[s*x,e,s*z],[s*r,top,0],[-s*r,top,0],cover)
   g.tri([s*x,e,s*z],[s*x,e,-s*z],[s*r,top,0],hip)
   m.rod([-x,e-.13,s*z],[x,e-.13,s*z],.089,iron)
   for(let j=0;j<24;j++){
    const u=x*((j+.5)/12-1)
    g.near(90).box(u,e-.112,s*z,.042,.188,.199,0x49494a)
+  }
+  // Two horizontal tubes stop the snow over each long wall.
+  const rails=escape&&s<0?[[-x+.7,escape-.76],[escape+.76,x-.7]]:[[-x+.7,x-.7]]
+  for(const [lo,hi] of rails){
+   for(const h of [.32,.45])m.rod([lo,e+h,s*(z-.55)],[hi,e+h,s*(z-.55)],.02,metal,4)
+   for(let u=lo+.17;u<hi;u+=1.6)g.near(90).box(u,e+.363,s*(z-.55),.044,.205,.079,iron)
   }
   m.rod([s*x,e-.13,z],[s*x,e-.13,-z],.089,iron)
   for(const t of sides){
@@ -55,30 +67,43 @@ function roof(g,w,d){
  }
 }
 
-function dormer(g){
- const m=g.near(300),f=g.near(90)
- const edge=6.31,b=6.65,start=3.92,top=5.74
- const cover=g.finish(tiles,[3.84,0,0],[0,0,3.84])(rust)
- g.box(0,4.81,edge-.26,2*b,1.78,.52,siding(g))
+// The projecting row of upper windows runs back under the hip at each end.
+// On the inland side of the south wing the second light is the escape door.
+function dormer(g,n,pitch,exit=-1){
+ const m=g.near(300),f=g.near(90),edge=5.54,b=n*pitch/2+.095
+ const top=5.93,fall=.25,back=5.54
+ const cover=g.finish(tiles,[3.84,0,0],[0,0,3.8])(rust)
+ g.box(0,4.94,edge-.21,2*b,1.96,.42,siding(g))
  for(const s of sides){
   const x=s*b
-  g.tri([x,start,edge],[x,top,edge],[x,6.8,1.21],siding(g))
-  m.box(x,4.87,edge,.16,1.75,.137,trim)
-  m.box(x+s*.18,6.232,3.91,.142,.205,5.75,white,0,.204)
+  g.quad([x,3.94,edge],[x,top,edge],[x,top+fall*back,edge-back],[x,4,edge-back],siding(g))
+  m.box(x,5.05,edge,.15,1.69,.136,trim)
+  m.box(x+s*.155,6.55,2.84,.141,.204,6.4,white,0,Math.atan(fall))
+  g.tri([x,top,edge],[x,4.1,edge],[x+s*1.72,4.1,edge],siding(g))
+  m.box(x+s*.88,5.055,edge+.022,.148,2.64,.162,white,0,0,s*.775)
  }
- g.box(0,6.29,3.91,2*b+.46,.18,5.84,cover,0,.204)
- m.box(0,5.635,6.72,2*b+.5,.194,.16,white)
- m.rod([-b-.24,5.64,6.86],[b+.24,5.64,6.86],.083,iron)
- const a=g.local(0,4.9,edge)
- a.box(0,0,.042,12.91,1.24,.115,metal)
- for(let i=0;i<10;i++){
-  const x=(i-4.5)*1.28
-  panel(a,x,0,.106,1.176,1.104,glass(panes[(i+1)%5]),[.98,1.1,.69,.6])
-  m.box(x-.64,4.9,edge+.125,.117,1.24,.096,white)
-  f.box(x,5.39,edge+.119,1.17,.044,.04,0x656968)
+ panel(g,0,5.65,0,2*b,3.33,siding(g))
+ g.box(0,6.65,2.84,2*b+.46,.18,6.4,cover,0,Math.atan(fall))
+ m.box(0,5.824,5.935,2*b+.5,.194,.16,white)
+ m.rod([-b-.24,5.82,6.01],[b+.24,5.82,6.01],.083,iron)
+ for(const y of [6.04,6.185])m.rod([-b,y,5.83],[b,y,5.83],.017,metal,4)
+ for(let x=-b;x<=b;x+=1.5)f.box(x,6.057,5.83,.032,.28,.04,metal)
+ const a=g.local(0,5.077,edge)
+ for(let i=0;i<n;i++){
+  const x=(i-(n-1)*.5)*pitch
+  const w=pitch-.133
+  if(i===exit){
+   a.box(x,-.315,.067,w,2.096,.15,trim)
+   panel(a,x,.08,.148,w-.2,1.056,glass(0x435966),[.8,.9,1.18,1.05])
+   m.box(x,3.788,edge+.87,w,.112,1.69,0x929a9c)
+   for(const s of sides)m.box(x+s*w/2,4.255,edge+.894,.068,1.098,1.82,0xb6b8b7)
+  }else{
+   panel(a,x,0,.045,w,1.39,metal)
+   panel(a,x,0,.062,w-.153,1.237,glass(panes[(i+1)%5]),[.76,.9,1.27,1.14])
+   m.box(x,4.374,edge+.086,w+.027,.085,.213,metal)
+  }
+  f.box(x-pitch/2,5.074,edge+.067,.126,1.486,.13,white)
  }
- m.box(6.4,4.9,edge+.125,.117,1.24,.096,white)
- m.box(0,4.244,edge+.104,12.98,.09,.27,0x8e9291)
 }
 
 // Individual strokes keep the name legible even in the offline build.
@@ -147,48 +172,77 @@ function entry(g){
  }
  f.box(1.096,1.09,.202,.103,.215,.072,0x1e2527)
  panel(f,1.096,1.15,.241,.044,.017,0x68ba80)
- // Glass notice case and the two banks of grey parcel boxes.
- m.box(2.35,1.52,.118,1.19,1.064,.193,0x889093)
- panel(m,2.35,1.52,.22,1.092,.96,glass(0x576767))
+ // Two tall lockers beside the glazed notice case on the north side.
+ const board=m.local(5.29,0,.24)
+ board.box(0,1.413,0,1.52,1.236,.172,0x939a9a)
+ board.box(0,.391,0,1.49,.87,.087,white)
+ panel(board,0,1.413,.096,1.409,1.118,glass(0x9da9a7))
  for(let i=0;i<6;i++){
-  const x=2.014+i%3*.34,y=i>2?1.302:1.754
-  panel(f,x,y,.227,.278,.384,[0xe6e5d2,0xabc6d1,0xc7c6af][i%3])
-  for(let j=0;j<6;j++)panel(f,x,y+.115-j*.037,.231,j?.197:.136,j?.009:.022,0x777f7f)
+  const x=(i%4-1.5)*.334,y=i>3?1.212:1.709
+  panel(board.near(90),x,y,.107,.278,.384,[0xe6e5d2,0xabc6d1,0xc7c6af][i%3])
+  for(let j=0;j<6;j++)panel(board.near(90),x,y+.115-j*.037,.112,j?.197:.136,j?.009:.022,0x777f7f)
  }
- for(const x of [3.66,4.64]){
-  const a=m.local(x,0,.331)
-  a.box(0,.754,0,.961,1.837,.614,0x666d70)
-  a.box(0,1.685,0,.987,.071,.654,0xb2b8b8)
-  for(let i=0;i<6;i++){
-   const y=.196+i*.26
-   a.box(0,y,.316,.923,.246,.032,0x989fa1)
-   panel(a.near(90),.35,y,.336,.088,.052,0x474d50)
+ for(const x of [2.79,3.876]){
+  const a=m.local(x,0,.49)
+  a.box(0,.983,0,1.08,2.08,.672,0xa1a7a7)
+  a.box(0,2.052,0,1.086,.067,.714,0xc2c6c5)
+  for(let i=0;i<7;i++){
+   const y=.125+i*.283
+   a.box(0,y,.342,1.046,.271,.032,0xc2c6c7)
+   panel(a.near(90),.391,y,.362,.088,.052,0x474d50)
   }
  }
 }
 
-// Octagonal projection in the re-entrant corner. Its two northern
-// facets abut the main wing, the two western ones the lower wing.
-function bay(g){
- const step=pi/4,half=pi/8,R=2.61,r=R*Math.cos(half),w=2*R*Math.sin(half)
+// FV570 m8161 shows a round, windowless white shaft. The OSM octagon
+// measures the projecting tiled eaves. The tip stands above both ridges.
+function turret(b){
+ const g=b.local(6.15,0,-5.32),m=g.near(300)
+ const e=5.91,top=9.35,R=2.64,r=R*Math.cos(pi/8),w=R*Math.sin(pi/8)
+ g.rod([0,-1.46,0],[0,e-.058,0],1.92,stone(0xf4f2e9),32)
+ m.rod([0,e-.22,0],[0,e-.081,0],1.977,trim,32)
  for(let i=0;i<8;i++){
-  const a=g.local(0,0,0,i*step+half),m=a.near(300)
-  a.tri([-w*.58,3.96,r*1.16],[w*.58,3.96,r*1.16],[0,5.39,0],a.finish(zinc,[3.02,0,0],[0,0,3])(0x4d4d49))
-  m.box(0,3.87,r*1.16,1.16*w+.04,.178,.104,metal)
-  m.rod([-w*.58,3.96,r*1.16],[0,5.39,0],.046,0x767775)
-  a.tri([-w*.58,3.81,r*1.16],[0,3.81,0],[w*.58,3.81,r*1.16],0xb5b4ab)
-  panel(a,0,3.883,r*1.16,1.16*w,.156,metal)
-  if(i>=6)continue
-  const wall=a.local(0,0,r)
-  panel(wall,0,-.736,0,w,1.85,stone(0xa39f95))
-  panel(wall,0,2,0,w,3.8,siding(wall))
-  if(i===0||i===5)continue
-  office(wall,0,1.81,i,1.48,2.62)
-  if(i===1)m.box(-w/2,1.98,0,.139,3.79,.16,trim)
-  m.box(w/2,1.98,0,.139,3.79,.16,trim)
-  m.box(0,1.79,.089,.088,2.68,.079,white)
-  m.box(0,1.4,.092,1.49,.08,.082,white)
+  const a=g.local(0,0,0,i*pi/4+pi/8),edge=a.near(300)
+  const cover=a.finish(tiles,[3.64,0,0],[0,0,2.12])(rust)
+  a.tri([-w,e,r],[w,e,r],[0,top,0],cover)
+  a.tri([-w,e-.135,r],[0,e-.135,0],[w,e-.135,r],white)
+  panel(a,0,e-.067,r,2*w,.136,metal)
+  edge.rod([-w,e,r],[0,top,0],.082,0x6c4037)
+  for(let j=0;j<4;j++)a.near(90).box((j-1.5)*w*.51,e-.12,r,.046,.114,.079,iron)
  }
+ // Glazed links are on the returns behind the tower.
+ for(const [x,z,yaw] of [[4.076,-5.11,pi/2],[6.043,-3.26,pi]]){
+  const wall=b.local(x,0,z,yaw)
+  wall.box(0,2.73,-.28,3.98,5.88,.56,siding(wall))
+  for(const [y,h] of [[1.22,2.52],[4.63,1.8]]){
+   panel(wall,0,y,.021,3.86,h,iron)
+   for(let i=0;i<8;i++)panel(wall,(i-3.5)*.48,y,.044,.43,h-.09,glass(panes[i%5]),[.64,.7,1.03,1.33])
+  }
+ }
+ // The two long hips meet along a transverse ridge over the link.
+ const glazing=b.local(2.45,0,-5.434,pi)
+ panel(glazing,0,4.68,0,3.7,1.775,metal)
+ for(let i=0;i<8;i++)panel(glazing,(i-3.5)*.457,4.68,.017,.398,1.647,glass(panes[i%5]))
+ const join=b.local(3.44,0,-.97,pi/2)
+ join.box(0,4.58,0,8.85,2.17,5.953,siding(join))
+ for(const s of sides){
+  const cover=join.finish(tiles,[3.84,0,0],[0,0,s*3.62])(rust)
+  join.quad([-s*4.45,5.81,s*3.065],[s*4.45,5.81,s*3.065],[s*4.45,7.31,0],[-s*4.45,7.31,0],cover)
+  join.tri([s*4.45,5.81,-3.065],[s*4.45,7.31,0],[s*4.45,5.81,3.065],siding(join))
+  join.box(0,5.721,s*3.065,8.9,.18,.126,metal)
+ }
+ join.box(0,5.704,0,8.91,.205,6.13,trim)
+ join.near(300).rod([-4.46,7.31,0],[4.46,7.31,0],.089,0x714033)
+}
+
+function sideEntry(b){
+ const a=b.local(2.41,0,-10.15,pi),m=a.near(300)
+ a.box(0,1.225,.06,1.808,2.51,.173,metal)
+ for(const s of sides)panel(a,s*.431,1.21,.154,.767,2.289,glass(0x344750),[.52,.67,1.1,1.03])
+ a.box(0,2.557,.251,2.16,.232,.598,iron)
+ m.box(-.082,1.12,.218,.039,.451,.074,0xc6c7c3)
+ m.box(0,-.11,.534,1.995,.22,1.107,stone(0x979895))
+ m.box(0,.012,.556,1.22,.026,.714,0x555b59)
 }
 
 function drain(g,x,z,low){
@@ -199,11 +253,11 @@ function drain(g,x,z,low){
  for(let y=low+.53;y<3.1;y+=1.8)g.near(90).box(x,y,z+s*.11,.149,.057,.146,0x636767)
 }
 
-function wing(b,w,d){
+function wing(b,w,d,escape){
  b.box(0,-2.5,0,w+.02,4.86,d+.02,stone(0xb4b2a8))
  b.box(0,1.746,0,w,3.636,d,siding(b))
  b.near(300).box(0,-.033,0,w+.088,.148,d+.088,white)
- roof(b,w,d)
+ roof(b,w,d,escape)
 }
 
 function seaward(g,n){
@@ -214,46 +268,36 @@ function seaward(g,n){
  }
 }
 
-export function civic({g,height}){
+export function civic({g}){
  const site=parcel(677827292)
  const b=g.local(site.x,7.32,site.z,site.yaw)
  const north=b.local(-10.45,0,-3.5),south=b.local(10.675,0,3.52)
  wing(north,28.7,13.3)
- wing(south,28.25,13.26)
+ wing(south,28.25,13.26,7.185)
  const facade=north.local(0,0,-6.65,pi)
- for(let i=0;i<8;i++){
-  office(facade,-2.25-i*1.56,1.59,i)
-  if(i<2)office(facade,3.53+i*1.372,2.118,i+1,.903,.535)
-  else office(facade,3.53+i*1.372,1.59,i+1,.903)
- }
+ for(let i=0;i<7;i++)office(facade,-2.49-i*1.462,1.59,i)
+ for(let i=0;i<9;i++)office(facade,2.48+i*1.37,1.59,i+1,1.04)
  entry(facade)
- dormer(north.local(0,0,0,pi))
- drain(north,-13.98,-6.65,-.12)
- drain(north,13.98,-6.65,-.12)
+ sideEntry(b)
+ dormer(north.local(0,0,0,pi),15,1.34)
+ drain(north,-9.98,-6.65,-.12)
+ drain(north,10.51,-6.65,-.12)
  drain(north,-13.98,6.65,-3.46)
  const end=north.local(-14.35,0,0,-pi/2)
- for(let i=0;i<4;i++){
-  office(end,(i-1.5)*2.3,1.59,i+1)
-  if(i>1)office(end,(i-1.5)*2.3,-1.73,i+2,1.03,1.43)
- }
+ for(let i=0;i<3;i++)office(end,3.25+i*1.264,1.59,i,1.01)
+ end.box(1.29,-2.321,.072,1.132,2.296,.127,0x717c79)
+ panel(end,1.29,-2.338,.143,.983,2.132,0x919893)
+ office(end,4.5,-1.73,2,1.03,1.43)
  seaward(north.local(-3.5,0,6.65),12)
  seaward(south.local(0,0,6.63),16)
- dormer(south)
+ dormer(south,14,1.322)
  for(const s of sides)drain(south,13.78*s,6.63,-3.46)
- const side=south.local(14.125,0,0,pi/2)
- for(let i=0;i<5;i++){
-  const x=(i-2)*2.25
-  office(side,x,1.59,i+1)
-  if(i<2)office(side,x,-1.73,i+3,1.05,1.43)
- }
- bay(b.local(6.15,0,-5.32))
- const retreat=b.local(17.86,0,-3.11,pi)
- for(const x of [-5.75,-4,-2.25,2.21,3.88,5.55,7.22,8.89])office(retreat,x,1.59,Math.round(x+7))
- const low=height(retreat.x,retreat.z)-b.y
- const door=retreat.local(0,Math.max(-.11,low+.057),0)
- door.box(0,1.13,.08,1.43,2.26,.18,metal)
- panel(door,0,1.12,.177,1.19,2.064,0x747e7e)
- panel(door,0,1.49,.182,.973,1.106,glass(0x364951))
- door.near(300).box(.453,.934,.206,.14,.043,.052,trim)
- door.near(300).box(0,2.37,.47,1.81,.115,1.06,metal)
+ // The south end has a blind wall. Thirteen tall one-light windows and
+ // the upper exit face the road.
+ const road=b.local(0,0,-3.11,pi)
+ for(let i=0;i<13;i++)office(road,-24.01+i*1.287,1.587,i+2,1.017,1.56)
+ dormer(b.local(12.28,0,3.52,pi),11,1.395,1)
+ drain(south,10.12,-6.63,-.175)
+ drain(south,-2.18,-6.63,-.175)
+ turret(b)
 }
